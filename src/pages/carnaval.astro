@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import programa from '../../data/carnaval-2026.json';
+
+// Programación tal cual estaba en CarnavalPage.tsx del antiguo:
+// Carnaval de Santa Cruz de Tenerife 2026, del viernes 13 al domingo 22 de febrero.
+const dias = [...new Set((programa as any[]).map((e) => e.day))];
+---
+<Layout title="Carnaval Santa Cruz · De Belingo con Ángel" description="Programación oficial de bailes y actuaciones en la calle del Carnaval de Santa Cruz de Tenerife 2026.">
+  <div class="claro">
+    <div class="carnaval-cab">
+      <p><a href={`${import.meta.env.BASE_URL}`} style="color:#93c5fd">← Volver a la lista</a></p>
+      <h1>Carnaval Santa Cruz</h1>
+      <p>Programación oficial de bailes y actuaciones en la calle 2026</p>
+    </div>
+
+    <div class="wrap" style="margin-top:-2rem;position:relative;z-index:2">
+      <div class="tarjeta-clara">
+        <div class="aviso" style="color:#92400e;background:#fef3c7;border-color:#fcd34d"><strong>Programación ya celebrada:</strong> es la del Carnaval 2026 (13–22 de febrero), copiada tal cual del antiguo. La del Carnaval 2027 aún no está publicada.</div>
+        <div style="display:flex;flex-direction:column;gap:1rem">
+          <label style="position:relative;display:block">
+            <span style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%)">🔍</span>
+            <input type="search" id="f-busca" placeholder="Buscar artista, escenario…" style="width:100%;padding:.6rem 1rem .6rem 2.5rem;border:1px solid #e5e7eb;border-radius:.5rem;font:inherit" />
+          </label>
+          <div class="pildoras-dia" id="dias">
+            <button class="pildora-dia activa" data-dia="">Todos los días</button>
+            {dias.map((dia) => <button class="pildora-dia" data-dia={dia}>{dia}</button>)}
+          </div>
+        </div>
+      </div>
+
+      <div id="lista">
+        {(programa as any[]).map((e) => (
+          <article class="tarjeta-clara evento" data-dia={e.day} data-texto={`${e.artist} ${e.stage} ${e.day}`.toLowerCase()}>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem;flex-wrap:wrap">
+              <span class="etiqueta-dia">📅 {e.day}</span>
+              <span class="etiqueta-hora">🕘 {e.time}</span>
+            </div>
+            <h3>{e.artist}</h3>
+            <p>📍 {e.stage}</p>
+          </article>
+        ))}
+      </div>
+      <p id="vacio" style="display:none;text-align:center;color:#6b7280;padding:3rem 0">No se encontraron eventos.</p>
+      <p style="text-align:center;color:#9ca3af;font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;padding:2rem 0">Programación oficial · Carnaval de Santa Cruz de Tenerife</p>
+    </div>
+  </div>
+  <script>
+    const busca = document.getElementById('f-busca');
+    const dias = document.getElementById('dias');
+    let diaSel = '';
+    function filtrar() {
+      const q = busca.value.trim().toLowerCase();
+      let n = 0;
+      document.querySelectorAll('.evento').forEach((el) => {
+        const ok = (!diaSel || el.dataset.dia === diaSel) && (!q || el.dataset.texto.includes(q));
+        el.style.display = ok ? '' : 'none';
+        if (ok) n++;
+      });
+      document.getElementById('vacio').style.display = n ? 'none' : '';
+    }
+    busca.addEventListener('input', filtrar);
+    dias.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+      dias.querySelectorAll('button').forEach((x) => x.classList.remove('activa'));
+      b.classList.add('activa');
+      diaSel = b.dataset.dia;
+      filtrar();
+    }));
+  </script>
+</Layout>
