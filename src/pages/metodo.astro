@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Método — Verbenas de Tenerife">
+  <h1>Cómo se hace la lista</h1>
+  <p class="lead">No hay una única fuente: las verbenas se anuncian en texto, en carteles, en programas en PDF y en enlaces externos. Cada semana se recopilan, se unifican en una misma ficha y se contrastan antes de publicarlas.</p>
+
+  <h2>Calendario semanal</h2>
+  <table>
+    <thead><tr><th>Día</th><th>Hora</th><th>Qué se revisa</th></tr></thead>
+    <tbody>
+      <tr><td>Miércoles</td><td>18:00</td><td>Las 31 comisiones de fiestas y la página Verbenas Canarias</td></tr>
+      <tr><td>Jueves</td><td>18:00</td><td>Los 24 grupos musicales y las 29 orquestas</td></tr>
+      <tr><td>Viernes</td><td>11:00</td><td>Los ayuntamientos de Tenerife (24 de 31 municipios)</td></tr>
+      <tr><td>Viernes</td><td>19:30</td><td>Contraste con la lista de Sili García y lista final unificada</td></tr>
+      <tr><td>Sábado</td><td>11:00</td><td>Repaso rápido: solo cambios, cancelaciones y publicaciones tardías</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Qué se recoge de cada verbena</h2>
+  <ul>
+    <li>Fecha y hora</li>
+    <li>Lugar y municipio</li>
+    <li>Artista u orquesta</li>
+    <li>Enlace a la publicación original</li>
+    <li>Formato de origen: texto, foto/cartel, PDF o enlace externo</li>
+  </ul>
+
+  <h2>Cómo se unifican los formatos</h2>
+  <ul>
+    <li><strong>Texto:</strong> se lee directamente, como la lista de Sili García.</li>
+    <li><strong>Foto o cartel:</strong> se lee el texto de la imagen.</li>
+    <li><strong>PDF del programa:</strong> se extrae el texto y se buscan solo las verbenas.</li>
+    <li><strong>Enlace externo:</strong> se abre la página o el documento y se extrae lo mismo.</li>
+    <li><strong>Vídeo:</strong> se usan el título, la descripción y, si los tiene, los subtítulos. Es el formato menos fiable y se marca como dudoso.</li>
+  </ul>
+
+  <h2>Reglas</h2>
+  <ul>
+    <li>Sin duplicados: misma fecha, lugar y artista se publica una sola vez.</li>
+    <li>Si algo no se lee bien, se marca como dudoso en vez de inventarlo.</li>
+    <li>Las cuentas sin actividad o fuera de la fecha de su fiesta quedan dormidas hasta la próxima temporada.</li>
+    <li>Verifica siempre la hora y el lugar en la fuente original antes de salir.</li>
+  </ul>
+
+  <p><a href={`${import.meta.env.BASE_URL}`}>← Volver a la lista</a></p>
+</Layout>
