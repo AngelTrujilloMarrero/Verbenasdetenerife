@@ -71,11 +71,14 @@ function formatearFecha(iso: string) {
   title="Estadísticas · Verbenas de Tenerife"
   description="Estadísticas de las verbenas de Tenerife: ranking por municipio y por artista u orquesta, verbenas por mes y por día de la semana."
 >
-  <h1>Estadísticas</h1>
-  <p class="lead">
+  <div class="wrap anim-fade">
+  <h1 class="titulo-degradado">📊 Estadísticas</h1>
+  <p class="subtitulo">
     Los números de la lista semanal de verbenas de Tenerife, calculados a partir de los
     datos recopilados en los barridos. Del {formatearFecha(primeraFecha)} al {formatearFecha(ultimaFecha)}.
   </p>
+  <div style="display:flex;justify-content:center"><span class="pildora pildora-azul" style="font-size:1rem;padding:.5rem 1.5rem">2026</span></div>
+  <div class="aviso"><strong>Comparativa interanual pendiente:</strong> la antigua comparaba años completos y avisaba de orquestas que desaparecían o caían más del 50 %. Aquí solo hay datos de diciembre de 2026, así que esa comparativa aparecerá cuando haya varios meses.</div>
 
   <div class="stats-resumen">
     <div class="stat">
@@ -96,9 +99,9 @@ function formatearFecha(iso: string) {
     </div>
   </div>
 
-  <section>
-    <h2>Ranking de municipios</h2>
-    <p>Verbenas por municipio, de más a menos.</p>
+  <section class="panel">
+    <div class="panel-cab"><h2>📊 Ranking de municipios</h2><p style="color:#dbeafe;margin:.5rem 0 0">Verbenas por municipio, de más a menos.</p></div>
+    <div class="panel-cuerpo">
     <table>
       <thead>
         <tr><th>#</th><th>Municipio</th><th>Verbenas</th><th></th></tr>
@@ -116,12 +119,14 @@ function formatearFecha(iso: string) {
         ))}
       </tbody>
     </table>
+    </div>
   </section>
 
-  <section>
-    <h2>Ranking de artistas y orquestas</h2>
+  <section class="panel">
+    <div class="panel-cab"><h2>🏆 Ranking de artistas y orquestas</h2><p style="color:#dbeafe;margin:.5rem 0 0">Los 10 carteles con más verbenas.</p></div>
+    <div class="panel-cuerpo">
     <p>
-      Los 10 carteles con más verbenas. De momento cada cartel aparece una sola vez en la
+      De momento cada cartel aparece una sola vez en la
       lista, así que el ranking irá tomando forma a medida que lleguen más semanas de datos.
     </p>
     <table>
@@ -146,10 +151,12 @@ function formatearFecha(iso: string) {
       confirmar en la fuente («no indicado (dudoso)»). En cuanto se confirme, se sumarán
       al recuento.
     </p>
+    </div>
   </section>
 
-  <section>
-    <h2>Verbenas por mes</h2>
+  <section class="panel">
+    <div class="panel-cab"><h2>Verbenas por mes</h2></div>
+    <div class="panel-cuerpo">
     <table>
       <thead>
         <tr><th>Mes</th><th>Verbenas</th></tr>
@@ -163,10 +170,12 @@ function formatearFecha(iso: string) {
         ))}
       </tbody>
     </table>
+    </div>
   </section>
 
-  <section>
-    <h2>Verbenas por día de la semana</h2>
+  <section class="panel">
+    <div class="panel-cab"><h2>Verbenas por día de la semana</h2></div>
+    <div class="panel-cuerpo">
     <table>
       <thead>
         <tr><th>Día</th><th>Verbenas</th></tr>
@@ -184,10 +193,12 @@ function formatearFecha(iso: string) {
       La mayoría cae en jueves porque el 31 de diciembre (Nochevieja) es jueves y casi
       todas las verbenas recogidas son de esa noche.
     </p>
+    </div>
   </section>
 
-  <section>
-    <h2>Fuentes monitorizadas</h2>
+  <section class="panel">
+    <div class="panel-cab"><h2>Fuentes monitorizadas</h2></div>
+    <div class="panel-cuerpo">
     <p>
       Las {cuentas.length} cuentas que se revisan cada semana en los barridos, por tipo.
     </p>
@@ -204,6 +215,7 @@ function formatearFecha(iso: string) {
         ))}
       </tbody>
     </table>
+    </div>
   </section>
 
   <section>
@@ -216,4 +228,5 @@ function formatearFecha(iso: string) {
     </p>
     <p><a href={`${import.meta.env.BASE_URL}metodo/`}>Ver el método completo →</a></p>
   </section>
+  </div>
 </Layout>
