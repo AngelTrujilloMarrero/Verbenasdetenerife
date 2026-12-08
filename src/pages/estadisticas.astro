@@ -1,0 +1,219 @@
+---
+import Layout from '../layouts/Layout.astro';
+import verbenasData from '../../data/verbenas.json';
+import cuentasData from '../../data/cuentas.json';
+
+// Los datos se leen en build desde los JSON locales: la página se actualiza
+// sola cada vez que cambian los datos de los barridos semanales.
+const verbenas = Array.isArray(verbenasData) ? verbenasData : [];
+const cuentas = Array.isArray(cuentasData) ? cuentasData : [];
+
+type Verbena = { fecha?: string; municipio?: string; artista?: string };
+type Cuenta = { tipo?: string };
+
+function contar<T>(arr: T[], clave: (x: T) => string | undefined) {
+  const mapa = new Map<string, number>();
+  for (const item of arr) {
+    const k = clave(item);
+    if (!k) continue;
+    mapa.set(k, (mapa.get(k) ?? 0) + 1);
+  }
+  return [...mapa.entries()]
+    .map(([nombre, total]) => ({ nombre, total }))
+    .sort((a, b) => b.total - a.total || a.nombre.localeCompare(b.nombre, 'es'));
+}
+
+// Las verbenas con artista «no indicado (dudoso)» no entran en el ranking
+// de artistas: el artista está aún por confirmar en la fuente.
+const esDudoso = (v: Verbena) => /no indicado/i.test(v.artista ?? '');
+const dudosas = verbenas.filter(esDudoso);
+const conArtista = verbenas.filter((v) => !esDudoso(v) && v.artista);
+
+const totalVerbenas = verbenas.length;
+const municipios = contar(verbenas, (v) => v.municipio);
+const artistas = contar(conArtista, (v) => v.artista);
+const artistasDistintos = new Set(conArtista.map((v) => v.artista)).size;
+
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const porMes = contar(verbenas, (v) => {
+  if (!v.fecha) return undefined;
+  const [anio, mes] = v.fecha.split('-');
+  const m = MESES[Number(mes) - 1];
+  return m ? `${m} de ${anio}` : undefined;
+});
+
+const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const porDia = contar(verbenas, (v) => {
+  if (!v.fecha) return undefined;
+  const d = new Date(`${v.fecha}T12:00:00`);
+  return Number.isNaN(d.getTime()) ? undefined : DIAS[d.getDay()];
+});
+// Ordenar los días de lunes a domingo para leerlos en orden.
+const ordenDia = ['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
+const porDiaOrdenado = [...porDia].sort((a, b) => ordenDia.indexOf(a.nombre) - ordenDia.indexOf(b.nombre));
+
+const cuentasPorTipo = contar(cuentas, (c) => c.tipo);
+
+const maxMunicipio = municipios[0]?.total ?? 1;
+const maxArtista = artistas[0]?.total ?? 1;
+const fechas = verbenas.map((v) => v.fecha).filter(Boolean).sort();
+const primeraFecha = fechas[0] ?? '';
+const ultimaFecha = fechas[fechas.length - 1] ?? '';
+
+function formatearFecha(iso: string) {
+  const d = new Date(`${iso}T12:00:00`);
+  if (Number.isNaN(d.getTime())) return iso;
+  return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
+}
+---
+
+<Layout
+  title="Estadísticas · Verbenas de Tenerife"
+  description="Estadísticas de las verbenas de Tenerife: ranking por municipio y por artista u orquesta, verbenas por mes y por día de la semana."
+>
+  <h1>Estadísticas</h1>
+  <p class="lead">
+    Los números de la lista semanal de verbenas de Tenerife, calculados a partir de los
+    datos recopilados en los barridos. Del {formatearFecha(primeraFecha)} al {formatearFecha(ultimaFecha)}.
+  </p>
+
+  <div class="stats-resumen">
+    <div class="stat">
+      <p class="stat-numero">{totalVerbenas}</p>
+      <p class="stat-etiqueta">verbenas recogidas</p>
+    </div>
+    <div class="stat">
+      <p class="stat-numero">{municipios.length}</p>
+      <p class="stat-etiqueta">municipios con verbena</p>
+    </div>
+    <div class="stat">
+      <p class="stat-numero">{artistasDistintos}</p>
+      <p class="stat-etiqueta">artistas u orquestas distintos</p>
+    </div>
+    <div class="stat">
+      <p class="stat-numero">{cuentas.length}</p>
+      <p class="stat-etiqueta">cuentas monitorizadas</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Ranking de municipios</h2>
+    <p>Verbenas por municipio, de más a menos.</p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Municipio</th><th>Verbenas</th><th></th></tr>
+      </thead>
+      <tbody>
+        {municipios.map((m, i) => (
+          <tr>
+            <td>{i + 1}</td>
+            <td>{m.nombre}</td>
+            <td>{m.total}</td>
+            <td class="barra-celda">
+              <span class="barra" style={`width: ${(m.total / maxMunicipio) * 100}%`}></span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Ranking de artistas y orquestas</h2>
+    <p>
+      Los 10 carteles con más verbenas. De momento cada cartel aparece una sola vez en la
+      lista, así que el ranking irá tomando forma a medida que lleguen más semanas de datos.
+    </p>
+    <table>
+      <thead>
+        <tr><th>#</th><th>Artista u orquesta</th><th>Verbenas</th><th></th></tr>
+      </thead>
+      <tbody>
+        {artistas.slice(0, 10).map((a, i) => (
+          <tr>
+            <td>{i + 1}</td>
+            <td>{a.nombre}</td>
+            <td>{a.total}</td>
+            <td class="barra-celda">
+              <span class="barra" style={`width: ${(a.total / maxArtista) * 100}%`}></span>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="note">
+      {dudosas.length} verbenas no entran en este ranking porque su artista aún está por
+      confirmar en la fuente («no indicado (dudoso)»). En cuanto se confirme, se sumarán
+      al recuento.
+    </p>
+  </section>
+
+  <section>
+    <h2>Verbenas por mes</h2>
+    <table>
+      <thead>
+        <tr><th>Mes</th><th>Verbenas</th></tr>
+      </thead>
+      <tbody>
+        {porMes.map((m) => (
+          <tr>
+            <td class="capitalizar">{m.nombre}</td>
+            <td>{m.total}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Verbenas por día de la semana</h2>
+    <table>
+      <thead>
+        <tr><th>Día</th><th>Verbenas</th></tr>
+      </thead>
+      <tbody>
+        {porDiaOrdenado.map((d) => (
+          <tr>
+            <td class="capitalizar">{d.nombre}</td>
+            <td>{d.total}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <p class="note">
+      La mayoría cae en jueves porque el 31 de diciembre (Nochevieja) es jueves y casi
+      todas las verbenas recogidas son de esa noche.
+    </p>
+  </section>
+
+  <section>
+    <h2>Fuentes monitorizadas</h2>
+    <p>
+      Las {cuentas.length} cuentas que se revisan cada semana en los barridos, por tipo.
+    </p>
+    <table>
+      <thead>
+        <tr><th>Tipo de cuenta</th><th>Cuentas</th></tr>
+      </thead>
+      <tbody>
+        {cuentasPorTipo.map((c) => (
+          <tr>
+            <td>{c.nombre}</td>
+            <td>{c.total}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Cómo se actualizan estos datos</h2>
+    <p>
+      Cada semana se revisan las publicaciones de comisiones de fiestas, grupos y
+      orquestas, ayuntamientos y la página Verbenas Canarias, y el viernes por la tarde se
+      contrastan con la lista de Sili García. Esta página se recalcula sola con cada
+      actualización de la lista, sin tocar nada a mano.
+    </p>
+    <p><a href={`${import.meta.env.BASE_URL}metodo/`}>Ver el método completo →</a></p>
+  </section>
+</Layout>
