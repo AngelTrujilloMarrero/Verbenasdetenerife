@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+const secciones = [
+  ['1. Información general', 'De Belingo Con Ángel (en adelante, "la web") es un servicio informativo sin ánimo de lucro que ofrece una agenda de verbenas, conciertos y eventos populares en Tenerife. Esta política describe cómo tratamos la información de los usuarios que visitan o interactúan con la web.'],
+  ['2. Datos que recopilamos', 'Datos de navegación anónimos (páginas visitadas, tiempo de sesión y dispositivo, sin identificar al usuario); mensajes del tablón, que se almacenan temporalmente; y un conteo anónimo de visitas totales para estadísticas internas. No recopilamos nombres, correos electrónicos ni datos personales identificables sin consentimiento explícito.'],
+  ['3. Uso de los datos', 'Los datos recopilados se utilizan exclusivamente para mejorar el funcionamiento y la experiencia de la web, generar estadísticas anónimas de uso y mostrar contenido relevante de la agenda de eventos.'],
+  ['4. Cookies', 'La web utiliza cookies técnicas mínimas necesarias para el funcionamiento del sistema de verificación y para el contador de visitas. No se utilizan cookies publicitarias ni de seguimiento de terceros.'],
+  ['5. Tus derechos', 'De acuerdo con el RGPD, tienes derecho a acceder, rectificar o eliminar cualquier dato personal que pueda estar asociado a tu actividad en esta web. Para ejercer estos derechos, contacta a través del correo atrujimar@gmail.com.'],
+  ['6. Cambios en esta política', 'Nos reservamos el derecho de actualizar esta política en cualquier momento. Los cambios serán publicados en esta misma página con la fecha de actualización correspondiente.'],
+];
+---
+<Layout title="Política de Privacidad · De Belingo con Ángel">
+  <div class="wrap" style="max-width:48rem">
+    <div style="text-align:center;margin:3rem 0">
+      <h1 style="font-size:2.25rem;margin-bottom:.5rem">Política de Privacidad</h1>
+      <p class="note">Última actualización: Mayo 2026</p>
+    </div>
+    {secciones.map(([t, c]) => (
+      <section class="panel"><div class="panel-cuerpo"><h2 style="font-size:1.25rem;margin-top:0">{t}</h2><p style="color:#d1d5db">{c}</p></div></section>
+    ))}
+    <p style="text-align:center;color:#6b7280;font-size:.875rem">© {new Date().getFullYear()} De Belingo Con Ángel — Tenerife</p>
+  </div>
+</Layout>
