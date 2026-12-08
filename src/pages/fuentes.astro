@@ -10,6 +10,7 @@ const tipos = Object.entries(porTipo).sort((a, b) => b[1] - a[1]);
 const municipios = [...new Set(cuentas.map((c: any) => c.municipio).filter(Boolean))].sort();
 ---
 <Layout title="Fuentes — Verbenas de Tenerife">
+  <div class="wrap">
   <h1>Fuentes</h1>
   <p class="lead">La lista se construye a partir de {cuentas.length} cuentas seguidas en Facebook, clasificadas por tipo. Esta es la lista de cuentas, sin datos personales: solo nombre, tipo y municipio.</p>
 
@@ -31,4 +32,5 @@ const municipios = [...new Set(cuentas.map((c: any) => c.municipio).filter(Boole
   </table>
 
   <p><a href={`${import.meta.env.BASE_URL}`}>← Volver a la lista</a></p>
+  </div>
 </Layout>
