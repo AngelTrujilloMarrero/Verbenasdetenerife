@@ -1,0 +1,123 @@
+---
+import Layout from '../layouts/Layout.astro';
+import verbenasLocal from '../../data/verbenas.json';
+
+const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.firebasedatabase.app';
+// Solo se usa la URL pública de la base de datos. No hay apiKey ni secretos en este sitio.
+const local = Array.isArray(verbenasLocal) ? verbenasLocal : [];
+const municipios = [...new Set(local.map((v: any) => v.municipio).filter(Boolean))].sort();
+---
+<Layout title="Verbenas de Tenerife">
+  <h1>Verbenas de Tenerife</h1>
+  <p class="lead">La lista semanal de verbenas de la isla: fecha, lugar, hora y artista u orquesta, con enlace a la fuente original.</p>
+
+  <div class="filters">
+    <label>
+      Municipio
+      <select id="f-municipio">
+        <option value="">Todos</option>
+        {municipios.map((m) => <option value={m}>{m}</option>)}
+      </select>
+    </label>
+    <label>
+      Fecha
+      <input type="date" id="f-fecha" />
+    </label>
+    <label>
+      Buscar artista o lugar
+      <input type="search" id="f-texto" placeholder="Orquesta, grupo, plaza…" />
+    </label>
+  </div>
+
+  <p class="note" id="contador"></p>
+
+  <div class="empty" id="vacio">
+    <h2>Aún no hay verbenas publicadas</h2>
+    <p>La primera lista semanal llega el <strong>viernes 11 de diciembre de 2026 a las 19:30</strong>, hora de Canarias, tras contrastar los barridos de la semana con la publicación de Sili García.</p>
+    <p>Vuelve entonces, o consulta el <a href={`${import.meta.env.BASE_URL}metodo/`}>método de recopilación</a>.</p>
+  </div>
+
+  <ul class="cards" id="lista"></ul>
+
+  <section>
+    <h2>Cómo se hace la lista</h2>
+    <p>Cada semana se revisan las publicaciones de comisiones de fiestas, grupos y orquestas, ayuntamientos y la página Verbenas Canarias, y el viernes por la tarde se contrastan con la lista de Sili García. El sábado por la mañana se repasan solo los cambios y cancelaciones. Todo se guarda en la base de datos y se publica aquí unificado.</p>
+    <p><a href={`${import.meta.env.BASE_URL}metodo/`}>Ver el método completo →</a></p>
+  </section>
+
+  <script define:vars={{ local, DB_URL }}>
+    const listaEl = document.getElementById('lista');
+    const vacioEl = document.getElementById('vacio');
+    const contadorEl = document.getElementById('contador');
+    const fMunicipio = document.getElementById('f-municipio');
+    const fFecha = document.getElementById('f-fecha');
+    const fTexto = document.getElementById('f-texto');
+
+    function normalizar(datos) {
+      if (!datos) return [];
+      const arr = Array.isArray(datos) ? datos : Object.values(datos);
+      return arr.filter(Boolean).map((v) => ({
+        fecha: v.fecha || '',
+        hora: v.hora || '',
+        lugar: v.lugar || '',
+        municipio: v.municipio || '',
+        artista: v.artista || '',
+        fuente: v.fuente || '',
+        fuente_url: v.fuente_url || v.url || '',
+      }));
+    }
+
+    function formatearFecha(iso) {
+      if (!iso) return 'Fecha por confirmar';
+      const d = new Date(iso + 'T12:00:00');
+      if (isNaN(d)) return iso;
+      return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    let verbenas = normalizar(local);
+
+    function render() {
+      const mun = fMunicipio.value;
+      const fecha = fFecha.value;
+      const texto = fTexto.value.trim().toLowerCase();
+      const filtradas = verbenas
+        .filter((v) => !mun || v.municipio === mun)
+        .filter((v) => !fecha || v.fecha === fecha)
+        .filter((v) => !texto || `${v.artista} ${v.lugar} ${v.municipio}`.toLowerCase().includes(texto))
+        .sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '') || (a.hora || '').localeCompare(b.hora || ''));
+
+      listaEl.innerHTML = filtradas.map((v) => `
+        <li class="card">
+          <p class="fecha">${formatearFecha(v.fecha)}</p>
+          <h2>${v.artista || 'Verbena'}</h2>
+          <p>${v.lugar ? `📍 ${v.lugar}` : ''}${v.municipio ? `, ${v.municipio}` : ''}</p>
+          ${v.hora ? `<p>🕘 ${v.hora}</p>` : ''}
+          ${v.fuente_url ? `<p><a href="${v.fuente_url}" target="_blank" rel="noopener">Fuente original ↗</a></p>` : (v.fuente ? `<p class="note">Fuente: ${v.fuente}</p>` : '')}
+        </li>`).join('');
+
+      vacioEl.style.display = filtradas.length ? 'none' : '';
+      contadorEl.textContent = filtradas.length
+        ? `${filtradas.length} verbena${filtradas.length === 1 ? '' : 's'}`
+        : '';
+    }
+
+    [fMunicipio, fFecha, fTexto].forEach((el) => el.addEventListener('input', render));
+    render();
+
+    // Datos en vivo desde Realtime Database (lectura pública por REST, sin apiKey).
+    fetch(`${DB_URL}/verbenas.json`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((datos) => {
+        const remoto = normalizar(datos);
+        if (remoto.length) {
+          verbenas = remoto;
+          const muns = [...new Set(remoto.map((v) => v.municipio).filter(Boolean))].sort();
+          const actual = fMunicipio.value;
+          fMunicipio.innerHTML = '<option value="">Todos</option>' + muns.map((m) => `<option value="${m}">${m}</option>`).join('');
+          fMunicipio.value = actual;
+          render();
+        }
+      })
+      .catch(() => { /* Sin conexión a la base de datos: se muestra la copia local. */ });
+  </script>
+</Layout>
