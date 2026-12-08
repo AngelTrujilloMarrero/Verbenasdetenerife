@@ -6,10 +6,13 @@ const DB_URL = 'https://verbenasdetenerife-b9f68-default-rtdb.europe-west1.fireb
 // Solo se usa la URL pública de la base de datos. No hay apiKey ni secretos en este sitio.
 const local = Array.isArray(verbenasLocal) ? verbenasLocal : [];
 const municipios = [...new Set(local.map((v: any) => v.municipio).filter(Boolean))].sort();
+const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sort().pop() || '';
 ---
-<Layout title="Verbenas de Tenerife">
-  <h1>Verbenas de Tenerife</h1>
-  <p class="lead">La lista semanal de verbenas de la isla: fecha, lugar, hora y artista u orquesta, con enlace a la fuente original.</p>
+<Layout title="DE BELINGO CON ÁNGEL - Verbenas en Tenerife">
+  <div class="banner">
+    <h1>🎵 Próximas Verbenas 🎵</h1>
+    <div><span class="actualizado">🕘 ACTUALIZADO: <b>{actualizada ? new Date(actualizada + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</b></span></div>
+  </div>
 
   <div class="filters">
     <label>
@@ -25,24 +28,38 @@ const municipios = [...new Set(local.map((v: any) => v.municipio).filter(Boolean
     </label>
     <label>
       Buscar artista o lugar
-      <input type="search" id="f-texto" placeholder="Orquesta, grupo, plaza…" />
+      <input type="search" id="f-texto" placeholder="Busca por municipio, orquesta o lugar…" />
     </label>
   </div>
 
-  <p class="note" id="contador"></p>
+  <p class="note" id="contador" style="text-align:center"></p>
 
   <div class="empty" id="vacio">
-    <h2>Aún no hay verbenas publicadas</h2>
-    <p>La primera lista semanal llega el <strong>viernes 11 de diciembre de 2026 a las 19:30</strong>, hora de Canarias, tras contrastar los barridos de la semana con la publicación de Sili García.</p>
-    <p>Vuelve entonces, o consulta el <a href={`${import.meta.env.BASE_URL}metodo/`}>método de recopilación</a>.</p>
+    <h2>No se encontraron verbenas</h2>
+    <p>Prueba con otro municipio u orquesta.</p>
   </div>
 
-  <ul class="cards" id="lista"></ul>
+  <div class="wrap" id="lista"></div>
 
-  <section>
+  <div class="leyenda" id="leyenda">
+    <span><i style="background:#60a5fa"></i>Baile Normal</span>
+    <span><i style="background:#ef4444"></i>FIN DE AÑO</span>
+  </div>
+
+  <section class="wrap">
     <h2>Cómo se hace la lista</h2>
-    <p>Cada semana se revisan las publicaciones de comisiones de fiestas, grupos y orquestas, ayuntamientos y la página Verbenas Canarias, y el viernes por la tarde se contrastan con la lista de Sili García. El sábado por la mañana se repasan solo los cambios y cancelaciones. Todo se guarda en la base de datos y se publica aquí unificado.</p>
+    <p class="lead">Cada semana se revisan las publicaciones de comisiones de fiestas, grupos y orquestas, ayuntamientos y la página Verbenas Canarias, y el viernes por la tarde se contrastan con la lista de Sili García. El sábado por la mañana se repasan solo los cambios y cancelaciones. Todo se guarda en la base de datos y se publica aquí unificado.</p>
     <p><a href={`${import.meta.env.BASE_URL}metodo/`}>Ver el método completo →</a></p>
+  </section>
+
+  <section class="muro" id="muro">
+    <div class="muro-banner">
+      <h3>💬 Muro de Mensajes</h3>
+      <div><span class="muro-estado"><span class="punto"></span>Muro Abierto</span></div>
+    </div>
+    <div class="muro-cuerpo">
+      <p class="note">El muro de la antigua web guardaba los mensajes en Firebase y permitía respuestas anidadas. En esta web el muro aún no está conectado: todavía no hay mensajes guardados ni se puede publicar. Cuando se conecte, aparecerán aquí los mensajes de la comunidad.</p>
+    </div>
   </section>
 
   <script define:vars={{ local, DB_URL }}>
@@ -57,24 +74,31 @@ const municipios = [...new Set(local.map((v: any) => v.municipio).filter(Boolean
       if (!datos) return [];
       const arr = Array.isArray(datos) ? datos : Object.values(datos);
       return arr.filter(Boolean).map((v) => ({
-        fecha: v.fecha || '',
-        hora: v.hora || '',
-        lugar: v.lugar || '',
-        municipio: v.municipio || '',
-        artista: v.artista || '',
-        fuente: v.fuente || '',
-        fuente_url: v.fuente_url || v.url || '',
+        fecha: v.fecha || '', hora: v.hora || '', lugar: v.lugar || '',
+        municipio: v.municipio || '', artista: v.artista || '',
+        fuente: v.fuente || '', fuente_url: v.fuente_url || v.url || '',
+        formato: v.formato || '',
       }));
     }
-
-    function formatearFecha(iso) {
+    function tipoDe(v) { return (v.fecha === '2026-12-31' || v.fecha.endsWith('-12-31')) ? 'FIN DE AÑO' : 'Baile Normal'; }
+    function formatearDia(iso) {
       if (!iso) return 'Fecha por confirmar';
       const d = new Date(iso + 'T12:00:00');
       if (isNaN(d)) return iso;
       return d.toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     }
+    function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function mapsLink(v) {
+      const q = encodeURIComponent([v.lugar, v.municipio, 'Tenerife'].filter(Boolean).join(', '));
+      return `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=transit`;
+    }
+    function driveLink(v) {
+      const q = encodeURIComponent([v.lugar, v.municipio, 'Tenerife'].filter(Boolean).join(', '));
+      return `https://www.google.com/maps/dir/?api=1&destination=${q}&travelmode=driving`;
+    }
 
     let verbenas = normalizar(local);
+    const abierto = new Set();
 
     function render() {
       const mun = fMunicipio.value;
@@ -86,25 +110,60 @@ const municipios = [...new Set(local.map((v: any) => v.municipio).filter(Boolean
         .filter((v) => !texto || `${v.artista} ${v.lugar} ${v.municipio}`.toLowerCase().includes(texto))
         .sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '') || (a.hora || '').localeCompare(b.hora || ''));
 
-      listaEl.innerHTML = filtradas.map((v) => `
-        <li class="card">
-          <p class="fecha">${formatearFecha(v.fecha)}</p>
-          <h2>${v.artista || 'Verbena'}</h2>
-          <p>${v.lugar ? `📍 ${v.lugar}` : ''}${v.municipio ? `, ${v.municipio}` : ''}</p>
-          ${v.hora ? `<p>🕘 ${v.hora}</p>` : ''}
-          ${v.fuente_url ? `<p><a href="${v.fuente_url}" target="_blank" rel="noopener">Fuente original ↗</a></p>` : (v.fuente ? `<p class="note">Fuente: ${v.fuente}</p>` : '')}
-        </li>`).join('');
+      const porDia = {};
+      filtradas.forEach((v) => { (porDia[v.fecha || ''] = porDia[v.fecha || ''] || []).push(v); });
+
+      listaEl.innerHTML = Object.keys(porDia).sort().map((dia) => `
+        <div class="dia">
+          <div class="dia-titulo"><h3>📅 ${esc(formatearDia(dia))} 📅</h3></div>
+          <ul class="cards">
+            ${porDia[dia].map((v, i) => {
+              const id = `${dia}-${i}`;
+              const tipo = tipoDe(v);
+              const cls = tipo === 'FIN DE AÑO' ? 'tipo-fin-ano' : 'tipo-baile';
+              const open = abierto.has(id);
+              return `
+            <li class="card ${cls}" data-id="${id}">
+              <div class="card-top">
+                <span class="card-hora">${esc(v.hora || '—')} <small>H</small></span>
+                ${tipo !== 'Baile Normal' ? `<span class="card-tipo">${esc(tipo)}</span>` : ''}
+                <span class="card-lugar">📍 ${esc(v.lugar ? v.lugar + ', ' : '')}${esc(v.municipio)}</span>
+                <span style="color:#9ca3af">🌤️ Tiempo: pendiente de AEMET</span>
+              </div>
+              <div class="card-sep"><span>De Belingo con Ángel</span></div>
+              <div class="card-artista">🎵 <span>${esc(v.artista || 'Verbena')}</span></div>
+              ${open ? `
+              <div class="card-detalle">
+                <h4>ℹ️ Información de la verbena</h4>
+                ${v.fuente ? `<p>Fuente: ${esc(v.fuente)}${v.formato ? ` (${esc(v.formato)})` : ''}</p>` : ''}
+                <div class="botones">
+                  <a class="boton boton-titsa" href="${mapsLink(v)}" target="_blank" rel="noopener">🚌 TITSA</a>
+                  <a class="boton boton-maps" href="${driveLink(v)}" target="_blank" rel="noopener">🧭 Cómo llegar</a>
+                  ${v.fuente_url ? `<a class="boton boton-fuente" href="${esc(v.fuente_url)}" target="_blank" rel="noopener">Fuente original ↗</a>` : ''}
+                </div>
+                <p class="note" style="margin-top:.75rem">Recomendamos visitar las redes sociales oficiales de las orquestas para confirmar horarios y posibles cambios de última hora.</p>
+              </div>` : ''}
+            </li>`;
+            }).join('')}
+          </ul>
+        </div>`).join('');
+
+      listaEl.querySelectorAll('.card').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('a')) return;
+          const id = el.dataset.id;
+          if (abierto.has(id)) abierto.delete(id); else abierto.add(id);
+          render();
+        });
+      });
 
       vacioEl.style.display = filtradas.length ? 'none' : '';
-      contadorEl.textContent = filtradas.length
-        ? `${filtradas.length} verbena${filtradas.length === 1 ? '' : 's'}`
-        : '';
+      contadorEl.textContent = filtradas.length ? `${filtradas.length} verbena${filtradas.length === 1 ? '' : 's'}` : '';
     }
 
     [fMunicipio, fFecha, fTexto].forEach((el) => el.addEventListener('input', render));
     render();
 
-    // Datos en vivo desde Realtime Database (lectura pública por REST, sin apiKey).
     fetch(`${DB_URL}/verbenas.json`)
       .then((r) => (r.ok ? r.json() : null))
       .then((datos) => {
@@ -113,7 +172,7 @@ const municipios = [...new Set(local.map((v: any) => v.municipio).filter(Boolean
           verbenas = remoto;
           const muns = [...new Set(remoto.map((v) => v.municipio).filter(Boolean))].sort();
           const actual = fMunicipio.value;
-          fMunicipio.innerHTML = '<option value="">Todos</option>' + muns.map((m) => `<option value="${m}">${m}</option>`).join('');
+          fMunicipio.innerHTML = '<option value="">Todos</option>' + muns.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join('');
           fMunicipio.value = actual;
           render();
         }
