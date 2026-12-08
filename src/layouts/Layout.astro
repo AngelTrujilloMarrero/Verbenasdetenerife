@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Lista semanal de verbenas en Tenerife: fecha, lugar, hora y artista.' } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<!doctype html>
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+    <link rel="stylesheet" href={`${base}styles.css`} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="brand" href={base}>🎶 Verbenas de Tenerife</a>
+        <nav>
+          <a href={base}>Lista</a>
+          <a href={`${base}metodo/`}>Método</a>
+          <a href={`${base}fuentes/`}>Fuentes</a>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Lista semanal recopilada a partir de publicaciones públicas en Facebook. Verifica siempre la hora y el lugar en la fuente original antes de salir.</p>
+      </div>
+    </footer>
+  </body>
+</html>
