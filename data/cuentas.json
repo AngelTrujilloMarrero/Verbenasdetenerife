@@ -1,1346 +1,1352 @@
 [
-  {
-    "nombre": "Ayuntamiento Buenavista del Norte",
-    "tipo": "Ayuntamiento",
-    "municipio": "Buenavista del Norte",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de Arona",
-    "tipo": "Ayuntamiento",
-    "municipio": "Arona",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de Candelaria",
-    "tipo": "Ayuntamiento",
-    "municipio": "Candelaria",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de El Rosario",
-    "tipo": "Ayuntamiento",
-    "municipio": "El Rosario",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de Granadilla de Abona",
-    "tipo": "Ayuntamiento",
-    "municipio": "Granadilla de Abona",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de Guía de Isora",
-    "tipo": "Ayuntamiento",
-    "municipio": "Guía de Isora",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de Güímar - Tenerife",
-    "tipo": "Ayuntamiento",
-    "municipio": "Güímar",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de La Matanza de Acentejo",
-    "tipo": "Ayuntamiento",
-    "municipio": "La Matanza de Acentejo",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de La Victoria de Acentejo",
-    "tipo": "Ayuntamiento",
-    "municipio": "La Victoria de Acentejo",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de Los Realejos",
-    "tipo": "Ayuntamiento",
-    "municipio": "Los Realejos",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de Puerto de la Cruz",
-    "tipo": "Ayuntamiento",
-    "municipio": "Puerto de la Cruz",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de Tegueste",
-    "tipo": "Ayuntamiento",
-    "municipio": "Tegueste",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de Vilaflor de Chasna",
-    "tipo": "Ayuntamiento",
-    "municipio": "Vilaflor de Chasna",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento de Villa de Arico",
-    "tipo": "Ayuntamiento",
-    "municipio": "Arico",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento Garachico",
-    "tipo": "Ayuntamiento",
-    "municipio": "Garachico",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento La Laguna",
-    "tipo": "Ayuntamiento",
-    "municipio": "La Laguna",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento San Miguel de Abona",
-    "tipo": "Ayuntamiento",
-    "municipio": "San Miguel de Abona",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento Santa Úrsula",
-    "tipo": "Ayuntamiento",
-    "municipio": "Santa Úrsula",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento Santiago del Teide",
-    "tipo": "Ayuntamiento",
-    "municipio": "Santiago del Teide",
-    "anio": ""
-  },
-  {
-    "nombre": "Ayuntamiento Villa de Los Silos",
-    "tipo": "Ayuntamiento",
-    "municipio": "Los Silos",
-    "anio": ""
-  },
-  {
-    "nombre": "Concejalía de Cultura y Fiestas del Ayuntamiento de Granadilla de Abona",
-    "tipo": "Ayuntamiento",
-    "municipio": "Granadilla de Abona",
-    "anio": ""
-  },
-  {
-    "nombre": "Excmo Ayuntamiento de Icod de los Vinos",
-    "tipo": "Ayuntamiento",
-    "municipio": "Icod de los Vinos",
-    "anio": ""
-  },
-  {
-    "nombre": "Ilustre Ayuntamiento de Fasnia",
-    "tipo": "Ayuntamiento",
-    "municipio": "Fasnia",
-    "anio": ""
-  },
-  {
-    "nombre": "Ilustre Ayuntamiento de La Guancha",
-    "tipo": "Ayuntamiento",
-    "municipio": "La Guancha",
-    "anio": ""
-  },
-  {
-    "nombre": "Prensa Ayuntamiento La Orotava",
-    "tipo": "Ayuntamiento",
-    "municipio": "La Orotava",
-    "anio": ""
-  },
-  {
-    "nombre": "Banda Loca",
-    "tipo": "Banda",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Carnaval de Las Palmas de Gran Canaria",
-    "tipo": "Carnaval",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Carnaval de Santa Cruz de Tenerife",
-    "tipo": "Carnaval",
-    "municipio": "Santa Cruz de Tenerife",
-    "anio": ""
-  },
-  {
-    "nombre": "Carnaval Internacional de Puerto de la Cruz",
-    "tipo": "Carnaval",
-    "municipio": "Puerto de la Cruz",
-    "anio": ""
-  },
-  {
-    "nombre": "Mundocarnavaltenerife",
-    "tipo": "Carnaval",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión De Fiesta San Luis Gonzaga",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de fiestas  de Armeñime 2027",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2027"
-  },
-  {
-    "nombre": "Comisión de Fiestas 2027.  Icod el Alto",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2027"
-  },
-  {
-    "nombre": "Comisión de Fiestas Agua Dulce 2026",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2026"
-  },
-  {
-    "nombre": "Comisión de Fiestas Casas de la Cumbre",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de Fiestas de La Santa Cruz de Ofra-LasMantecas",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de Fiestas El Palmar - Buenavista del Norte",
-    "tipo": "Comisión de fiestas",
-    "municipio": "Buenavista del Norte",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de Fiestas en Honor a San Antonio de Pauda, El Pinalete 2024-2025",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "20242025"
-  },
-  {
-    "nombre": "Comisión De Fiestas En Honor a San José - El Escobonal",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de Fiestas La Cisnera 2026",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2026"
-  },
-  {
-    "nombre": "Comisión de fiestas La Piedad",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de fiestas Las Maretas 2026",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2026"
-  },
-  {
-    "nombre": "Comisión de Fiestas Mesa del Mar",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de Fiestas Ntra Sra de Begoña, Almáciga",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de Fiestas Ntra. Sra. de Las Mercedes 2027 - La Cruz Santa",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2027"
-  },
-  {
-    "nombre": "Comisión de Fiestas Palo Blanco 2025",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2025"
-  },
-  {
-    "nombre": "Comisión de Fiestas Playa San Juan 2027",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2027"
-  },
-  {
-    "nombre": "Comisión de fiestas San Antonio de Padua - La Medida y Pájara",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de Fiestas San Bartolomé de Geneto",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de Fiestas San Francisco Javier de Güímar Volcan de Abajo",
-    "tipo": "Comisión de fiestas",
-    "municipio": "Güímar",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión De Fiestas San Matías",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de Fiestas San Miguel de Geneto 2026",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2026"
-  },
-  {
-    "nombre": "Comisión de Fiestas Santa Ana 2026 Tamaimo",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2026"
-  },
-  {
-    "nombre": "Comisión de Fiestas Santas Cruces de Ravelo",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de fiestas Tagoro-Tacoronte",
-    "tipo": "Comisión de fiestas",
-    "municipio": "Tacoronte",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de fiestas Tejina 2026",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2026"
-  },
-  {
-    "nombre": "Comisión de Fiestas Tigaiga",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de Fiestas Valleseco",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Comisión de fiestas Virgen del Carmen 2025/26 Playa de San Marcos",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2025"
-  },
-  {
-    "nombre": "Comisión fiestas San Fermín 2027 Hoya Ana Díaz",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": "2027"
-  },
-  {
-    "nombre": "Comisión San Pedro El Calvario",
-    "tipo": "Comisión de fiestas",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Arona Fiestas",
-    "tipo": "Fiestas (página)",
-    "municipio": "Arona",
-    "anio": ""
-  },
-  {
-    "nombre": "Asociación de Fiestas La Santa Cruz- La Cruz Santa",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Concejalía de Fiestas Los Realejos",
-    "tipo": "Fiestas (página)",
-    "municipio": "Los Realejos",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiesta del Son",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiesta Las Eras",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiesta San Andrés",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiesta San Jose Manzanillas - Silos",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas Agosto La Victoria",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas Alcalá 2027",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": "2027"
-  },
-  {
-    "nombre": "Fiestas Cueva del Polvo 2025",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": "2025"
-  },
-  {
-    "nombre": "Fiestas De Bajamar",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas de Chío San Antonio Abad",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas de El BATAN",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas de El Tablado",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas De La Cruz La Vera \"Santa Ursula\"",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas de La Zarza - Fasnia",
-    "tipo": "Fiestas (página)",
-    "municipio": "Fasnia",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas de Las Aguas",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas de Las Cuevecitas",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas de Sabina Alta",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas de San José Obrero",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas de Teno Alto",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas de Valle Jiménez",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas Del Carmen Garachico",
-    "tipo": "Fiestas (página)",
-    "municipio": "Garachico",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas del Puertito de Güimar",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas del Rosario, Tejina de Isora 2026",
-    "tipo": "Fiestas (página)",
-    "municipio": "El Rosario",
-    "anio": "2026"
-  },
-  {
-    "nombre": "Fiestas Del Sobradillo 2027",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": "2027"
-  },
-  {
-    "nombre": "Fiestas El Molledo 2026",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": "2026"
-  },
-  {
-    "nombre": "Fiestas En Honor a La Cruz y Santa Marta",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas en Honor a San Mateo 2027",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": "2027"
-  },
-  {
-    "nombre": "Fiestas Igueste de candelaria",
-    "tipo": "Fiestas (página)",
-    "municipio": "Candelaria",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas Lomo de Mena",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas Orotava",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas Patronales de Fasnia",
-    "tipo": "Fiestas (página)",
-    "municipio": "Fasnia",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas Puerto de la Cruz",
-    "tipo": "Fiestas (página)",
-    "municipio": "Puerto de la Cruz",
-    "anio": ""
-  },
-  {
-    "nombre": "Fiestas Puerto de Santiago 2027",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": "2027"
-  },
-  {
-    "nombre": "Fiestas y Romería de San Roque",
-    "tipo": "Fiestas (página)",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Sili Garcia",
-    "tipo": "Fuente principal",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Acontra Grupo Musical",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Acontratiempo",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Acorde",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Armonía Latina",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Atenia",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Bomba",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo generacion zero",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Guaydil",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Isleño",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Isleño",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo La Calle",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo La Formula",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Latin Sound",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo LD",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Nueva Ilusion",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo nueva latina",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo OLKIS",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "GRUPO PA TI",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Paraiso",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Relieve",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Son Sabor - Tenerife",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Swing Latino canarias",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupo Toke Latino",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Grupokimbara",
-    "tipo": "Grupo musical",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "AH Orquesta Son Sin Limite",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Argelio Rodríguez y Orquesta Casablanca",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "La Orquesta Sonora Olympia",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "La Orquesta Sonora Olympia.",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Acapulco",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Armonia Show",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Atlantic",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Columbia De Barranco Hondo",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Corinto Band",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Dinacord",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta El Bembé",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta El Combo Dominicano",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Generasión Tenerife",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Gomeray",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Guayaba",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta La Sabrosa",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Maracaibo",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Maraury",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "ORQUESTA OROTAVA",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Revelación",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Tejina",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Tenerife",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Teymar",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta The Boys Machine",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta The Caracas Latin Brothers",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquesta Tropin",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "OrquestaGuaracha",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Orquestawamampy",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Tímbara orquesta",
-    "tipo": "Orquesta",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "20minutos.es",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "AAVV Princesa Iraya de San Bartolomé de Geneto",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Alan de Vera",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Alexis Gonzalez Rodriguez",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Arona Cultura",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "Arona",
-    "anio": ""
-  },
-  {
-    "nombre": "Arturo Castillo",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Baile Piñata La Orotava",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "La Orotava",
-    "anio": ""
-  },
-  {
-    "nombre": "Barrio de El Calvario. Santa Úrsula - Tenerife",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "Santa Úrsula",
-    "anio": ""
-  },
-  {
-    "nombre": "Bienestar La Laguna",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "La Laguna",
-    "anio": ""
-  },
-  {
-    "nombre": "Canarias Te Quiero",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Canarias Vive",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Canariasmusic",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Centro Socio Cultural Anaga  y AV Voz del Valle. Pueblo de Taganana.",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Cestos y Bollos de Icod de los Vinos",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "Icod de los Vinos",
-    "anio": ""
-  },
-  {
-    "nombre": "Claudio David Gonzalez Hernandez",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Club de fans Pepe Benavente",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Cultura La Laguna",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "La Laguna",
-    "anio": ""
-  },
-  {
-    "nombre": "Daidamartin",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "David Perez",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Diario de Avisos",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Distrito Anaga de Santa Cruz",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Dorada Band",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Dúo Musical Sergio y Elías",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Edwin Rivera",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Efraín Mártin",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "El Día - Tenerife",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Elicio Músico Animador",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Enrique Prieto Montesino",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Espectaculos Odetenerife SL",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Espectaculos Tenerife",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Eventalia Group",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Fonsi Rodríguez",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Gador Producciones y Eventos",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Gaspar Lorenzo",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Guillermo Melian Fernandez",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Iván Cacú Oficial",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "JOHNNY MAQUINARIA",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Johnny Rafael Jimenez Lopez",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Jovensensacion Lg",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Juan Pedro Falcón",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Kiko Foronda Gomeray",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "La Voz de La Jaca",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Los Jardineros - Tenerife",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Los Volcánicos",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Maikel Jimenez J",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Malibu band",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "ManaVy Band",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Manny Manuel Live",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Maquinaria band",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Moise González",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Nueva Línea",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "NUEVO KLAN",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Pasión Gomera",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Pedro Gregorio Luis Sacramento",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Pedro Rafael Reyes Méndez",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Rafael Flores El Morocho",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Rincón de Canarias - Igueste San Andrés",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Romen Rodriguez",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Rumberos Fm Tenerife",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Samady Band",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "San Martín De Porres Los Realejos",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "Los Realejos",
-    "anio": ""
-  },
-  {
-    "nombre": "Santi Junior SJr",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "SAOCO",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Sensación Gomera",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Son Canarias",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Sonopluss Canarias S.L.",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Sonora Canarias Audiovisuales",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Suso Expósito",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Tejina.org",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Tenerife en Activo",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Verbenas Canarias",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Virginia Guantanamera",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  },
-  {
-    "nombre": "Volcanes y Ciencia Hoy - Volcanoes and Science Today.",
-    "tipo": "Otro / sin clasificar",
-    "municipio": "",
-    "anio": ""
-  }
+ {
+  "nombre": "Ayuntamiento Buenavista del Norte",
+  "tipo": "Ayuntamiento",
+  "municipio": "Buenavista del Norte",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de Arona",
+  "tipo": "Ayuntamiento",
+  "municipio": "Arona",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de Candelaria",
+  "tipo": "Ayuntamiento",
+  "municipio": "Candelaria",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de El Rosario",
+  "tipo": "Ayuntamiento",
+  "municipio": "El Rosario",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de Granadilla de Abona",
+  "tipo": "Ayuntamiento",
+  "municipio": "Granadilla de Abona",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de Guía de Isora",
+  "tipo": "Ayuntamiento",
+  "municipio": "Guía de Isora",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de Güímar - Tenerife",
+  "tipo": "Ayuntamiento",
+  "municipio": "Güímar",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de La Matanza de Acentejo",
+  "tipo": "Ayuntamiento",
+  "municipio": "La Matanza de Acentejo",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de La Victoria de Acentejo",
+  "tipo": "Ayuntamiento",
+  "municipio": "La Victoria de Acentejo",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de Los Realejos",
+  "tipo": "Ayuntamiento",
+  "municipio": "Los Realejos",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de Puerto de la Cruz",
+  "tipo": "Ayuntamiento",
+  "municipio": "Puerto de la Cruz",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de Tegueste",
+  "tipo": "Ayuntamiento",
+  "municipio": "Tegueste",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de Vilaflor de Chasna",
+  "tipo": "Ayuntamiento",
+  "municipio": "Vilaflor de Chasna",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento de Villa de Arico",
+  "tipo": "Ayuntamiento",
+  "municipio": "Arico",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento Garachico",
+  "tipo": "Ayuntamiento",
+  "municipio": "Garachico",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento La Laguna",
+  "tipo": "Ayuntamiento",
+  "municipio": "La Laguna",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento San Miguel de Abona",
+  "tipo": "Ayuntamiento",
+  "municipio": "San Miguel de Abona",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento Santa Úrsula",
+  "tipo": "Ayuntamiento",
+  "municipio": "Santa Úrsula",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento Santiago del Teide",
+  "tipo": "Ayuntamiento",
+  "municipio": "Santiago del Teide",
+  "anio": ""
+ },
+ {
+  "nombre": "Ayuntamiento Villa de Los Silos",
+  "tipo": "Ayuntamiento",
+  "municipio": "Los Silos",
+  "anio": ""
+ },
+ {
+  "nombre": "Concejalía de Cultura y Fiestas del Ayuntamiento de Granadilla de Abona",
+  "tipo": "Ayuntamiento",
+  "municipio": "Granadilla de Abona",
+  "anio": ""
+ },
+ {
+  "nombre": "Excmo Ayuntamiento de Icod de los Vinos",
+  "tipo": "Ayuntamiento",
+  "municipio": "Icod de los Vinos",
+  "anio": ""
+ },
+ {
+  "nombre": "Ilustre Ayuntamiento de Fasnia",
+  "tipo": "Ayuntamiento",
+  "municipio": "Fasnia",
+  "anio": ""
+ },
+ {
+  "nombre": "Ilustre Ayuntamiento de La Guancha",
+  "tipo": "Ayuntamiento",
+  "municipio": "La Guancha",
+  "anio": ""
+ },
+ {
+  "nombre": "Prensa Ayuntamiento La Orotava",
+  "tipo": "Ayuntamiento",
+  "municipio": "La Orotava",
+  "anio": ""
+ },
+ {
+  "nombre": "Banda Loca",
+  "tipo": "Banda",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Carnaval de Las Palmas de Gran Canaria",
+  "tipo": "Carnaval",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Carnaval de Santa Cruz de Tenerife",
+  "tipo": "Carnaval",
+  "municipio": "Santa Cruz de Tenerife",
+  "anio": ""
+ },
+ {
+  "nombre": "Carnaval Internacional de Puerto de la Cruz",
+  "tipo": "Carnaval",
+  "municipio": "Puerto de la Cruz",
+  "anio": ""
+ },
+ {
+  "nombre": "Mundocarnavaltenerife",
+  "tipo": "Carnaval",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión De Fiesta San Luis Gonzaga",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de fiestas  de Armeñime 2027",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2027"
+ },
+ {
+  "nombre": "Comisión de Fiestas 2027.  Icod el Alto",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2027"
+ },
+ {
+  "nombre": "Comisión de Fiestas Agua Dulce 2026",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2026"
+ },
+ {
+  "nombre": "Comisión de Fiestas Casas de la Cumbre",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de Fiestas de La Santa Cruz de Ofra-LasMantecas",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de Fiestas El Palmar - Buenavista del Norte",
+  "tipo": "Comisión de fiestas",
+  "municipio": "Buenavista del Norte",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de Fiestas en Honor a San Antonio de Pauda, El Pinalete 2024-2025",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "20242025"
+ },
+ {
+  "nombre": "Comisión De Fiestas En Honor a San José - El Escobonal",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de Fiestas La Cisnera 2026",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2026"
+ },
+ {
+  "nombre": "Comisión de fiestas La Piedad",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de fiestas Las Maretas 2026",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2026"
+ },
+ {
+  "nombre": "Comisión de Fiestas Mesa del Mar",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de Fiestas Ntra Sra de Begoña, Almáciga",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de Fiestas Ntra. Sra. de Las Mercedes 2027 - La Cruz Santa",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2027"
+ },
+ {
+  "nombre": "Comisión de Fiestas Palo Blanco 2025",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2025"
+ },
+ {
+  "nombre": "Comisión de Fiestas Playa San Juan 2027",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2027"
+ },
+ {
+  "nombre": "Comisión de fiestas San Antonio de Padua - La Medida y Pájara",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de Fiestas San Bartolomé de Geneto",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de Fiestas San Francisco Javier de Güímar Volcan de Abajo",
+  "tipo": "Comisión de fiestas",
+  "municipio": "Güímar",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión De Fiestas San Matías",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de Fiestas San Miguel de Geneto 2026",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2026"
+ },
+ {
+  "nombre": "Comisión de Fiestas Santa Ana 2026 Tamaimo",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2026"
+ },
+ {
+  "nombre": "Comisión de Fiestas Santas Cruces de Ravelo",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de fiestas Tagoro-Tacoronte",
+  "tipo": "Comisión de fiestas",
+  "municipio": "Tacoronte",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de fiestas Tejina 2026",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2026"
+ },
+ {
+  "nombre": "Comisión de Fiestas Tigaiga",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de Fiestas Valleseco",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Comisión de fiestas Virgen del Carmen 2025/26 Playa de San Marcos",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2025"
+ },
+ {
+  "nombre": "Comisión fiestas San Fermín 2027 Hoya Ana Díaz",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": "2027"
+ },
+ {
+  "nombre": "Comisión San Pedro El Calvario",
+  "tipo": "Comisión de fiestas",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Arona Fiestas",
+  "tipo": "Fiestas (página)",
+  "municipio": "Arona",
+  "anio": ""
+ },
+ {
+  "nombre": "Asociación de Fiestas La Santa Cruz- La Cruz Santa",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Concejalía de Fiestas Los Realejos",
+  "tipo": "Fiestas (página)",
+  "municipio": "Los Realejos",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiesta del Son",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiesta Las Eras",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiesta San Andrés",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiesta San Jose Manzanillas - Silos",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas Agosto La Victoria",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas Alcalá 2027",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": "2027"
+ },
+ {
+  "nombre": "Fiestas Cueva del Polvo 2025",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": "2025"
+ },
+ {
+  "nombre": "Fiestas De Bajamar",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas de Chío San Antonio Abad",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas de El BATAN",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas de El Tablado",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas De La Cruz La Vera \"Santa Ursula\"",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas de La Zarza - Fasnia",
+  "tipo": "Fiestas (página)",
+  "municipio": "Fasnia",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas de Las Aguas",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas de Las Cuevecitas",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas de Sabina Alta",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas de San José Obrero",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas de Teno Alto",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas de Valle Jiménez",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas Del Carmen Garachico",
+  "tipo": "Fiestas (página)",
+  "municipio": "Garachico",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas del Puertito de Güimar",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas del Rosario, Tejina de Isora 2026",
+  "tipo": "Fiestas (página)",
+  "municipio": "El Rosario",
+  "anio": "2026"
+ },
+ {
+  "nombre": "Fiestas Del Sobradillo 2027",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": "2027"
+ },
+ {
+  "nombre": "Fiestas El Molledo 2026",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": "2026"
+ },
+ {
+  "nombre": "Fiestas En Honor a La Cruz y Santa Marta",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas en Honor a San Mateo 2027",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": "2027"
+ },
+ {
+  "nombre": "Fiestas Igueste de candelaria",
+  "tipo": "Fiestas (página)",
+  "municipio": "Candelaria",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas Lomo de Mena",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas Orotava",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas Patronales de Fasnia",
+  "tipo": "Fiestas (página)",
+  "municipio": "Fasnia",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas Puerto de la Cruz",
+  "tipo": "Fiestas (página)",
+  "municipio": "Puerto de la Cruz",
+  "anio": ""
+ },
+ {
+  "nombre": "Fiestas Puerto de Santiago 2027",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": "2027"
+ },
+ {
+  "nombre": "Fiestas y Romería de San Roque",
+  "tipo": "Fiestas (página)",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Sili Garcia",
+  "tipo": "Fuente principal",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Acontra Grupo Musical",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Acontratiempo",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Acorde",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Armonía Latina",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Atenia",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Bomba",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo generacion zero",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Guaydil",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Isleño",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Isleño",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo La Calle",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo La Formula",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Latin Sound",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo LD",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Nueva Ilusion",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo nueva latina",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo OLKIS",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "GRUPO PA TI",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Paraiso",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Relieve",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Son Sabor - Tenerife",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Swing Latino canarias",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupo Toke Latino",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Grupokimbara",
+  "tipo": "Grupo musical",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "AH Orquesta Son Sin Limite",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Argelio Rodríguez y Orquesta Casablanca",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "La Orquesta Sonora Olympia",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "La Orquesta Sonora Olympia.",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Acapulco",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Armonia Show",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Atlantic",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Columbia De Barranco Hondo",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Corinto Band",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Dinacord",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta El Bembé",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta El Combo Dominicano",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Generasión Tenerife",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Gomeray",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Guayaba",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta La Sabrosa",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Maracaibo",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Maraury",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "ORQUESTA OROTAVA",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Revelación",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Tejina",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Tenerife",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Teymar",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta The Boys Machine",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta The Caracas Latin Brothers",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquesta Tropin",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "OrquestaGuaracha",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Orquestawamampy",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Tímbara orquesta",
+  "tipo": "Orquesta",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "20minutos.es",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "AAVV Princesa Iraya de San Bartolomé de Geneto",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Alan de Vera",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Alexis Gonzalez Rodriguez",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Arona Cultura",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "Arona",
+  "anio": ""
+ },
+ {
+  "nombre": "Arturo Castillo",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Baile Piñata La Orotava",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "La Orotava",
+  "anio": ""
+ },
+ {
+  "nombre": "Barrio de El Calvario. Santa Úrsula - Tenerife",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "Santa Úrsula",
+  "anio": ""
+ },
+ {
+  "nombre": "Bienestar La Laguna",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "La Laguna",
+  "anio": ""
+ },
+ {
+  "nombre": "Canarias Te Quiero",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Canarias Vive",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Canariasmusic",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Centro Socio Cultural Anaga  y AV Voz del Valle. Pueblo de Taganana.",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Cestos y Bollos de Icod de los Vinos",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "Icod de los Vinos",
+  "anio": ""
+ },
+ {
+  "nombre": "Claudio David Gonzalez Hernandez",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Club de fans Pepe Benavente",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Cultura La Laguna",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "La Laguna",
+  "anio": ""
+ },
+ {
+  "nombre": "Daidamartin",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "David Perez",
+  "tipo": "Cantante",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Diario de Avisos",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Distrito Anaga de Santa Cruz",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Dorada Band",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Dúo Musical Sergio y Elías",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Edwin Rivera",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Efraín Mártin",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "El Día - Tenerife",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Elicio Músico Animador",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Enrique Prieto Montesino",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Espectaculos Odetenerife SL",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Espectaculos Tenerife",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Eventalia Group",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Fonsi Rodríguez",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Gador Producciones y Eventos",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Gaspar Lorenzo",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Guillermo Melian Fernandez",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Iván Cacú Oficial",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "JOHNNY MAQUINARIA",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Johnny Rafael Jimenez Lopez",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Jovensensacion Lg",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Juan Pedro Falcón",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Kiko Foronda Gomeray",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "La Voz de La Jaca",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Los Jardineros - Tenerife",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Los Volcánicos",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Maikel Jimenez J",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Malibu band",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "ManaVy Band",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Manny Manuel Live",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Maquinaria band",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Moise González",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Nueva Línea",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "NUEVO KLAN",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Pasión Gomera",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Pedro Gregorio Luis Sacramento",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Pedro Rafael Reyes Méndez",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Rafael Flores El Morocho",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Rincón de Canarias - Igueste San Andrés",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Romen Rodriguez",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Rumberos Fm Tenerife",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Samady Band",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "San Martín De Porres Los Realejos",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "Los Realejos",
+  "anio": ""
+ },
+ {
+  "nombre": "Santi Junior SJr",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "SAOCO",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Sensación Gomera",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Son Canarias",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Sonopluss Canarias S.L.",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Sonora Canarias Audiovisuales",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Suso Expósito",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Tejina.org",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Tenerife en Activo",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Verbenas Canarias",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Virginia Guantanamera",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "Volcanes y Ciencia Hoy - Volcanoes and Science Today.",
+  "tipo": "Otro / sin clasificar",
+  "municipio": "",
+  "anio": ""
+ },
+ {
+  "nombre": "La Ruta del Cherne",
+  "tipo": "Fuente principal",
+  "municipio": "",
+  "anio": null
+ }
 ]
