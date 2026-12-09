@@ -9,6 +9,13 @@
   "c2025": 74
  },
  {
+  "nombre": "Pepe Benavente",
+  "tipo": "Cantante",
+  "cuentas": [],
+  "c2024": 7,
+  "c2025": 69
+ },
+ {
   "nombre": "Wamampy",
   "tipo": "Orquesta",
   "cuentas": [
@@ -25,6 +32,15 @@
   ],
   "c2024": 4,
   "c2025": 61
+ },
+ {
+  "nombre": "David Pérez",
+  "tipo": "Cantante",
+  "cuentas": [
+   "David Perez"
+  ],
+  "c2024": 3,
+  "c2025": 47
  },
  {
   "nombre": "Calle",
