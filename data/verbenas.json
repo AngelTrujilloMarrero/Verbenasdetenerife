@@ -322,5 +322,41 @@
     "formato": "Web",
     "fecha_detectada": "2026-12-09",
     "estado": "activa"
+  },
+  {
+    "fecha": "2026-12-12",
+    "hora": "19:00",
+    "lugar": "Plaza de Nuestra Señora de la Luz, Guía casco",
+    "municipio": "Guía de Isora",
+    "artista": "Extra, K-Narias, St. Pedro, L4S Ku4tro, Ray Castellano, Virginia Guantanamera",
+    "fuente": "Verbenas Canarias",
+    "fuente_url": "https://facebook.com/61571901525201/posts/pfbid025k7PHy9UkSL6bWYUuQ3ZZa3vE8ni2uZu7Akp4vcsMBNaZpSzG94gfR1YzKRp1JWMl/",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-09",
+    "estado": "activa"
+  },
+  {
+    "fecha": "2026-12-12",
+    "hora": "",
+    "lugar": "Plaza del Tranvía",
+    "municipio": "La Laguna",
+    "artista": "no indicado (dudoso)",
+    "fuente": "FrankyTenerife / Ruta Salsera Tenerife",
+    "fuente_url": "https://www.facebook.com/FrankyTenerife/posts/pfbid02uFUhyPzWoAtVXE3tMBpAACfZ1Kypsy7ZBsRvJepknssXNid2Uvh7nvzvUHuPyBa4l",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-09",
+    "estado": "activa"
+  },
+  {
+    "fecha": "2026-12-18",
+    "hora": "",
+    "lugar": "Valle de Guerra",
+    "municipio": "La Laguna",
+    "artista": "no indicado (dudoso)",
+    "fuente": "FrankyTenerife / Ruta Salsera Tenerife",
+    "fuente_url": "https://www.facebook.com/FrankyTenerife/posts/pfbid02uFUhyPzWoAtVXE3tMBpAACfZ1Kypsy7ZBsRvJepknssXNid2Uvh7nvzvUHuPyBa4l",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-09",
+    "estado": "activa"
   }
 ]

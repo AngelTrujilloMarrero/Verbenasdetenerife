@@ -1365,5 +1365,30 @@
     "cuentas": [],
     "c2024": 0,
     "c2025": 0
+  },
+  {
+    "nombre": "Extra",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Extra"
+    ],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "L4S Ku4tro",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "L4S Ku4tro"
+    ],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Ray Castellano",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
   }
 ]
