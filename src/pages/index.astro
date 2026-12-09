@@ -10,8 +10,19 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
 ---
 <Layout title="DE BELINGO CON ÁNGEL - Verbenas en Tenerife">
   <div class="banner">
-    <h1>🎵 Próximas Verbenas 🎵</h1>
+    <h1>🎵 Próximas Verbenas 🎵
+      <button id="btn-lupa" class="lupa lupa-banner" aria-label="Buscar eventos" title="Buscar">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
+      </button>
+    </h1>
     <div><span class="actualizado">🕘 ACTUALIZADO: <b>{actualizada ? new Date(actualizada + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</b></span></div>
+  </div>
+
+  <div class="buscador-lupa" id="buscador-lupa">
+    <div class="buscador-lupa-caja">
+      <input type="search" id="f-texto" placeholder="Busca por municipio, orquesta o lugar…" aria-label="Buscar eventos por municipio, orquesta o lugar" />
+      <button id="btn-limpiar" class="lupa-limpiar" aria-label="Limpiar búsqueda">✕</button>
+    </div>
   </div>
 
   <div class="filters">
@@ -26,16 +37,6 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       Fecha
       <input type="date" id="f-fecha" />
     </label>
-    <button id="btn-lupa" class="lupa" aria-label="Buscar eventos" title="Buscar">
-      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></svg>
-    </button>
-  </div>
-
-  <div class="buscador-lupa" id="buscador-lupa">
-    <div class="buscador-lupa-caja">
-      <input type="search" id="f-texto" placeholder="Busca por municipio, orquesta o lugar…" aria-label="Buscar eventos por municipio, orquesta o lugar" />
-      <button id="btn-limpiar" class="lupa-limpiar" aria-label="Limpiar búsqueda">✕</button>
-    </div>
   </div>
 
   <p class="note" id="contador" style="text-align:center"></p>
