@@ -242,7 +242,7 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
           <div class="top15-colw">
             <button type="button" class="top15-col${orquestaSel === o.name ? ' sel' : ''}" data-orq="${esc(o.name)}" title="${esc(o.name)}: ${o.count} actuaciones${showAnalysis() ? ' — 👆 Haz clic para ver análisis detallado' : ''}">
               <span class="top15-col-num" style="bottom:calc(${pct}% + 6px)">${o.count}</span>
-              <span class="top15-col-barra" style="height:${pct}%;background:${colorAleatorio()}"></span>
+              <span class="top15-col-barra" style="display:block;width:72%;max-width:52px;border:1px solid #000;border-bottom:0;height:${pct}%;background:${colorAleatorio()}"></span>
             </button>
             <div class="top15-col-etiqueta"><span>${esc(o.name)}</span></div>
           </div>`;
