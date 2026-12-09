@@ -1,1355 +1,1369 @@
 [
- {
-  "nombre": "Sabrosa",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta La Sabrosa"
-  ],
-  "c2024": 7,
-  "c2025": 74
- },
- {
-  "nombre": "Pepe Benavente",
-  "tipo": "Cantante",
-  "cuentas": [],
-  "c2024": 7,
-  "c2025": 69
- },
- {
-  "nombre": "Wamampy",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquestawamampy"
-  ],
-  "c2024": 6,
-  "c2025": 62
- },
- {
-  "nombre": "Generación Zero",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo generacion zero"
-  ],
-  "c2024": 4,
-  "c2025": 61
- },
- {
-  "nombre": "David Pérez",
-  "tipo": "Cantante",
-  "cuentas": [
-   "David Perez"
-  ],
-  "c2024": 3,
-  "c2025": 47
- },
- {
-  "nombre": "Calle",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo La Calle"
-  ],
-  "c2024": 3,
-  "c2025": 46
- },
- {
-  "nombre": "Kimbara",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupokimbara"
-  ],
-  "c2024": 2,
-  "c2025": 46
- },
- {
-  "nombre": "Nueva Línea",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 4,
-  "c2025": 46
- },
- {
-  "nombre": "Tropin",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Tropin"
-  ],
-  "c2024": 2,
-  "c2025": 42
- },
- {
-  "nombre": "Malibú Band",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 5,
-  "c2025": 41
- },
- {
-  "nombre": "Fernandito",
-  "tipo": "Cantante",
-  "cuentas": [],
-  "c2024": 4,
-  "c2025": 41
- },
- {
-  "nombre": "Maquinaria Band",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 3,
-  "c2025": 41
- },
- {
-  "nombre": "Acapulco",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Acapulco"
-  ],
-  "c2024": 4,
-  "c2025": 39
- },
- {
-  "nombre": "Pasión Gomera",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 37
- },
- {
-  "nombre": "Saoco",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 37
- },
- {
-  "nombre": "Guaracha",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "OrquestaGuaracha"
-  ],
-  "c2024": 3,
-  "c2025": 36
- },
- {
-  "nombre": "Arguayo Band",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 34
- },
- {
-  "nombre": "Clase Aparte",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 34
- },
- {
-  "nombre": "Revelación",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Revelación"
-  ],
-  "c2024": 1,
-  "c2025": 31
- },
- {
-  "nombre": "Paraiso",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Paraiso"
-  ],
-  "c2024": 3,
-  "c2025": 28
- },
- {
-  "nombre": "Sensación Gomera",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 3,
-  "c2025": 28
- },
- {
-  "nombre": "Toke Latino",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Toke Latino"
-  ],
-  "c2024": 3,
-  "c2025": 27
- },
- {
-  "nombre": "KDTS",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 4,
-  "c2025": 27
- },
- {
-  "nombre": "Atenia",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Atenia"
-  ],
-  "c2024": 2,
-  "c2025": 26
- },
- {
-  "nombre": "Sonora Olympia",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "La Orquesta Sonora Olympia",
-   "La Orquesta Sonora Olympia."
-  ],
-  "c2024": 3,
-  "c2025": 26
- },
- {
-  "nombre": "Ideales",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 3,
-  "c2025": 26
- },
- {
-  "nombre": "Primera Marcha",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 26
- },
- {
-  "nombre": "Swing Latino",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Swing Latino canarias"
-  ],
-  "c2024": 2,
-  "c2025": 23
- },
- {
-  "nombre": "Corinto Band",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Corinto Band"
-  ],
-  "c2024": 2,
-  "c2025": 22
- },
- {
-  "nombre": "Dorada Band",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 3,
-  "c2025": 21
- },
- {
-  "nombre": "Manuel Dorta",
-  "tipo": "Cantante",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 21
- },
- {
-  "nombre": "Generasión",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Generasión Tenerife"
-  ],
-  "c2024": 2,
-  "c2025": 20
- },
- {
-  "nombre": "Latin Sound",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Latin Sound"
-  ],
-  "c2024": 0,
-  "c2025": 19
- },
- {
-  "nombre": "Atlantic",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Atlantic"
-  ],
-  "c2024": 1,
-  "c2025": 18
- },
- {
-  "nombre": "Banda Loca",
-  "tipo": "Banda",
-  "cuentas": [
-   "Banda Loca"
-  ],
-  "c2024": 2,
-  "c2025": 18
- },
- {
-  "nombre": "Columbia",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Columbia De Barranco Hondo"
-  ],
-  "c2024": 2,
-  "c2025": 18
- },
- {
-  "nombre": "Nueva Ilusión",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Nueva Ilusion"
-  ],
-  "c2024": 2,
-  "c2025": 18
- },
- {
-  "nombre": "Relieve",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Relieve"
-  ],
-  "c2024": 1,
-  "c2025": 18
- },
- {
-  "nombre": "Teide Swing",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 18
- },
- {
-  "nombre": "Gomeray",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Gomeray"
-  ],
-  "c2024": 1,
-  "c2025": 17
- },
- {
-  "nombre": "Grupo Guaydil",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Guaydil"
-  ],
-  "c2024": 2,
-  "c2025": 17
- },
- {
-  "nombre": "Maraury",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Maraury"
-  ],
-  "c2024": 1,
-  "c2025": 17
- },
- {
-  "nombre": "Morocho",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 2,
-  "c2025": 17
- },
- {
-  "nombre": "Armonía Latina",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Armonía Latina"
-  ],
-  "c2024": 5,
-  "c2025": 16
- },
- {
-  "nombre": "Dinacord",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Dinacord"
-  ],
-  "c2024": 1,
-  "c2025": 16
- },
- {
-  "nombre": "Tenerife",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Orquesta Tenerife"
-  ],
-  "c2024": 1,
-  "c2025": 16
- },
- {
-  "nombre": "Macacos",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 16
- },
- {
-  "nombre": "LD",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo LD"
-  ],
-  "c2024": 0,
-  "c2025": 15
- },
- {
-  "nombre": "Maikel Jiménez",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 15
- },
- {
-  "nombre": "Son Sin Límite",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "AH Orquesta Son Sin Limite"
-  ],
-  "c2024": 3,
-  "c2025": 14
- },
- {
-  "nombre": "Manavy Band",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 14
- },
- {
-  "nombre": "Dany García",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 14
- },
- {
-  "nombre": "Maracaibo",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Maracaibo"
-  ],
-  "c2024": 1,
-  "c2025": 13
- },
- {
-  "nombre": "The Boys Machine",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta The Boys Machine"
-  ],
-  "c2024": 2,
-  "c2025": 13
- },
- {
-  "nombre": "Marco Pachanga",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 13
- },
- {
-  "nombre": "Grupo Pa Ti",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "GRUPO PA TI"
-  ],
-  "c2024": 0,
-  "c2025": 12
- },
- {
-  "nombre": "Renzzo",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 12
- },
- {
-  "nombre": "Aparranda2",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 12
- },
- {
-  "nombre": "Son Canarias",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 12
- },
- {
-  "nombre": "Xany Recco",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 11
- },
- {
-  "nombre": "Yo Marc",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 11
- },
- {
-  "nombre": "Teymar",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Teymar"
-  ],
-  "c2024": 1,
-  "c2025": 10
- },
- {
-  "nombre": "Samady Band",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 3,
-  "c2025": 10
- },
- {
-  "nombre": "Amanecer",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 10
- },
- {
-  "nombre": "Fórmula Latina",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 10
- },
- {
-  "nombre": "Victor Déniz",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 10
- },
- {
-  "nombre": "Acontratiempo",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Acontratiempo"
-  ],
-  "c2024": 0,
-  "c2025": 9
- },
- {
-  "nombre": "Tejina",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Tejina"
-  ],
-  "c2024": 0,
-  "c2025": 9
- },
- {
-  "nombre": "Luis Deseda",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 9
- },
- {
-  "nombre": "Proyecto Joven",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 9
- },
- {
-  "nombre": "Guayaba",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Guayaba"
-  ],
-  "c2024": 1,
-  "c2025": 8
- },
- {
-  "nombre": "Sabrosa (Tributo Juan Luis Guerra)",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 8
- },
- {
-  "nombre": "Seisd6",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 8
- },
- {
-  "nombre": "Jose Zalba",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 8
- },
- {
-  "nombre": "Vándalos",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 8
- },
- {
-  "nombre": "Volcánicos",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 8
- },
- {
-  "nombre": "Acorde",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Acorde"
-  ],
-  "c2024": 1,
-  "c2025": 7
- },
- {
-  "nombre": "Una Hora Menos",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 2,
-  "c2025": 7
- },
- {
-  "nombre": "Suso Expósito",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 7
- },
- {
-  "nombre": "Son Sabor",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Son Sabor - Tenerife"
-  ],
-  "c2024": 0,
-  "c2025": 6
- },
- {
-  "nombre": "Aminadad Rodríguez",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 6
- },
- {
-  "nombre": "Kandela",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 6
- },
- {
-  "nombre": "Quimbao La Nuit",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 6
- },
- {
-  "nombre": "Combo Dominicano",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta El Combo Dominicano"
-  ],
-  "c2024": 2,
-  "c2025": 5
- },
- {
-  "nombre": "Grupo Bomba",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Bomba"
-  ],
-  "c2024": 1,
-  "c2025": 5
- },
- {
-  "nombre": "Isleño",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo Isleño"
-  ],
-  "c2024": 0,
-  "c2025": 5
- },
- {
-  "nombre": "Tímbara",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Tímbara orquesta"
-  ],
-  "c2024": 0,
-  "c2025": 5
- },
- {
-  "nombre": "Nuevo Sabor",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 2,
-  "c2025": 5
- },
- {
-  "nombre": "Elicio",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 5
- },
- {
-  "nombre": "Guarapo",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 5
- },
- {
-  "nombre": "Arodi LLanos",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 5
- },
- {
-  "nombre": "Nueva Latina",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo nueva latina"
-  ],
-  "c2024": 1,
-  "c2025": 4
- },
- {
-  "nombre": "Fernando Martín",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 4
- },
- {
-  "nombre": "Mencey Band",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 4
- },
- {
-  "nombre": "Pedro Izquierdo",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 4
- },
- {
-  "nombre": "Santi Pérez",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 4
- },
- {
-  "nombre": "Sergio Tejera (Tributo Frankie Ruíz)",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 4
- },
- {
-  "nombre": "Armonía Show",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta Armonia Show"
-  ],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Orotava",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "ORQUESTA OROTAVA"
-  ],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Andrea Rodríguez",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Arturo Castillo",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Calipson",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Chalana",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Clave De Son",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Clave Pachanga",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Edwin Rivera",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Edwin Rivera (Sabrosa)",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Efraín Martín",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "José Teymar",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Juan Pedro Falcón",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "La Verga",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Maxim",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Monterrojo",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Sergio Aranda",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Tentación Gomera",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Troveros De Asieta",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 3
- },
- {
-  "nombre": "Comandates Del Merengue",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 2
- },
- {
-  "nombre": "101 Brass Band",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Al Sur",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Dúo La Klave",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "El Charro",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "El Flecha",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Enrique Barrios",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Escuela De Calor",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Fascinación Latina",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Fórmula Joven",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Iván Cacú",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Johnny Maquinaria",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Joseph Fonseca (Sabrosa)",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Luna Llena",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Mekánica",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Morisca",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Naomi Vega",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Resistencia Latina",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Ruddy Swing",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Salsa Del Trópico",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Sonia Gil",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Swing Na Ma",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Toño El Bahía",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Toño Morín",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Tributo A Frankie Ruiz",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Venezuela Sweet",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Victoria Escudero",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 2
- },
- {
-  "nombre": "Argelio Rodríguez",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Argelio Rodríguez y Orquesta Casablanca"
-  ],
-  "c2024": 0,
-  "c2025": 1
- },
- {
-  "nombre": "Bembé",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta El Bembé"
-  ],
-  "c2024": 0,
-  "c2025": 1
- },
- {
-  "nombre": "Caracas Latín Brothers",
-  "tipo": "Orquesta",
-  "cuentas": [
-   "Orquesta The Caracas Latin Brothers"
-  ],
-  "c2024": 0,
-  "c2025": 1
- },
- {
-  "nombre": "La Fórmula",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo La Formula"
-  ],
-  "c2024": 0,
-  "c2025": 1
- },
- {
-  "nombre": "Daniel Fumero",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 1
- },
- {
-  "nombre": "Miss Music Band",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 1
- },
- {
-  "nombre": "Parranda El Golpito",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 1,
-  "c2025": 1
- },
- {
-  "nombre": "Acontra Grupo Musical",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Acontra Grupo Musical"
-  ],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Grupo OLKIS",
-  "tipo": "Grupo musical",
-  "cuentas": [
-   "Grupo OLKIS"
-  ],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Tomás Hernández",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Luis de Seda",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Panorama Latino",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Seis de Seis",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "DJ Aitor Llanera",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "DJ Chaqui",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Ni 1 Pelo de Tonto",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "DJ Jacob",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "DJ Quique Serra",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Renzzo El Selector",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Manon",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Too Close",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "DJ Marcos Gorrín",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Duimar",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "DJ Javi Plasencia",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "K-Narias",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "St. Pedro",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Tonny Tun Tun",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "David Afonso",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "DJ La Maldita",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Tony del Cielo",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "DJ Jorge García",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Alex Guzmán",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Lucrecia",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Code",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- },
- {
-  "nombre": "Virginia Guantanamera",
-  "tipo": "Orquesta",
-  "cuentas": [],
-  "c2024": 0,
-  "c2025": 0
- }
+  {
+    "nombre": "Sabrosa",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta La Sabrosa"
+    ],
+    "c2024": 7,
+    "c2025": 74
+  },
+  {
+    "nombre": "Pepe Benavente",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 7,
+    "c2025": 69
+  },
+  {
+    "nombre": "Wamampy",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquestawamampy"
+    ],
+    "c2024": 6,
+    "c2025": 62
+  },
+  {
+    "nombre": "Generación Zero",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo generacion zero"
+    ],
+    "c2024": 4,
+    "c2025": 61
+  },
+  {
+    "nombre": "David Pérez",
+    "tipo": "Cantante",
+    "cuentas": [
+      "David Perez"
+    ],
+    "c2024": 3,
+    "c2025": 47
+  },
+  {
+    "nombre": "Calle",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo La Calle"
+    ],
+    "c2024": 3,
+    "c2025": 46
+  },
+  {
+    "nombre": "Kimbara",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupokimbara"
+    ],
+    "c2024": 2,
+    "c2025": 46
+  },
+  {
+    "nombre": "Nueva Línea",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 4,
+    "c2025": 46
+  },
+  {
+    "nombre": "Tropin",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Tropin"
+    ],
+    "c2024": 2,
+    "c2025": 42
+  },
+  {
+    "nombre": "Malibú Band",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 5,
+    "c2025": 41
+  },
+  {
+    "nombre": "Fernandito",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 4,
+    "c2025": 41
+  },
+  {
+    "nombre": "Maquinaria Band",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 3,
+    "c2025": 41
+  },
+  {
+    "nombre": "Acapulco",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Acapulco"
+    ],
+    "c2024": 4,
+    "c2025": 39
+  },
+  {
+    "nombre": "Pasión Gomera",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 37
+  },
+  {
+    "nombre": "Saoco",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 37
+  },
+  {
+    "nombre": "Guaracha",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "OrquestaGuaracha"
+    ],
+    "c2024": 3,
+    "c2025": 36
+  },
+  {
+    "nombre": "Arguayo Band",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 34
+  },
+  {
+    "nombre": "Clase Aparte",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 34
+  },
+  {
+    "nombre": "Revelación",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Revelación"
+    ],
+    "c2024": 1,
+    "c2025": 31
+  },
+  {
+    "nombre": "Paraiso",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Paraiso"
+    ],
+    "c2024": 3,
+    "c2025": 28
+  },
+  {
+    "nombre": "Sensación Gomera",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 3,
+    "c2025": 28
+  },
+  {
+    "nombre": "Toke Latino",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Toke Latino"
+    ],
+    "c2024": 3,
+    "c2025": 27
+  },
+  {
+    "nombre": "KDTS",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 4,
+    "c2025": 27
+  },
+  {
+    "nombre": "Atenia",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Atenia"
+    ],
+    "c2024": 2,
+    "c2025": 26
+  },
+  {
+    "nombre": "Sonora Olympia",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "La Orquesta Sonora Olympia",
+      "La Orquesta Sonora Olympia."
+    ],
+    "c2024": 3,
+    "c2025": 26
+  },
+  {
+    "nombre": "Ideales",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 3,
+    "c2025": 26
+  },
+  {
+    "nombre": "Primera Marcha",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 26
+  },
+  {
+    "nombre": "Swing Latino",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Swing Latino canarias"
+    ],
+    "c2024": 2,
+    "c2025": 23
+  },
+  {
+    "nombre": "Corinto Band",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Corinto Band"
+    ],
+    "c2024": 2,
+    "c2025": 22
+  },
+  {
+    "nombre": "Dorada Band",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 3,
+    "c2025": 21
+  },
+  {
+    "nombre": "Manuel Dorta",
+    "tipo": "Cantante",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 21
+  },
+  {
+    "nombre": "Generasión",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Generasión Tenerife"
+    ],
+    "c2024": 2,
+    "c2025": 20
+  },
+  {
+    "nombre": "Latin Sound",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Latin Sound"
+    ],
+    "c2024": 0,
+    "c2025": 19
+  },
+  {
+    "nombre": "Atlantic",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Atlantic"
+    ],
+    "c2024": 1,
+    "c2025": 18
+  },
+  {
+    "nombre": "Banda Loca",
+    "tipo": "Banda",
+    "cuentas": [
+      "Banda Loca"
+    ],
+    "c2024": 2,
+    "c2025": 18
+  },
+  {
+    "nombre": "Columbia",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Columbia De Barranco Hondo"
+    ],
+    "c2024": 2,
+    "c2025": 18
+  },
+  {
+    "nombre": "Nueva Ilusión",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Nueva Ilusion"
+    ],
+    "c2024": 2,
+    "c2025": 18
+  },
+  {
+    "nombre": "Relieve",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Relieve"
+    ],
+    "c2024": 1,
+    "c2025": 18
+  },
+  {
+    "nombre": "Teide Swing",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 18
+  },
+  {
+    "nombre": "Gomeray",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Gomeray"
+    ],
+    "c2024": 1,
+    "c2025": 17
+  },
+  {
+    "nombre": "Grupo Guaydil",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Guaydil"
+    ],
+    "c2024": 2,
+    "c2025": 17
+  },
+  {
+    "nombre": "Maraury",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Maraury"
+    ],
+    "c2024": 1,
+    "c2025": 17
+  },
+  {
+    "nombre": "Morocho",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 2,
+    "c2025": 17
+  },
+  {
+    "nombre": "Armonía Latina",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Armonía Latina"
+    ],
+    "c2024": 5,
+    "c2025": 16
+  },
+  {
+    "nombre": "Dinacord",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Dinacord"
+    ],
+    "c2024": 1,
+    "c2025": 16
+  },
+  {
+    "nombre": "Tenerife",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Orquesta Tenerife"
+    ],
+    "c2024": 1,
+    "c2025": 16
+  },
+  {
+    "nombre": "Macacos",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 16
+  },
+  {
+    "nombre": "LD",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo LD"
+    ],
+    "c2024": 0,
+    "c2025": 15
+  },
+  {
+    "nombre": "Maikel Jiménez",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 15
+  },
+  {
+    "nombre": "Son Sin Límite",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "AH Orquesta Son Sin Limite"
+    ],
+    "c2024": 3,
+    "c2025": 14
+  },
+  {
+    "nombre": "Manavy Band",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 14
+  },
+  {
+    "nombre": "Dany García",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 14
+  },
+  {
+    "nombre": "Maracaibo",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Maracaibo"
+    ],
+    "c2024": 1,
+    "c2025": 13
+  },
+  {
+    "nombre": "The Boys Machine",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta The Boys Machine"
+    ],
+    "c2024": 2,
+    "c2025": 13
+  },
+  {
+    "nombre": "Marco Pachanga",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 13
+  },
+  {
+    "nombre": "Grupo Pa Ti",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "GRUPO PA TI"
+    ],
+    "c2024": 0,
+    "c2025": 12
+  },
+  {
+    "nombre": "Renzzo",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 12
+  },
+  {
+    "nombre": "Aparranda2",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 12
+  },
+  {
+    "nombre": "Son Canarias",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 12
+  },
+  {
+    "nombre": "Xany Recco",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 11
+  },
+  {
+    "nombre": "Yo Marc",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 11
+  },
+  {
+    "nombre": "Teymar",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Teymar"
+    ],
+    "c2024": 1,
+    "c2025": 10
+  },
+  {
+    "nombre": "Samady Band",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 3,
+    "c2025": 10
+  },
+  {
+    "nombre": "Amanecer",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 10
+  },
+  {
+    "nombre": "Fórmula Latina",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 10
+  },
+  {
+    "nombre": "Victor Déniz",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 10
+  },
+  {
+    "nombre": "Acontratiempo",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Acontratiempo"
+    ],
+    "c2024": 0,
+    "c2025": 9
+  },
+  {
+    "nombre": "Tejina",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Tejina"
+    ],
+    "c2024": 0,
+    "c2025": 9
+  },
+  {
+    "nombre": "Luis Deseda",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 9
+  },
+  {
+    "nombre": "Proyecto Joven",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 9
+  },
+  {
+    "nombre": "Guayaba",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Guayaba"
+    ],
+    "c2024": 1,
+    "c2025": 8
+  },
+  {
+    "nombre": "Sabrosa (Tributo Juan Luis Guerra)",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 8
+  },
+  {
+    "nombre": "Seisd6",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 8
+  },
+  {
+    "nombre": "Jose Zalba",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 8
+  },
+  {
+    "nombre": "Vándalos",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 8
+  },
+  {
+    "nombre": "Volcánicos",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 8
+  },
+  {
+    "nombre": "Acorde",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Acorde"
+    ],
+    "c2024": 1,
+    "c2025": 7
+  },
+  {
+    "nombre": "Una Hora Menos",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 2,
+    "c2025": 7
+  },
+  {
+    "nombre": "Suso Expósito",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 7
+  },
+  {
+    "nombre": "Son Sabor",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Son Sabor - Tenerife"
+    ],
+    "c2024": 0,
+    "c2025": 6
+  },
+  {
+    "nombre": "Aminadad Rodríguez",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 6
+  },
+  {
+    "nombre": "Kandela",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 6
+  },
+  {
+    "nombre": "Quimbao La Nuit",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 6
+  },
+  {
+    "nombre": "Combo Dominicano",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta El Combo Dominicano"
+    ],
+    "c2024": 2,
+    "c2025": 5
+  },
+  {
+    "nombre": "Grupo Bomba",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Bomba"
+    ],
+    "c2024": 1,
+    "c2025": 5
+  },
+  {
+    "nombre": "Isleño",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo Isleño"
+    ],
+    "c2024": 0,
+    "c2025": 5
+  },
+  {
+    "nombre": "Tímbara",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Tímbara orquesta"
+    ],
+    "c2024": 0,
+    "c2025": 5
+  },
+  {
+    "nombre": "Nuevo Sabor",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 2,
+    "c2025": 5
+  },
+  {
+    "nombre": "Elicio",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 5
+  },
+  {
+    "nombre": "Guarapo",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 5
+  },
+  {
+    "nombre": "Arodi LLanos",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 5
+  },
+  {
+    "nombre": "Nueva Latina",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo nueva latina"
+    ],
+    "c2024": 1,
+    "c2025": 4
+  },
+  {
+    "nombre": "Fernando Martín",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 4
+  },
+  {
+    "nombre": "Mencey Band",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 4
+  },
+  {
+    "nombre": "Pedro Izquierdo",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 4
+  },
+  {
+    "nombre": "Santi Pérez",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 4
+  },
+  {
+    "nombre": "Sergio Tejera (Tributo Frankie Ruíz)",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 4
+  },
+  {
+    "nombre": "Armonía Show",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta Armonia Show"
+    ],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Orotava",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "ORQUESTA OROTAVA"
+    ],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Andrea Rodríguez",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Arturo Castillo",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Calipson",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Chalana",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Clave De Son",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Clave Pachanga",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Edwin Rivera",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Edwin Rivera (Sabrosa)",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Efraín Martín",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "José Teymar",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Juan Pedro Falcón",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "La Verga",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Maxim",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Monterrojo",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Sergio Aranda",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Tentación Gomera",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Troveros De Asieta",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 3
+  },
+  {
+    "nombre": "Comandates Del Merengue",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 2
+  },
+  {
+    "nombre": "101 Brass Band",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Al Sur",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Dúo La Klave",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "El Charro",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "El Flecha",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Enrique Barrios",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Escuela De Calor",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Fascinación Latina",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Fórmula Joven",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Iván Cacú",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Johnny Maquinaria",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Joseph Fonseca (Sabrosa)",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Luna Llena",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Mekánica",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Morisca",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Naomi Vega",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Resistencia Latina",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Ruddy Swing",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Salsa Del Trópico",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Sonia Gil",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Swing Na Ma",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Toño El Bahía",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Toño Morín",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Tributo A Frankie Ruiz",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Venezuela Sweet",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Victoria Escudero",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 2
+  },
+  {
+    "nombre": "Argelio Rodríguez",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Argelio Rodríguez y Orquesta Casablanca"
+    ],
+    "c2024": 0,
+    "c2025": 1
+  },
+  {
+    "nombre": "Bembé",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta El Bembé"
+    ],
+    "c2024": 0,
+    "c2025": 1
+  },
+  {
+    "nombre": "Caracas Latín Brothers",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "Orquesta The Caracas Latin Brothers"
+    ],
+    "c2024": 0,
+    "c2025": 1
+  },
+  {
+    "nombre": "La Fórmula",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo La Formula"
+    ],
+    "c2024": 0,
+    "c2025": 1
+  },
+  {
+    "nombre": "Daniel Fumero",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 1
+  },
+  {
+    "nombre": "Miss Music Band",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 1
+  },
+  {
+    "nombre": "Parranda El Golpito",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 1,
+    "c2025": 1
+  },
+  {
+    "nombre": "Acontra Grupo Musical",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Acontra Grupo Musical"
+    ],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Grupo OLKIS",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "Grupo OLKIS"
+    ],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Tomás Hernández",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Luis de Seda",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Panorama Latino",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Seis de Seis",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Aitor Llanera",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Chaqui",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Ni 1 Pelo de Tonto",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Jacob",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Quique Serra",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Renzzo El Selector",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Manon",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Too Close",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Marcos Gorrín",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Duimar",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Javi Plasencia",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "K-Narias",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "St. Pedro",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Tonny Tun Tun",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "David Afonso",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ La Maldita",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Tony del Cielo",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Jorge García",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Alex Guzmán",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Lucrecia",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Code",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Virginia Guantanamera",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "DJ Fran Gil",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Laura Mambox",
+    "tipo": "Orquesta",
+    "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  }
 ]
