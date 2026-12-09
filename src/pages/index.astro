@@ -52,16 +52,6 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     <p><a href={`${import.meta.env.BASE_URL}metodo/`}>Ver el método completo →</a></p>
   </section>
 
-  <section class="muro" id="muro">
-    <div class="muro-banner">
-      <h3>💬 Muro de Mensajes</h3>
-      <div><span class="muro-estado"><span class="punto"></span>Muro Abierto</span></div>
-    </div>
-    <div class="muro-cuerpo">
-      <p class="note">El muro de la antigua web guardaba los mensajes en Firebase y permitía respuestas anidadas. En esta web el muro aún no está conectado: todavía no hay mensajes guardados ni se puede publicar. Cuando se conecte, aparecerán aquí los mensajes de la comunidad.</p>
-    </div>
-  </section>
-
   <script define:vars={{ local, DB_URL }}>
     const listaEl = document.getElementById('lista');
     const vacioEl = document.getElementById('vacio');
