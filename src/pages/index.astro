@@ -100,6 +100,70 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     let verbenas = normalizar(local);
     const abierto = new Set();
 
+    // Tiempo: como en la antigua web, Open-Meteo (sin clave) con enlace a Windy.
+    // Coordenadas de los municipios, copiadas del geocoding de DeBelingoConAngel
+    // (Arico no estaba en esa lista: se añade su centro aproximado).
+    const COORDS = {
+      'Adeje': [28.1263, -16.7433], 'Arafo': [28.3463, -16.3989], 'Arona': [28.0377, -16.6904],
+      'Buenavista del Norte': [28.3424, -16.8722], 'Candelaria': [28.3581, -16.3843],
+      'El Rosario': [28.45, -16.3667], 'El Sauzal': [28.4735, -16.4363], 'El Tanque': [28.3333, -16.7833],
+      'Fasnia': [28.2319, -16.4421], 'Garachico': [28.3605, -16.7612], 'Granadilla de Abona': [28.1021, -16.5577],
+      'La Guancha': [28.3789, -16.6604], 'Guía de Isora': [28.1907, -16.7965], 'Güímar': [28.2737, -16.4083],
+      'Icod de los Vinos': [28.367, -16.6999], 'La Matanza de Acentejo': [28.45, -16.45],
+      'La Orotava': [28.3833, -16.5167], 'Puerto de la Cruz': [28.4167, -16.55],
+      'Los Realejos': [28.3667, -16.6333], 'La Laguna': [28.4667, -16.3667],
+      'San Juan de la Rambla': [28.3833, -16.65], 'San Miguel de Abona': [28.0833, -16.6333],
+      'Santa Cruz de Tenerife': [28.4682, -16.2546], 'Santa Úrsula': [28.4333, -16.5],
+      'Santiago del Teide': [28.2833, -16.8333], 'Tacoronte': [28.4667, -16.4167],
+      'Tegueste': [28.5167, -16.3333], 'La Victoria de Acentejo': [28.4328, -16.4674],
+      'Vilaflor de Chasna': [28.1, -16.6333], 'Los Silos': [28.3662, -16.8164], 'Arico': [28.1833, -16.4833],
+    };
+    const cacheTiempo = {};
+    function iconoTiempo(code, isDay) {
+      if (code === 0) return isDay === 0 ? '🌙 Despejado' : '☀️ Despejado';
+      if (code >= 1 && code <= 3) return isDay === 0 ? '🌙 Parcialmente nublado' : '⛅ Parcialmente nublado';
+      if (code === 45 || code === 48) return '🌫️ Niebla';
+      if (code >= 51 && code <= 55) return '🌦️ Llovizna';
+      if (code >= 61 && code <= 65) return '🌧️ Lluvia';
+      if (code >= 71 && code <= 77) return '❄️ Nieve';
+      if (code >= 80 && code <= 82) return '🌧️ Chubascos';
+      if (code >= 95) return '⛈️ Tormenta';
+      return '☁️ Nublado';
+    }
+    async function cargarTiempo() {
+      const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+      document.querySelectorAll('.tiempo').forEach((el) => {
+        const fecha = el.dataset.fecha, hora = el.dataset.hora || '', municipio = el.dataset.municipio || '';
+        const coords = COORDS[municipio];
+        const windy = coords ? `https://www.windy.com/${coords[0]}/${coords[1]}?${coords[0]},${coords[1]},12` : 'https://www.windy.com/28.468/-16.255?28.468,-16.255,12';
+        el.innerHTML = `🌤️ <a href="${windy}" target="_blank" rel="noopener" style="color:#9ca3af">Ver en Windy ↗</a>`;
+        if (!fecha || !coords) return;
+        const dias = Math.ceil((new Date(fecha + 'T12:00:00') - hoy) / 86400000);
+        if (dias < 0 || dias > 14) return; // como en la antigua: solo 0-14 días
+        const h = (hora.match(/^(\d{1,2})/) || [])[1];
+        const clave = `${fecha}|${h || 'dia'}|${municipio}`;
+        const pintar = (code, temp, isDay) => {
+          el.innerHTML = `<a href="${windy}" target="_blank" rel="noopener" style="color:#9ca3af">${iconoTiempo(code, isDay)}${temp !== null && temp !== undefined ? ` ${Math.round(temp)}°C` : ''} · Windy ↗</a>`;
+        };
+        if (cacheTiempo[clave]) { const c = cacheTiempo[clave]; pintar(c.code, c.temp, c.isDay); return; }
+        const params = h !== undefined
+          ? `hourly=weather_code,temperature_2m,is_day`
+          : `daily=weather_code,temperature_2m_max`;
+        fetch(`https://api.open-meteo.com/v1/forecast?latitude=${coords[0]}&longitude=${coords[1]}&${params}&start_date=${fecha}&end_date=${fecha}&timezone=Atlantic/Canary`)
+          .then((r) => (r.ok ? r.json() : null))
+          .then((d) => {
+            if (!d) return;
+            let code = null, temp = null, isDay = 1;
+            if (h !== undefined && d.hourly) { code = d.hourly.weather_code[+h]; temp = d.hourly.temperature_2m[+h]; isDay = d.hourly.is_day[+h]; }
+            else if (d.daily) { code = d.daily.weather_code[0]; temp = d.daily.temperature_2m_max[0]; }
+            if (code === null || code === undefined) return;
+            cacheTiempo[clave] = { code, temp, isDay };
+            pintar(code, temp, isDay);
+          })
+          .catch(() => {});
+      });
+    }
+
     function render() {
       const mun = fMunicipio.value;
       const fecha = fFecha.value;
@@ -128,7 +192,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
                 <span class="card-hora">${esc(v.hora || '—')} <small>H</small></span>
                 ${tipo !== 'Baile Normal' ? `<span class="card-tipo">${esc(tipo)}</span>` : ''}
                 <span class="card-lugar">📍 ${esc(v.lugar ? v.lugar + ', ' : '')}${esc(v.municipio)}</span>
-                <span style="color:#9ca3af">🌤️ Tiempo: pendiente de AEMET</span>
+                <span class="tiempo" style="color:#9ca3af" data-fecha="${esc(v.fecha)}" data-hora="${esc(v.hora || '')}" data-municipio="${esc(v.municipio)}">🌤️ Tiempo: cargando…</span>
               </div>
               <div class="card-sep"><span>De Belingo con Ángel</span></div>
               <div class="card-artista">🎵 <span>${esc(v.artista || 'Verbena')}</span></div>
@@ -159,6 +223,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
 
       vacioEl.style.display = filtradas.length ? 'none' : '';
       contadorEl.textContent = filtradas.length ? `${filtradas.length} verbena${filtradas.length === 1 ? '' : 's'}` : '';
+      cargarTiempo();
     }
 
     [fMunicipio, fFecha, fTexto].forEach((el) => el.addEventListener('input', render));
