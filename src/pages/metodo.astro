@@ -1,7 +1,25 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import cuentas from '../../data/cuentas.json';
+import cuentasIg from '../../data/instagram-cuentas.json';
+
+const porTipo = cuentas.reduce((acc: Record<string, number>, c: any) => {
+  acc[c.tipo] = (acc[c.tipo] || 0) + 1;
+  return acc;
+}, {});
+const tipos = Object.entries(porTipo).sort((a, b) => b[1] - a[1]);
+const porTipoIg = (cuentasIg as any[]).reduce((acc: Record<string, number>, c: any) => {
+  acc[c.tipo] = (acc[c.tipo] || 0) + 1;
+  return acc;
+}, {});
+const tiposIg = Object.entries(porTipoIg).sort((a, b) => b[1] - a[1]);
+const nombreTipoIg: Record<string, string> = {
+  comision_fiestas: 'Comisión de fiestas', orquesta: 'Orquesta', cultura_fiestas: 'Cultura y fiestas',
+  banda: 'Banda', grupo_musical: 'Grupo musical', ayuntamiento: 'Ayuntamiento',
+  artista_cantante: 'Artista / cantante', carnaval: 'Carnaval',
+};
 ---
-<Layout title="Método — Verbenas de Tenerife">
+<Layout title="Método y fuentes — Verbenas de Tenerife">
   <div class="wrap">
   <h1>Cómo se hace la lista</h1>
   <p class="lead">No hay una única fuente: las verbenas se anuncian en texto, en carteles, en programas en PDF y en enlaces externos. Cada semana se recopilan, se unifican en una misma ficha y se contrastan antes de publicarlas.</p>
@@ -10,9 +28,13 @@ import Layout from '../layouts/Layout.astro';
   <table>
     <thead><tr><th>Día</th><th>Hora</th><th>Qué se revisa</th></tr></thead>
     <tbody>
-      <tr><td>Miércoles</td><td>18:00</td><td>Las 31 comisiones de fiestas y la página Verbenas Canarias</td></tr>
-      <tr><td>Jueves</td><td>18:00</td><td>Los 24 grupos musicales y las 29 orquestas</td></tr>
-      <tr><td>Viernes</td><td>11:00</td><td>Los ayuntamientos de Tenerife (24 de 31 municipios)</td></tr>
+      <tr><td>Lunes</td><td>17:00</td><td>Instagram: bandas, artistas, cultura y carnaval (36 cuentas)</td></tr>
+      <tr><td>Miércoles</td><td>17:00</td><td>Instagram: comisiones de fiestas (22 cuentas)</td></tr>
+      <tr><td>Miércoles</td><td>18:00</td><td>Facebook: las 31 comisiones de fiestas y la página Verbenas Canarias</td></tr>
+      <tr><td>Jueves</td><td>17:00</td><td>Instagram: orquestas y grupos musicales (34 cuentas)</td></tr>
+      <tr><td>Jueves</td><td>18:00</td><td>Facebook: los 24 grupos musicales y las 29 orquestas</td></tr>
+      <tr><td>Viernes</td><td>10:00</td><td>Instagram: ayuntamientos (7 cuentas)</td></tr>
+      <tr><td>Viernes</td><td>11:00</td><td>Facebook: los ayuntamientos de Tenerife (24 de 31 municipios)</td></tr>
       <tr><td>Viernes</td><td>19:30</td><td>Contraste con la lista de Sili García y lista final unificada</td></tr>
       <tr><td>Sábado</td><td>11:00</td><td>Repaso rápido: solo cambios, cancelaciones y publicaciones tardías</td></tr>
     </tbody>
@@ -43,6 +65,41 @@ import Layout from '../layouts/Layout.astro';
     <li>Las cuentas sin actividad o fuera de la fecha de su fiesta quedan dormidas hasta la próxima temporada.</li>
     <li>Verifica siempre la hora y el lugar en la fuente original antes de salir.</li>
   </ul>
+
+  <h1>Fuentes</h1>
+  <p class="lead">La lista se construye a partir de {cuentas.length} cuentas seguidas en Facebook y {(cuentasIg as any[]).length} cuentas relevantes en Instagram, clasificadas por tipo. Solo se muestra el nombre, el tipo y el municipio: sin datos personales.</p>
+
+  <h2>Facebook, por tipo</h2>
+  <ul>
+    {tipos.map(([tipo, n]) => <li><strong>{tipo}:</strong> {n}</li>)}
+  </ul>
+
+  <p class="note">La fuente principal de cada viernes es Sili García, que publica la lista del fin de semana en modo texto.</p>
+
+  <h2>Facebook — cuentas ({cuentas.length})</h2>
+  <table>
+    <thead><tr><th>Nombre</th><th>Tipo</th><th>Municipio</th></tr></thead>
+    <tbody>
+      {cuentas.map((c: any) => (
+        <tr><td>{c.nombre}</td><td>{c.tipo}</td><td>{c.municipio || '—'}</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2>Instagram, por tipo</h2>
+  <ul>
+    {tiposIg.map(([tipo, n]) => <li><strong>{nombreTipoIg[tipo] || tipo}:</strong> {n}</li>)}
+  </ul>
+
+  <h2>Instagram — cuentas ({(cuentasIg as any[]).length})</h2>
+  <table>
+    <thead><tr><th>Cuenta</th><th>Nombre</th><th>Tipo</th></tr></thead>
+    <tbody>
+      {(cuentasIg as any[]).map((c: any) => (
+        <tr><td><a href={`https://www.instagram.com/${c.username}/`} target="_blank" rel="noopener">@{c.username}</a></td><td>{c.nombre || '—'}</td><td>{nombreTipoIg[c.tipo] || c.tipo}</td></tr>
+      ))}
+    </tbody>
+  </table>
 
   <p><a href={`${import.meta.env.BASE_URL}`}>← Volver a la lista</a></p>
   </div>
