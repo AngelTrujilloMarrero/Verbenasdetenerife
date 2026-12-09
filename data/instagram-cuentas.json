@@ -1,0 +1,596 @@
+[
+ {
+  "username": "l4sku4tro",
+  "nombre": "L4S KU4TRO",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "maridlgm",
+  "nombre": "Mari♡",
+  "tipo": "carnaval",
+  "categoria": ""
+ },
+ {
+  "username": "elcarmensanandres",
+  "nombre": "Fiestas del Carmen 2026",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "son.canarias_",
+  "nombre": "Son Canarias",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "fiestasdetunez",
+  "nombre": "fiestas de tunez 2026",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "fiestasiguestedecandelaria2026",
+  "nombre": "Comisión de fiestas Igueste de Candelaria 2026",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "comision_elrosario26vg",
+  "nombre": "Comisión Fiestas El Rosario 25",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "aliipaher",
+  "nombre": "Alicia",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "fiestaslaseras",
+  "nombre": "Comisión de Fiestas Las Eras",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "fiestascharcodelpino_2025",
+  "nombre": "Comisión de Fiestas Charco del Pino 2025.",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "fiestas_caleta_de_arico_2026",
+  "nombre": "Comisión de fiestas, 2026",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "comisiondefiestalacaleta2025",
+  "nombre": "Fiesta La Caleta",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "fiestaslomocolorado",
+  "nombre": "Fiestas Lomo Colorado🔜",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "fiestasllanodelcamello",
+  "nombre": "Fiestas Llano del Camello",
+  "tipo": "comision_fiestas",
+  "categoria": "Community"
+ },
+ {
+  "username": "orquestateymar",
+  "nombre": "Orquesta Teymar",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "ivancacuoficial",
+  "nombre": "Ivan Cacu",
+  "tipo": "artista_cantante",
+  "categoria": "Artist"
+ },
+ {
+  "username": "fiestasbarrancohondo",
+  "nombre": "Comisión de Fiestas BH",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "ayuntamientodegarachico",
+  "nombre": "Ayuntamiento de Garachico",
+  "tipo": "ayuntamiento",
+  "categoria": ""
+ },
+ {
+  "username": "sonsabortf",
+  "nombre": "Grupo Son Sabor",
+  "tipo": "grupo_musical",
+  "categoria": ""
+ },
+ {
+  "username": "fiestasdeeltablado",
+  "nombre": "",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "fiestasvallejimenez",
+  "nombre": "Fiestas Valle Jiménez",
+  "tipo": "cultura_fiestas",
+  "categoria": "Community"
+ },
+ {
+  "username": "fiestas_valleseco.tnf",
+  "nombre": "Comision de Fiestas de Valleseco 2024",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "fiestas_malpais13",
+  "nombre": "La Tribu de Malpaís!🪶🥳👏🏼✨",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "fiestas.del.lomomena",
+  "nombre": "Fiestas de la Santa Cruz 2026 🥳 Lomo de Mena, Güímar",
+  "tipo": "comision_fiestas",
+  "categoria": "Community"
+ },
+ {
+  "username": "fiestacuevadelpolvo",
+  "nombre": "Comisión de Cueva del Polvo 2026",
+  "tipo": "comision_fiestas",
+  "categoria": "Community"
+ },
+ {
+  "username": "comisiondefiestasdelfronton",
+  "nombre": "Fiesta Del Fronton",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "comisionfiestassguadalupe",
+  "nombre": "Comisión Fiestas Ntra. Sra. Guadalupe Toscal Longuera",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "ayuntamientopuerto",
+  "nombre": "𝗣𝘂𝗲𝗿𝘁𝗼 𝗱𝗲 𝗹𝗮 𝗖𝗿𝘂𝘇",
+  "tipo": "ayuntamiento",
+  "categoria": ""
+ },
+ {
+  "username": "armonia_show_oficial",
+  "nombre": "Armonía Show Oficial",
+  "tipo": "orquesta",
+  "categoria": "Artist"
+ },
+ {
+  "username": "icod_vinos",
+  "nombre": "Excmo. Ayuntamiento de Icod de los Vinos",
+  "tipo": "ayuntamiento",
+  "categoria": ""
+ },
+ {
+  "username": "comisiondefiestaslasmaretas26",
+  "nombre": "Comision Las Maretas 2026",
+  "tipo": "comision_fiestas",
+  "categoria": "Community"
+ },
+ {
+  "username": "orquestatejina",
+  "nombre": "Orquesta Tejina",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "fiestasdelascuevecitas",
+  "nombre": "",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "morochomusic",
+  "nombre": "Rafael Flores El Morocho",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "lalagunaayto",
+  "nombre": "Ayuntamiento de La Laguna",
+  "tipo": "ayuntamiento",
+  "categoria": ""
+ },
+ {
+  "username": "atlantic_orquesta",
+  "nombre": "Orquesta Atlantic",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "comision_fiestas_roquenegro_",
+  "nombre": "Comisión de fiestas Roque Negro",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "gmbgrupomanavy",
+  "nombre": "ManaVy Band",
+  "tipo": "grupo_musical",
+  "categoria": "Artist"
+ },
+ {
+  "username": "fiestas.lamedida",
+  "nombre": "Fiestas San Antonio de Padua - La Medida y Pájara 🌿",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "comisionfiestaselmedano2026",
+  "nombre": "Comisión de Fiestas El Médano 2026",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "comisionfiestasvalletabares27",
+  "nombre": "Comisión de fiestas Valle Tabares 2027",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "fiestasiguestedecandelaria",
+  "nombre": "Comisión de Fiestas de Igueste de Candelaria",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "amanecerlatinodelagomera",
+  "nombre": "Amanecer",
+  "tipo": "grupo_musical",
+  "categoria": ""
+ },
+ {
+  "username": "theboysmachine",
+  "nombre": "The Boys Machine",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "comisionsanroque26",
+  "nombre": "Comisión de fiestas San Roque 2026",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "orquesta_dinacord",
+  "nombre": "ORQUESTA DINACORD🎺🎵",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "daida_martin",
+  "nombre": "DAIDA MARTÍN",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "aytocandelaria",
+  "nombre": "Ayuntamiento de Candelaria",
+  "tipo": "ayuntamiento",
+  "categoria": ""
+ },
+ {
+  "username": "elcombodominicano",
+  "nombre": "𝗘𝗟 𝗖𝗢𝗠𝗕𝗢 𝗗𝗢𝗠𝗜𝗡𝗜𝗖𝗔𝗡𝗢",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "arayaysusfiestas",
+  "nombre": "ARAYA Y SUS FIESTAS",
+  "tipo": "grupo_musical",
+  "categoria": "Entrepreneur"
+ },
+ {
+  "username": "grupoldtnf",
+  "nombre": "Grupo LD",
+  "tipo": "grupo_musical",
+  "categoria": ""
+ },
+ {
+  "username": "orquestaguaracha",
+  "nombre": "Orquesta Guaracha",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "maquinariaband",
+  "nombre": "Orquesta Maquinaria Band",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "fiestaselescobonal",
+  "nombre": "",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "grupo_formula_latina",
+  "nombre": "Lorenzo González",
+  "tipo": "grupo_musical",
+  "categoria": ""
+ },
+ {
+  "username": "fiestasdesantacruz",
+  "nombre": "Fiestas de Santa Cruz",
+  "tipo": "carnaval",
+  "categoria": ""
+ },
+ {
+  "username": "fiestaslalaguna",
+  "nombre": "Fiestas La Laguna",
+  "tipo": "ayuntamiento",
+  "categoria": "Community"
+ },
+ {
+  "username": "grupopati",
+  "nombre": "Grupo Pa'Ti",
+  "tipo": "grupo_musical",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "orquestagenerasionmusic",
+  "nombre": "GeneraSionOrquesta",
+  "tipo": "orquesta",
+  "categoria": ""
+ },
+ {
+  "username": "pasion_gomera",
+  "nombre": "Pasion_gomera",
+  "tipo": "orquesta",
+  "categoria": "Artist"
+ },
+ {
+  "username": "gruporelieveoficial",
+  "nombre": "Grupo Relieve Oficial",
+  "tipo": "grupo_musical",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "grupo_swingnama",
+  "nombre": "Swing Na Ma / Cantante & Música para eventos",
+  "tipo": "orquesta",
+  "categoria": ""
+ },
+ {
+  "username": "grupoprimeramarcha",
+  "nombre": "Primera Marcha",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "fiestasporisdeabona",
+  "nombre": "Fiestas Porís de Abona 2026",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "sergiotejera.oficial",
+  "nombre": "Sergio Tejera",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "orquestamalibuband",
+  "nombre": "ORQUESTA  MALIBU  BAND",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "corintoband",
+  "nombre": "Orquesta Corinto Band",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "mekanica_by_tamarindos",
+  "nombre": "Orquesta La Mekánica by Tamarindos",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "orquesta_lasabrosa",
+  "nombre": "Orquesta Sabrosa",
+  "tipo": "orquesta",
+  "categoria": ""
+ },
+ {
+  "username": "orquestatropin",
+  "nombre": "🎙Orquesta Tropin 🎶",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "db_doradaband",
+  "nombre": "DORADA BAND",
+  "tipo": "orquesta",
+  "categoria": "Local business"
+ },
+ {
+  "username": "_latinsound",
+  "nombre": "Jonathan Baute Aguiar",
+  "tipo": "grupo_musical",
+  "categoria": ""
+ },
+ {
+  "username": "grupo_atenia",
+  "nombre": "Grupo Atenia",
+  "tipo": "grupo_musical",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "gruposaoco_oficial",
+  "nombre": "ＧＲＵＰＯ ＳＡＯＣＯ ®",
+  "tipo": "orquesta",
+  "categoria": ""
+ },
+ {
+  "username": "wamampy_orquesta",
+  "nombre": "Wamampy",
+  "tipo": "orquesta",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "orquesta__revelacion",
+  "nombre": "Orquesta Revelación",
+  "tipo": "orquesta",
+  "categoria": ""
+ },
+ {
+  "username": "orquestaacapulco",
+  "nombre": "Orquesta Acapulco",
+  "tipo": "orquesta",
+  "categoria": ""
+ },
+ {
+  "username": "comisiondefiestastaco",
+  "nombre": "Comisión de Fiestas de Taco",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "carnavaldetenerife",
+  "nombre": "Carnaval Santa Cruz de Tenerife",
+  "tipo": "carnaval",
+  "categoria": ""
+ },
+ {
+  "username": "villalaorotava",
+  "nombre": "Ayuntamiento La Orotava",
+  "tipo": "ayuntamiento",
+  "categoria": ""
+ },
+ {
+  "username": "albarguezz_22",
+  "nombre": "Albiii",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "laura_marreroo",
+  "nombre": "Laura Maria Marrero Castilla",
+  "tipo": "artista_cantante",
+  "categoria": ""
+ },
+ {
+  "username": "giselleramosdarias",
+  "nombre": "Giselle Ramos Darias",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "javiplasencia_dj",
+  "nombre": "Javi Plasencia",
+  "tipo": "artista_cantante",
+  "categoria": "Artist"
+ },
+ {
+  "username": "laorquestasonoraolympia",
+  "nombre": "Sonora Olympia",
+  "tipo": "orquesta",
+  "categoria": ""
+ },
+ {
+  "username": "tonnytuntun",
+  "nombre": "TonnyTunTun 🇵🇷",
+  "tipo": "artista_cantante",
+  "categoria": "Artist"
+ },
+ {
+  "username": "fiestasdeelbatan",
+  "nombre": "FIESTAS DE EL BATÁN 🎉",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "comisionfiestassanandres",
+  "nombre": "Comisión Fiestas San Andrés",
+  "tipo": "comision_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "josemartinda",
+  "nombre": "josemartin",
+  "tipo": "artista_cantante",
+  "categoria": ""
+ },
+ {
+  "username": "webtejina",
+  "nombre": "Tejina.org",
+  "tipo": "cultura_fiestas",
+  "categoria": "Personal Website"
+ },
+ {
+  "username": "fiestaselbatan",
+  "nombre": "Fiestas el Batán",
+  "tipo": "cultura_fiestas",
+  "categoria": ""
+ },
+ {
+  "username": "fiestas_taganana",
+  "nombre": "Comisión de fiestas Taganana",
+  "tipo": "comision_fiestas",
+  "categoria": "Web Designer"
+ },
+ {
+  "username": "nuevalineaoficial",
+  "nombre": "Nueva Línea",
+  "tipo": "banda",
+  "categoria": "Band"
+ },
+ {
+  "username": "davinia_fleitas",
+  "nombre": "Davinia Fleitas",
+  "tipo": "artista_cantante",
+  "categoria": ""
+ },
+ {
+  "username": "valensantana_nk",
+  "nombre": "Valen Santana NK",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "jacobonv92",
+  "nombre": "Jacobo Navarro Vera",
+  "tipo": "grupo_musical",
+  "categoria": ""
+ },
+ {
+  "username": "yonatica40",
+  "nombre": "Jonathan Baute Aguiar",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ },
+ {
+  "username": "grupo_guaydil",
+  "nombre": "Grupo Guaydil",
+  "tipo": "grupo_musical",
+  "categoria": "Artist"
+ },
+ {
+  "username": "romenbrito",
+  "nombre": "Romen Rodriguez",
+  "tipo": "banda",
+  "categoria": "Musician/band"
+ }
+]
