@@ -36,7 +36,7 @@ const titulo = 'DE BELINGO CON ÁNGEL';
         <nav>
           {nav.map((item) => {
             const active = item.match ? item.match(path) : path === item.href || path === item.href.slice(0, -1);
-            return <a href={item.href} class={active ? 'active' : ''}>{item.label}</a>;
+            return <a href={item.href} class={active ? 'active' : ''} data-nav={item.label === 'Carnaval' ? 'carnaval' : undefined}>{item.label}</a>;
           })}
         </nav>
       </div>
@@ -56,5 +56,19 @@ const titulo = 'DE BELINGO CON ÁNGEL';
         <p class="fino">Lista semanal recopilada a partir de publicaciones públicas en Facebook. Verifica siempre la hora y el lugar en la fuente original antes de salir.</p>
       </div>
     </footer>
+    <script>
+      // El Carnaval solo está activo entre enero y mitad de marzo.
+      (function () {
+        var ahora = new Date();
+        var mes = ahora.getMonth() + 1;
+        var dia = ahora.getDate();
+        var activo = mes === 1 || mes === 2 || (mes === 3 && dia <= 15);
+        if (!activo) {
+          document.querySelectorAll('[data-nav="carnaval"]').forEach(function (el) { el.style.display = 'none'; });
+          var aviso = document.getElementById('fuera-temporada');
+          if (aviso) aviso.style.display = '';
+        }
+      })();
+    </script>
   </body>
 </html>
