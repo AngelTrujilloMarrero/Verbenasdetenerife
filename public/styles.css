@@ -250,3 +250,7 @@ th { color: #fff; background: rgba(255,255,255,.03); }
 .alerta-orange { color: #fb923c; border: 1px solid rgba(249, 115, 22, .65); background: rgba(249, 115, 22, .14); }
 .alerta-red { color: #f87171; border: 1px solid rgba(239, 68, 68, .7); background: rgba(239, 68, 68, .16); }
 @keyframes alerta-pulso { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+
+/* Lupa en el banner superior, como la original */
+.lupa-banner { margin-left: .4rem; background: rgba(255,255,255,.12); }
+.lupa-banner:hover { background: rgba(255,255,255,.25); }
