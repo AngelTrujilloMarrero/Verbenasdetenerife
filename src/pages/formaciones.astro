@@ -28,14 +28,40 @@ for (const f of formacionesBase) {
 // canónico o cualquiera de sus alias de Facebook. Los artistas sueltos del
 // cartel que no son formaciones monitorizadas (solistas, DJs) no crean
 // tarjetas nuevas, como en el antiguo.
-for (const v of verbenas as any[]) {
-  const cartel = String(v.artista || '');
+// La identificación es la misma que en la portada (index.astro): sin
+// distinguir mayúsculas ni tildes («Paraíso» casa con «Paraiso» en la base),
+// con la forma pegada («Orquestawamampy») solo dentro de una sola palabra, y
+// suprimiendo un nombre genérico contenido en la frase larga de otra
+// formación («Tenerife» dentro de «Orquesta Generasión Tenerife»).
+function textoPlano(s: unknown) {
+  return String(s ?? '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+}
+function identificadas(cartel: string) {
+  const texto = ` ${textoPlano(cartel)} `;
+  const tokens = texto.trim().split(/\s+/).filter(Boolean);
+  const hits = new Map<string, Stats & { frase: string }>();
   for (const s of stats.values()) {
-    const nombres = [s.nombre, ...s.alias];
-    if (nombres.some((n) => n && cartel.includes(n))) {
-      s.actual += 1;
-      if (!s.ultima || v.fecha > s.ultima) s.ultima = v.fecha;
+    for (const candidato of [s.nombre, ...s.alias]) {
+      if (!candidato) continue;
+      const frase = textoPlano(candidato);
+      if (!frase) continue;
+      let ok = texto.includes(` ${frase} `);
+      if (!ok && frase.replace(/ /g, '').length >= 5) {
+        const compacto = frase.replace(/ /g, '');
+        ok = tokens.some((t) => t.startsWith(compacto) || t.endsWith(compacto));
+      }
+      if (!ok) continue;
+      const previo = hits.get(s.nombre);
+      if (!previo || frase.length > previo.frase.length) hits.set(s.nombre, { ...s, frase });
     }
+  }
+  return [...hits.values()].filter((h) => ![...hits.values()].some((o) => o !== h && o.frase.length > h.frase.length && o.frase.includes(h.frase)));
+}
+for (const v of verbenas as any[]) {
+  for (const s of identificadas(String(v.artista || ''))) {
+    const destino = stats.get(s.nombre)!;
+    destino.actual += 1;
+    if (!destino.ultima || v.fecha > destino.ultima) destino.ultima = v.fecha;
   }
 }
 const formaciones = [...stats.values()].sort((a, b) => b.actual - a.actual || b.c2025 - a.c2025 || a.nombre.localeCompare(b.nombre, 'es'));
