@@ -5,7 +5,7 @@ interface Props {
 }
 const { title, description = 'Verbenas y orquestas canarias en Tenerife: calendario actualizado, fiestas, bailes, mapa interactivo y rutas de TITSA para llegar a cada evento.' } = Astro.props;
 const base = import.meta.env.BASE_URL;
-// La antigua tenía en el menú: Eventos, Estadísticas, Formaciones, Bio&Mapa y Telegram.
+// La antigua tenía en el menú: Eventos, Estadísticas, Formaciones y Bio&Mapa.
 // Se añaden Mapa, Carnaval, Método y Fuentes, que ya existían en este proyecto.
 const nav = [
   { href: base, label: 'Eventos', match: (p: string) => p === base || p === base.slice(0, -1) },
@@ -39,7 +39,6 @@ const titulo = 'DE BELINGO CON ÁNGEL';
             const active = item.match ? item.match(path) : path === item.href || path === item.href.slice(0, -1);
             return <a href={item.href} class={active ? 'active' : ''}>{item.label}</a>;
           })}
-          <a href="https://t.me/debelingoconangel" target="_blank" rel="noopener noreferrer" class="telegram">Telegram</a>
         </nav>
       </div>
     </header>
