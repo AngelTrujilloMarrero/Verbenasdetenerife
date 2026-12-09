@@ -243,3 +243,12 @@ th { color: #fff; background: rgba(255,255,255,.03); }
 .buscador-lupa-caja input:focus { outline: none; box-shadow: 0 0 0 2px rgba(59,130,246,.5); }
 .lupa-limpiar { position: absolute; right: 1.75rem; top: .35rem; padding: .4rem; border: 0; border-radius: 9999px; background: transparent; color: rgba(255,255,255,.7); cursor: pointer; }
 .lupa-limpiar:hover { background: rgba(255,255,255,.1); }
+
+/* Avisos AEMET (como en la antigua web) */
+.avisos-aemet { max-width: 1100px; margin: 1rem auto 0; padding: 0 1rem; }
+.avisos-aemet h2 { font-size: 1.05rem; margin: 0 0 .5rem; color: #fbbf24; }
+.aviso { border-radius: .5rem; padding: .6rem .9rem; margin: .4rem 0; font-size: .9rem; line-height: 1.45; }
+.aviso a { color: inherit; text-decoration: underline; }
+.aviso-yellow { background: rgba(250, 204, 21, .15); border: 1px solid rgba(250, 204, 21, .5); color: #fde68a; }
+.aviso-orange { background: rgba(249, 115, 22, .18); border: 1px solid rgba(249, 115, 22, .6); color: #fed7aa; }
+.aviso-red { background: rgba(239, 68, 68, .2); border: 1px solid rgba(239, 68, 68, .65); color: #fecaca; }
