@@ -14,8 +14,6 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     <div><span class="actualizado">🕘 ACTUALIZADO: <b>{actualizada ? new Date(actualizada + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</b></span></div>
   </div>
 
-  <div id="avisos-aemet" class="avisos-aemet" style="display:none"></div>
-
   <div class="filters">
     <label>
       Municipio
@@ -191,6 +189,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
                 ${tipo !== 'Baile Normal' ? `<span class="card-tipo">${esc(tipo)}</span>` : ''}
                 <span class="card-lugar">📍 ${esc(v.lugar ? v.lugar + ', ' : '')}${esc(v.municipio)}</span>
                 <span class="tiempo" style="color:#9ca3af" data-fecha="${esc(v.fecha)}" data-hora="${esc(v.hora || '')}" data-municipio="${esc(v.municipio)}">🌤️ Tiempo: cargando…</span>
+                ${alertasHtml(v)}
               </div>
               <div class="card-sep"><span>De Belingo con Ángel</span></div>
               <div class="card-artista">🎵 <span>${esc(v.artista || 'Verbena')}</span></div>
@@ -224,6 +223,88 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       cargarTiempo();
     }
 
+    // Avisos AEMET sobre el propio evento, como en la antigua web:
+    // useAemetAlerts.getAlertForEvent + WeatherIcon. El municipio se traduce
+    // a zona AEMET (Metropolitana/Norte/Sur/Cumbres) y el aviso solo se
+    // muestra si afecta a esa zona y la verbena cae dentro de su vigencia.
+    const ZONAS_AEMET = {
+      'Santa Cruz': 'Metropolitana', 'Laguna': 'Metropolitana', 'Rosario': 'Metropolitana', 'Tegueste': 'Metropolitana',
+      'Buenavista': 'Norte', 'Silos': 'Norte', 'Tanque': 'Norte', 'Garachico': 'Norte', 'Icod': 'Norte',
+      'Guancha': 'Norte', 'San Juan': 'Norte', 'Realejos': 'Norte', 'Puerto': 'Norte', 'Orotava': 'Norte',
+      'Santa Úrsula': 'Norte', 'Victoria': 'Norte', 'Matanza': 'Norte', 'Sauzal': 'Norte', 'Tacoronte': 'Norte',
+      'Candelaria': 'Sur', 'Arafo': 'Sur', 'Güímar': 'Sur', 'Fasnia': 'Sur', 'Arona': 'Sur', 'Adeje': 'Sur',
+      'Guía': 'Sur', 'Santiago': 'Sur', 'San Miguel': 'Sur', 'Granadilla': 'Sur', 'Vilaflor': 'Sur', 'Arico': 'Sur',
+    };
+    let avisosAemet = [];
+    function zonaDe(municipio) {
+      const m = (municipio || '').toLowerCase();
+      for (const [clave, zona] of Object.entries(ZONAS_AEMET)) {
+        if (m.includes(clave.toLowerCase())) return zona;
+      }
+      return '';
+    }
+    function zonaDelAviso(a) {
+      const t = ((a.phenomenon || '') + ' ' + (a.description || '')).toLowerCase();
+      if (t.includes('metropolitana')) return 'Metropolitana';
+      if (t.includes('norte')) return 'Norte';
+      if (t.includes('este, sur y oeste')) return 'Sur';
+      if (t.includes('cumbres')) return 'Cumbres';
+      return '';
+    }
+    function vigenciaDe(a) {
+      // "de 18:00 09-12-2026 WET (UTC) a 23:59 10-12-2026 WET (UTC)"
+      const d = a.description || '';
+      const ini = d.match(/de\s+(\d{2}):(\d{2})\s+(\d{2})-(\d{2})-(\d{4})/);
+      const fin = d.match(/a\s+(\d{2}):(\d{2})\s+(\d{2})-(\d{2})-(\d{4})/);
+      const iniMs = ini ? Date.UTC(+ini[5], +ini[4] - 1, +ini[3], +ini[1], +ini[2]) : null;
+      const finMs = fin ? Date.UTC(+fin[5], +fin[4] - 1, +fin[3], +fin[1], +fin[2]) : null;
+      return [iniMs, finMs];
+    }
+    function avisosDeEvento(v) {
+      if (!v.fecha || !avisosAemet.length) return [];
+      const zona = zonaDe(v.municipio);
+      if (!zona) return [];
+      const h = (String(v.hora || '').match(/^(\d{1,2})/) || [])[1];
+      const evMs = Date.UTC(+v.fecha.slice(0, 4), +v.fecha.slice(5, 7) - 1, +v.fecha.slice(8, 10), h !== undefined ? +h : 12, 0);
+      return avisosAemet.filter((a) => {
+        const za = zonaDelAviso(a);
+        if (za !== zona && za !== 'Cumbres') return false;
+        const [ini, fin] = vigenciaDe(a);
+        if (ini === null || fin === null) return true;
+        return evMs >= ini && evMs <= fin;
+      });
+    }
+    function codigoFenomeno(fen) {
+      const p = (fen || '').toLowerCase();
+      if (p.includes('viento')) return 'VI';
+      if (p.includes('costero') || p.includes('mar')) return 'CO';
+      if (p.includes('lluv') || p.includes('chubasc')) return 'PR';
+      if (p.includes('calima') || p.includes('polvo') || p.includes('suspensión') || p.includes('suspension')) return 'VS';
+      if (p.includes('nieve') || p.includes('nev')) return 'NE';
+      if (p.includes('torment') || p.includes('rayo')) return 'TO';
+      if (p.includes('niebla') || p.includes('niebl')) return 'NI';
+      return '⚠️';
+    }
+    function alertasHtml(v) {
+      const alertas = avisosDeEvento(v);
+      if (!alertas.length) return '';
+      const nombreNivel = { red: 'rojo', orange: 'naranja', yellow: 'amarillo' };
+      return alertas.map((a) => {
+        const nivel = nombreNivel[a.level] || 'aviso';
+        const titulo = `Alerta AEMET ${nivel}: ${a.phenomenon || ''}`;
+        return `<a class="alerta alerta-${esc(a.level || 'yellow')}" href="https://www.aemet.es/es/eltiempo/prediccion/avisos?p=6596" target="_blank" rel="noopener" title="${esc(titulo)}" onclick="event.stopPropagation()">⚠️ ${esc(codigoFenomeno(a.phenomenon))}</a>`;
+      }).join('');
+    }
+    function cargarAvisos() {
+      fetch('https://multibuscador.vercel.app/api/aemet-avisos')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          avisosAemet = (d && d.alerts) || [];
+          if (avisosAemet.length) render();
+        })
+        .catch(() => {});
+    }
+
     const btnLupa = document.getElementById('btn-lupa');
     const buscadorLupa = document.getElementById('buscador-lupa');
     const btnLimpiar = document.getElementById('btn-limpiar');    btnLupa.addEventListener('click', () => {
@@ -252,28 +333,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
       })
       .catch(() => { /* Sin conexión a la base de datos: se muestra la copia local. */ });
 
-    // Avisos AEMET: como en la antigua web, Vercel consulta el RSS de AEMET
-    // y devuelve los avisos a la web (multibuscador.vercel.app).
-    (function cargarAvisos() {
-      const el = document.getElementById('avisos-aemet');
-      if (!el) return;
-      fetch('https://multibuscador.vercel.app/api/aemet-avisos')
-        .then((r) => (r.ok ? r.json() : null))
-        .then((d) => {
-          const avisos = (d && d.alerts) || [];
-          if (!avisos.length) return;
-          const orden = { red: 0, orange: 1, yellow: 2 };
-          avisos.sort((a, b) => (orden[a.level] ?? 3) - (orden[b.level] ?? 3));
-          const nombreNivel = { red: 'Rojo', orange: 'Naranja', yellow: 'Amarillo' };
-          el.innerHTML = `<h2>⚠️ Avisos AEMET en Tenerife</h2>` + avisos.map((a) => `
-            <p class="aviso aviso-${esc(a.level || 'yellow')}">
-              <strong>${esc(nombreNivel[a.level] || 'Aviso')}</strong> · ${esc(a.phenomenon || '')}
-              ${a.description ? `<br><span>${esc(a.description)}</span>` : ''}
-              ${a.link ? ` <a href="${esc(a.link)}" target="_blank" rel="noopener">Ver aviso ↗</a>` : ''}
-            </p>`).join('');
-          el.style.display = '';
-        })
-        .catch(() => {});
-    })();
+    // Avisos AEMET sobre cada evento (ver cargarAvisos arriba).
+    cargarAvisos();
   </script>
 </Layout>
