@@ -68,12 +68,13 @@ h1, h2, h3 { color: #fff; }
 .actualizado b { color: #fff; }
 
 /* Filtros */
-.filters { display: flex; gap: .5rem; flex-wrap: nowrap; margin: 1.25rem auto; max-width: 80rem; padding: 0 1rem; align-items: end; }
-.filters label { display: flex; flex-direction: column; font-size: .85rem; color: var(--gray-400); gap: .2rem; flex: 0 1 auto; }
-.filters label:last-child { flex: 1 1 auto; }
+.filters { display: flex; gap: .5rem; flex-wrap: nowrap; margin: 1.25rem auto; max-width: 80rem; padding: 0 1rem; align-items: center; }
+.filters label { display: flex; flex-direction: row; align-items: center; font-size: .85rem; color: var(--gray-400); gap: .4rem; flex: 0 0 auto; white-space: nowrap; }
+.filters label:last-child { flex: 1 1 auto; min-width: 0; }
 .filters input, .filters select { font: inherit; padding: .5rem .6rem; border: 1px solid var(--gray-700);
   border-radius: .5rem; background: var(--gray-800); color: #fff; min-width: 0; width: 100%; }
-@media (max-width: 640px) { .filters { gap: .4rem; } .filters label { font-size: 0; } .filters input, .filters select { font-size: .85rem; } .filters label:first-child select { max-width: 8.5rem; } }
+.filters label:last-child input { flex: 1 1 auto; }
+@media (max-width: 640px) { .filters { gap: .4rem; } .filters label { font-size: 0; gap: 0; } .filters input, .filters select { font-size: .85rem; } .filters label:first-child select { max-width: 8.5rem; } }
 .filters input::placeholder { color: var(--gray-400); }
 
 /* Día (EventsList): banda degradada amarilla, título amarillo en mayúsculas */
