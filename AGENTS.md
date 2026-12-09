@@ -1,0 +1,69 @@
+# AGENTS.md — Verbenas de Tenerife
+
+Reglas de trabajo de este repositorio. Quien toque el proyecto (Muse o Muse Ember, que trabajan en paralelo) las cumple y verifica el estado del repo antes de subir nada, para no pisarse con el otro.
+
+## Proyecto
+
+Web estática en **Astro 7.4.14** que publica la lista semanal de verbenas de Tenerife. Despliegue en GitHub Pages con origen **GitHub Actions** (`.github/workflows/deploy.yml`).
+
+- Astro 7 exige **Node >= 22.23.4**: el workflow fija `node-version: 22`. No bajarlo a 20.
+- Los archivos de workflow **no se pueden editar por la API de GitHub** (devuelve 403). Se editan por la web o por el navegador.
+- `npm run build` debe pasar antes de subir. La lista de la portada se pinta con JavaScript desde `data/verbenas.json` y luego desde Firebase: un rastreador sin JS ve el estado vacío, eso es normal.
+
+## Reglas generales
+
+- **Máximo 1000 líneas por fichero.**
+- **Todo cambio de comportamiento se documenta en el README.**
+- **Nunca se guardan secretos en el repo**: ni `firebase-config.json`, ni claves de servicio, ni apiKeys. La web solo usa la URL pública de la base de datos.
+
+## Datos
+
+- `data/verbenas.json`: las verbenas actuales.
+- `data/cuentas.json`: 225 cuentas de Facebook clasificadas.
+- `data/formaciones.json`: 178 formaciones con recuentos de actuaciones en 2024 y 2025.
+- `data/historico.json`: 1.307 eventos de 2024-2025, alimenta la página de Estadísticas.
+- `data/instagram-cuentas.json`: 99 cuentas relevantes de Instagram.
+- `data/carnaval-2026.json`: datos de Carnaval.
+
+Firebase Realtime Database `verbenasdetenerife-b9f68` (europe-west1), ruta `/verbenas`. La web lee por REST, sin apiKey.
+
+## Sincronización (obligatorio)
+
+Cada barrido actualiza **los tres sitios a la vez**: la base local (`verbenas.db`), Firebase (`/verbenas`) y `data/verbenas.json`, y luego se sube el JSON a GitHub. Si uno se queda atrás, la web muestra datos viejos.
+
+- Sin duplicados: en la base local `UNIQUE(fecha, lugar, artista, fuente_url)`; en Firebase, clave determinista de fecha, lugar y artista normalizados (un duplicado sobrescribe la misma entrada).
+- Se guarda cada verbena encontrada, también las de fechas futuras.
+- Si un dato no se lee bien, se marca como dudoso en vez de inventarlo.
+
+## Nombres canónicos de artistas
+
+Al guardar una verbena, el artista usa el nombre canónico de `data/formaciones.json` (campo `nombre`; buscar también en `cuentas`). El cartel se parte por comas y por «y» y se normaliza cada parte (por ejemplo «Tropin», no «Orquesta Tropin»). Si el artista no existe, se crea con un nombre simplificado (sin Orquesta/Grupo), se añade a `data/formaciones.json` con `c2024` y `c2025` a 0 y se sube ese archivo a GitHub.
+
+## Reglas de lectura
+
+- Facebook: **una cuenta cada vez, 60 segundos de pausa entre cuentas, nunca en paralelo**, para evitar el bloqueo.
+- Instagram: lotes de 10 usuarios, 60 segundos entre lotes. Si sale un 429, se para el barrido.
+- Cada publicación revisada se anota en `publicaciones_revisadas` durante 7 días: si su URL ya se revisó en los últimos 7 días, se salta.
+- Muchos ayuntamientos cuelgan el programa en PDF o en enlaces externos, y otros publican vídeos o fotos: todo se unifica en fecha, hora, lugar/municipio, artista y enlace a la fuente.
+
+## Calendario semanal
+
+Las revisiones semanales («intocables») caen **entre el miércoles y el viernes antes de Sili (19:30)**. Nada se programa a menos de 30 min antes ni a menos de 1 h después de que empiece un barrido.
+
+- Miércoles: 10:00 Instagram bandas/cultura, 11:00 sin clasificar (lote domingo), 17:00 Instagram comisiones, 18:00 comisiones y Verbenas Canarias.
+- Jueves: 10:00 sin clasificar (lote lunes), 11:00 sin clasificar (lote martes), 17:00 Instagram orquestas/grupos, 18:00 grupos y orquestas.
+- Viernes: 10:00 Instagram ayuntamientos, 11:00 ayuntamientos, 19:30 contraste con Sili García y lista final, 20:30 foto de la agenda para TikTok.
+- Sábado: 11:00 repaso de cambios y cancelaciones, 19:00 revisión de Sili García.
+- Domingo, lunes y martes: refuerzo (repaso del finde, caza de dudosas, segunda vuelta a ayuntamientos, sincronización y limpieza). Si un refuerzo falla, el núcleo de miércoles a viernes sigue intacto.
+
+**Sili García** publica los viernes por la tarde en modo texto (Facebook, `sili.garcia`). Se revisan también los comentarios de su publicación, por si aparece una verbena nueva o avisan de una cancelación o cambio. El lunes por la tarde se revisan además sus «me gusta» de Facebook e Instagram (registros de actividad), por si hay algo pillado a mano.
+
+## TikTok
+
+Cada viernes a las 20:30 se genera la foto vertical (1080x1920) con las verbenas del fin de semana y se publica en @ngel.trujillo750. Con más de 10 verbenas salen varias fotos en carrusel. Al publicar, comprobar que la audiencia quede en **«Todo el mundo»**: TikTok la deja a veces en «Solo yo» aunque esté marcado «Todo el mundo». Que quede como «Contenido en revisión» un rato es normal.
+
+## La web
+
+- **Carnaval**: solo activa del 1 de enero al 15 de marzo; fuera de ese periodo el enlace del menú se oculta y la página muestra un aviso.
+- **Tiempo y avisos**: cada tarjeta muestra el tiempo del municipio (Open-Meteo, con enlace a Windy) y, si hay aviso de AEMET que afecte a su zona y a su fecha, el aviso va sobre la propia tarjeta, con el color del nivel y el código del fenómeno.
+- **Estadísticas**: copia de la antigua (top 15 por orquesta, por mes, ranking completo paginado y comparativa interanual), con años 2024, 2025 y 2026.
