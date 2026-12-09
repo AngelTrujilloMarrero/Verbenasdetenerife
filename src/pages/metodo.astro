@@ -25,18 +25,30 @@ const nombreTipoIg: Record<string, string> = {
   <p class="lead">No hay una única fuente: las verbenas se anuncian en texto, en carteles, en programas en PDF y en enlaces externos. Cada semana se recopilan, se unifican en una misma ficha y se contrastan antes de publicarlas.</p>
 
   <h2>Calendario semanal</h2>
+  <p>Las revisiones semanales («intocables») caen entre el miércoles y el viernes antes de Sili (19:30). El domingo, el lunes y el martes se usan como refuerzo: si un refuerzo falla, el núcleo de miércoles a viernes sigue intacto.</p>
   <table>
     <thead><tr><th>Día</th><th>Hora</th><th>Qué se revisa</th></tr></thead>
     <tbody>
-      <tr><td>Lunes</td><td>17:00</td><td>Instagram: bandas, artistas, cultura y carnaval (36 cuentas)</td></tr>
+      <tr><td>Domingo</td><td>11:00</td><td>Refuerzo: repaso del finde en curso, cambios de última hora</td></tr>
+      <tr><td>Domingo</td><td>18:00</td><td>Refuerzo: avance de la semana que viene</td></tr>
+      <tr><td>Lunes</td><td>11:00</td><td>Refuerzo: repaso del fin de semana (Sili, La Ruta, Verbenas Canarias y agregadores)</td></tr>
+      <tr><td>Lunes</td><td>18:00</td><td>Refuerzo: caza de verbenas dudosas, incluidos los «me gusta» de Facebook e Instagram</td></tr>
+      <tr><td>Martes</td><td>11:00</td><td>Refuerzo: segunda vuelta a los 31 ayuntamientos (webs y PDFs)</td></tr>
+      <tr><td>Martes</td><td>18:00</td><td>Refuerzo: sincronización entre base local, Firebase y JSON de la web, y limpieza de cuentas inactivas</td></tr>
+      <tr><td>Miércoles</td><td>10:00</td><td>Instagram: bandas, artistas, cultura y carnaval (36 cuentas)</td></tr>
+      <tr><td>Miércoles</td><td>11:00</td><td>Facebook sin clasificar, lote domingo: asociaciones y resto (24 cuentas)</td></tr>
       <tr><td>Miércoles</td><td>17:00</td><td>Instagram: comisiones de fiestas (22 cuentas)</td></tr>
       <tr><td>Miércoles</td><td>18:00</td><td>Facebook: las 31 comisiones de fiestas, Verbenas Canarias y La Ruta del Cherne; agregadores lagenda.org y CanariasFiestas</td></tr>
+      <tr><td>Jueves</td><td>10:00</td><td>Facebook sin clasificar, lote lunes: bandas y artistas (24 cuentas)</td></tr>
+      <tr><td>Jueves</td><td>11:00</td><td>Facebook sin clasificar, lote martes: productoras, medios y cultura (25 cuentas)</td></tr>
       <tr><td>Jueves</td><td>17:00</td><td>Instagram: orquestas y grupos musicales (34 cuentas)</td></tr>
       <tr><td>Jueves</td><td>18:00</td><td>Facebook: los 24 grupos musicales y las 29 orquestas</td></tr>
       <tr><td>Viernes</td><td>10:00</td><td>Instagram: ayuntamientos (7 cuentas)</td></tr>
       <tr><td>Viernes</td><td>11:00</td><td>Facebook: los ayuntamientos de Tenerife (24 de 31 municipios); cada uno se lee desde su agenda o sección de fiestas, y Santa Cruz desde su portal fiestasdesantacruz.com</td></tr>
-      <tr><td>Viernes</td><td>19:30</td><td>Contraste con la lista de Sili García, con la agenda de La Ruta del Cherne y con la tabla viva de Tenerife Se Vive; lista final unificada</td></tr>
+      <tr><td>Viernes</td><td>19:30</td><td>Contraste con la lista de Sili García (publicación y comentarios), con la agenda de La Ruta del Cherne y con la tabla viva de Tenerife Se Vive; lista final unificada</td></tr>
+      <tr><td>Viernes</td><td>20:30</td><td>Foto de la agenda del fin de semana para TikTok (@ngel.trujillo750)</td></tr>
       <tr><td>Sábado</td><td>11:00</td><td>Repaso rápido: solo cambios, cancelaciones y publicaciones tardías</td></tr>
+      <tr><td>Sábado</td><td>19:00</td><td>Revisión de Sili García y sus comentarios</td></tr>
     </tbody>
   </table>
 
@@ -64,7 +76,15 @@ const nombreTipoIg: Record<string, string> = {
     <li>Si algo no se lee bien, se marca como dudoso en vez de inventarlo.</li>
     <li>Las cuentas sin actividad o fuera de la fecha de su fiesta quedan dormidas hasta la próxima temporada.</li>
     <li>Verifica siempre la hora y el lugar en la fuente original antes de salir.</li>
+    <li>Las cuentas de Facebook se leen de una en una, con 60 segundos de pausa entre cuenta y cuenta, nunca en paralelo. Instagram se lee en lotes de 10, con 60 segundos entre lotes.</li>
+    <li>Cada publicación revisada se anota durante 7 días: si ya se revisó en los últimos 7 días, se salta.</li>
+    <li>Los artistas usan siempre su nombre canónico (por ejemplo «Tropin», no «Orquesta Tropin»).</li>
+    <li>Los lunes por la tarde se revisan los «me gusta» de Facebook e Instagram (registros de actividad), por si hay alguna verbena pillada a mano.</li>
+    <li>Cada barrido actualiza a la vez la base local, Firebase y el JSON de la web.</li>
   </ul>
+
+  <h2>Agenda de TikTok</h2>
+  <p>Cada viernes a las 20:30, después de cerrar la lista con Sili, se publica en TikTok (@ngel.trujillo750) la foto vertical con las verbenas del fin de semana. Con más de 10 verbenas salen varias fotos en carrusel.</p>
 
   <h1>Fuentes</h1>
   <p class="lead">La lista se construye a partir de {cuentas.length} cuentas seguidas en Facebook y {(cuentasIg as any[]).length} cuentas relevantes en Instagram, clasificadas por tipo. Solo se muestra el nombre, el tipo y el municipio: sin datos personales.</p>
@@ -74,7 +94,7 @@ const nombreTipoIg: Record<string, string> = {
     {tipos.map(([tipo, n]) => <li><strong>{tipo}:</strong> {n}</li>)}
   </ul>
 
-  <p class="note">La fuente principal de cada viernes es Sili García, que publica la lista del fin de semana en modo texto.</p>
+  <p class="note">La fuente principal de cada viernes es Sili García, que publica la lista del fin de semana en modo texto. También se revisan los comentarios de su publicación, por si aparece una verbena nueva o avisan de una cancelación o cambio.</p>
 
   <h2>Facebook — cuentas ({cuentas.length})</h2>
   <table>
