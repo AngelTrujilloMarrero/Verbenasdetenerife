@@ -1,232 +1,531 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import historico from '../../data/historico.json';
 import verbenasData from '../../data/verbenas.json';
-import cuentasData from '../../data/cuentas.json';
 
-// Los datos se leen en build desde los JSON locales: la página se actualiza
-// sola cada vez que cambian los datos de los barridos semanales.
-const verbenas = Array.isArray(verbenasData) ? verbenasData : [];
-const cuentas = Array.isArray(cuentasData) ? cuentasData : [];
+// Réplica fiel de Statistics.tsx del antiguo DeBelingoConAngel, adaptada a
+// Astro estático con JavaScript vainilla (sin Chart.js ni React).
+// Datos: eventos 2024-2025 de la base de datos antigua (data/historico.json,
+// recortado de historicalStats.json) + verbenas de 2026 de los barridos.
 
-type Verbena = { fecha?: string; municipio?: string; artista?: string };
-type Cuenta = { tipo?: string };
+type Evento = { d: string; m: string; o: string; t: string };
 
-function contar<T>(arr: T[], clave: (x: T) => string | undefined) {
-  const mapa = new Map<string, number>();
-  for (const item of arr) {
-    const k = clave(item);
-    if (!k) continue;
-    mapa.set(k, (mapa.get(k) ?? 0) + 1);
-  }
-  return [...mapa.entries()]
-    .map(([nombre, total]) => ({ nombre, total }))
-    .sort((a, b) => b.total - a.total || a.nombre.localeCompare(b.nombre, 'es'));
-}
+const histEventos: Evento[] = (historico.events as any[]).map(([d, mi, o, t]) => ({
+  d, m: (historico.municipios as string[])[mi], o, t,
+}));
 
-// Las verbenas con artista «no indicado (dudoso)» no entran en el ranking
-// de artistas: el artista está aún por confirmar en la fuente.
-const esDudoso = (v: Verbena) => /no indicado/i.test(v.artista ?? '');
-const dudosas = verbenas.filter(esDudoso);
-const conArtista = verbenas.filter((v) => !esDudoso(v) && v.artista);
+// 2026 ya trae el cartel con nombres canónicos separados por comas, igual
+// que la antigua ("Concejales, Dorada Band"): se usa tal cual, sin tocarlo.
+const eventos2026: Evento[] = (Array.isArray(verbenasData) ? verbenasData : []).map((v: any) => ({
+  d: v.fecha || '',
+  m: v.municipio || '',
+  o: String(v.artista || ''),
+  // 2026 no trae tipo: como en la antigua, el 31 de diciembre es FIN DE AÑO.
+  t: String(v.fecha || '').endsWith('-12-31') ? 'FIN DE AÑO' : 'Baile Normal',
+})).filter((e) => e.d);
 
-const totalVerbenas = verbenas.length;
-const municipios = contar(verbenas, (v) => v.municipio);
-const artistas = contar(conArtista, (v) => v.artista);
-const artistasDistintos = new Set(conArtista.map((v) => v.artista)).size;
-
-const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
-const porMes = contar(verbenas, (v) => {
-  if (!v.fecha) return undefined;
-  const [anio, mes] = v.fecha.split('-');
-  const m = MESES[Number(mes) - 1];
-  return m ? `${m} de ${anio}` : undefined;
-});
-
-const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const porDia = contar(verbenas, (v) => {
-  if (!v.fecha) return undefined;
-  const d = new Date(`${v.fecha}T12:00:00`);
-  return Number.isNaN(d.getTime()) ? undefined : DIAS[d.getDay()];
-});
-// Ordenar los días de lunes a domingo para leerlos en orden.
-const ordenDia = ['lunes','martes','miércoles','jueves','viernes','sábado','domingo'];
-const porDiaOrdenado = [...porDia].sort((a, b) => ordenDia.indexOf(a.nombre) - ordenDia.indexOf(b.nombre));
-
-const cuentasPorTipo = contar(cuentas, (c) => c.tipo);
-
-const maxMunicipio = municipios[0]?.total ?? 1;
-const maxArtista = artistas[0]?.total ?? 1;
-const fechas = verbenas.map((v) => v.fecha).filter(Boolean).sort();
-const primeraFecha = fechas[0] ?? '';
-const ultimaFecha = fechas[fechas.length - 1] ?? '';
-
-function formatearFecha(iso: string) {
-  const d = new Date(`${iso}T12:00:00`);
-  if (Number.isNaN(d.getTime())) return iso;
-  return d.toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
-}
+const TODOS: Evento[] = [...histEventos, ...eventos2026];
+const ANIOS = [2026, 2025, 2024];
 ---
 
 <Layout
   title="Estadísticas · Verbenas de Tenerife"
-  description="Estadísticas de las verbenas de Tenerife: ranking por municipio y por artista u orquesta, verbenas por mes y por día de la semana."
+  description="Estadísticas de las verbenas de Tenerife: las 15 orquestas con más actuaciones, ranking por mes, ranking completo y comparativa interanual, como en la antigua página."
 >
   <div class="wrap anim-fade">
   <h1 class="titulo-degradado">📊 Estadísticas</h1>
-  <p class="subtitulo">
-    Los números de la lista semanal de verbenas de Tenerife, calculados a partir de los
-    datos recopilados en los barridos. Del {formatearFecha(primeraFecha)} al {formatearFecha(ultimaFecha)}.
-  </p>
-  <div style="display:flex;justify-content:center"><span class="pildora pildora-azul" style="font-size:1rem;padding:.5rem 1.5rem">2026</span></div>
-  <div class="aviso"><strong>Comparativa interanual pendiente:</strong> la antigua comparaba años completos y avisaba de orquestas que desaparecían o caían más del 50 %. Aquí solo hay datos de diciembre de 2026, así que esa comparativa aparecerá cuando haya varios meses.</div>
-
-  <div class="stats-resumen">
-    <div class="stat">
-      <p class="stat-numero">{totalVerbenas}</p>
-      <p class="stat-etiqueta">verbenas recogidas</p>
-    </div>
-    <div class="stat">
-      <p class="stat-numero">{municipios.length}</p>
-      <p class="stat-etiqueta">municipios con verbena</p>
-    </div>
-    <div class="stat">
-      <p class="stat-numero">{artistasDistintos}</p>
-      <p class="stat-etiqueta">artistas u orquestas distintos</p>
-    </div>
-    <div class="stat">
-      <p class="stat-numero">{cuentas.length}</p>
-      <p class="stat-etiqueta">cuentas monitorizadas</p>
-    </div>
+  <div class="stats-anio" id="pildoras-anio">
+    {ANIOS.map((a) => (
+      <button type="button" class="stats-anio-btn" data-anio={a}>{a}</button>
+    ))}
   </div>
 
-  <section class="panel">
-    <div class="panel-cab"><h2>📊 Ranking de municipios</h2><p style="color:#dbeafe;margin:.5rem 0 0">Verbenas por municipio, de más a menos.</p></div>
-    <div class="panel-cuerpo">
-    <table>
-      <thead>
-        <tr><th>#</th><th>Municipio</th><th>Verbenas</th><th></th></tr>
-      </thead>
-      <tbody>
-        {municipios.map((m, i) => (
-          <tr>
-            <td>{i + 1}</td>
-            <td>{m.nombre}</td>
-            <td>{m.total}</td>
-            <td class="barra-celda">
-              <span class="barra" style={`width: ${(m.total / maxMunicipio) * 100}%`}></span>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    </div>
-  </section>
+  <div class="aviso" id="aviso-cobertura"></div>
 
-  <section class="panel">
-    <div class="panel-cab"><h2>🏆 Ranking de artistas y orquestas</h2><p style="color:#dbeafe;margin:.5rem 0 0">Los 10 carteles con más verbenas.</p></div>
-    <div class="panel-cuerpo">
-    <p>
-      De momento cada cartel aparece una sola vez en la
-      lista, así que el ranking irá tomando forma a medida que lleguen más semanas de datos.
-    </p>
-    <table>
-      <thead>
-        <tr><th>#</th><th>Artista u orquesta</th><th>Verbenas</th><th></th></tr>
-      </thead>
-      <tbody>
-        {artistas.slice(0, 10).map((a, i) => (
-          <tr>
-            <td>{i + 1}</td>
-            <td>{a.nombre}</td>
-            <td>{a.total}</td>
-            <td class="barra-celda">
-              <span class="barra" style={`width: ${(a.total / maxArtista) * 100}%`}></span>
-            </td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    <p class="note">
-      {dudosas.length} verbenas no entran en este ranking porque su artista aún está por
-      confirmar en la fuente («no indicado (dudoso)»). En cuanto se confirme, se sumarán
-      al recuento.
-    </p>
+  <section class="panel" id="panel-top15">
+    <div class="panel-cab">
+      <h2 id="titulo-top15">📊 Los 15 Primeros De 2026 📈</h2>
+      <p style="color:#dbeafe;margin:.5rem 0 0" id="top15-ayuda">Haz clic en cualquier barra para ver el análisis detallado</p>
     </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-cab"><h2>Verbenas por mes</h2></div>
     <div class="panel-cuerpo">
-    <table>
-      <thead>
-        <tr><th>Mes</th><th>Verbenas</th></tr>
-      </thead>
-      <tbody>
-        {porMes.map((m) => (
-          <tr>
-            <td class="capitalizar">{m.nombre}</td>
-            <td>{m.total}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-cab"><h2>Verbenas por día de la semana</h2></div>
-    <div class="panel-cuerpo">
-    <table>
-      <thead>
-        <tr><th>Día</th><th>Verbenas</th></tr>
-      </thead>
-      <tbody>
-        {porDiaOrdenado.map((d) => (
-          <tr>
-            <td class="capitalizar">{d.nombre}</td>
-            <td>{d.total}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
-    <p class="note">
-      La mayoría cae en jueves porque el 31 de diciembre (Nochevieja) es jueves y casi
-      todas las verbenas recogidas son de esa noche.
-    </p>
-    </div>
-  </section>
-
-  <section class="panel">
-    <div class="panel-cab"><h2>Fuentes monitorizadas</h2></div>
-    <div class="panel-cuerpo">
-    <p>
-      Las {cuentas.length} cuentas que se revisan cada semana en los barridos, por tipo.
-    </p>
-    <table>
-      <thead>
-        <tr><th>Tipo de cuenta</th><th>Cuentas</th></tr>
-      </thead>
-      <tbody>
-        {cuentasPorTipo.map((c) => (
-          <tr>
-            <td>{c.nombre}</td>
-            <td>{c.total}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table>
+      <div id="top15-barras"></div>
+      <div id="top15-botones" class="top15-botones"></div>
+      <div id="analisis-orquesta"></div>
     </div>
   </section>
 
   <section>
-    <h2>Cómo se actualizan estos datos</h2>
-    <p>
-      Cada semana se revisan las publicaciones de comisiones de fiestas, grupos y
-      orquestas, ayuntamientos y la página Verbenas Canarias, y el viernes por la tarde se
-      contrastan con la lista de Sili García. Esta página se recalcula sola con cada
-      actualización de la lista, sin tocar nada a mano.
-    </p>
-    <p><a href={`${import.meta.env.BASE_URL}metodo/`}>Ver el método completo →</a></p>
+    <div id="pildoras-mes" class="pildoras-dia" style="flex-wrap:wrap"></div>
+    <div id="detalle-mes"></div>
+  </section>
+
+  <section class="panel" id="panel-ranking">
+    <button type="button" class="ranking-cab" id="btn-ranking">
+      <span>🏆 <span id="titulo-ranking">Ranking Completo 2026</span></span>
+      <span>
+        <span class="pildora" id="ranking-n-formaciones"></span>
+        <span class="pildora" id="ranking-n-eventos"></span>
+        <span id="ranking-flecha">▾</span>
+      </span>
+    </button>
+    <div class="panel-cuerpo" id="ranking-cuerpo" style="display:none">
+      <div id="ranking-lista" class="ranking-lista"></div>
+      <div style="text-align:center;margin-top:1rem">
+        <button type="button" class="btn-mas" id="btn-mas">▾ Ver más orquestas</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="panel-comparativa">
+    <div class="panel-cab panel-cab-rosa">
+      <h2 id="titulo-comparativa">📈 Comparativa 2026 vs 2025 📅</h2>
+      <p style="color:#fbcfe8;margin:.5rem 0 0">Análisis comparativo de orquestas mes a mes</p>
+    </div>
+    <div class="panel-cuerpo">
+      <div id="pildoras-comp" class="pildoras-dia" style="flex-wrap:wrap"></div>
+      <div id="detalle-comp"></div>
+      <div id="analisis-comp"></div>
+    </div>
   </section>
   </div>
+
+  <script define:vars={{ TODOS, ANIOS }}>
+    const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+    const MESES_CAP = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+    const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+    const ZONAS = {
+      'Santa Cruz de Tenerife': 'Metropolitana', 'La Laguna': 'Metropolitana',
+      'Tegueste': 'Norte', 'Tacoronte': 'Norte', 'El Sauzal': 'Norte', 'La Matanza': 'Norte',
+      'La Victoria': 'Norte', 'Santa Úrsula': 'Norte', 'Puerto de la Cruz': 'Norte',
+      'La Orotava': 'Norte', 'Los Realejos': 'Norte', 'San Juan de la Rambla': 'Norte',
+      'La Guancha': 'Norte', 'Icod de los Vinos': 'Norte', 'Garachico': 'Norte',
+      'El Tanque': 'Norte', 'Los Silos': 'Norte', 'Buenavista del Norte': 'Norte',
+      'Arona': 'Sur', 'Adeje': 'Sur', 'Granadilla': 'Sur', 'San Miguel': 'Sur',
+      'Vilaflor': 'Sur', 'Arico': 'Sur', 'Fasnia': 'Sur',
+      'Güímar': 'Sur-Este', 'Candelaria': 'Sur-Este', 'Arafo': 'Sur-Este',
+      'Santiago del Teide': 'Oeste', 'Guía de Isora': 'Oeste',
+    };
+    const COLORES_BARRA = ['#3b82f6','#8b5cf6','#ec4899','#f97316','#22c55e','#06b6d4','#eab308','#f43f5e','#6366f1','#a855f7','#14b8a6','#f59e0b','#ef4444','#0ea5e9','#84cc16'];
+
+    let anio = 2026;
+    let orquestaSel = null;
+    let mesExpandido = null;
+    let rankingAbierto = false;
+    let visibles = 20;
+    let mesComp = null;
+    let compSel = null;
+
+    const $ = (id) => document.getElementById(id);
+    function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+    function eventosAnio(y) { return TODOS.filter((e) => e.d && +e.d.slice(0, 4) === y); }
+    function orquestasDe(e) { return (e.o || '').split(',').map((s) => s.trim()).filter((s) => s && s !== 'DJ' && !/^DJ\s/i.test(s) && !/no indicado/i.test(s)); }
+    function contarOrquestas(eventos) {
+      const mapa = new Map();
+      for (const e of eventos) for (const o of orquestasDe(e)) mapa.set(o, (mapa.get(o) || 0) + 1);
+      return mapa;
+    }
+    function rankingDe(mapa) {
+      return [...mapa.entries()].map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'es'));
+    }
+    function mesDe(e) { return MESES[+e.d.slice(5, 7) - 1]; }
+    function zonaDe(municipio) {
+      if (ZONAS[municipio]) return ZONAS[municipio];
+      for (const [clave, zona] of Object.entries(ZONAS)) {
+        if (municipio && (municipio.includes(clave) || clave.includes(municipio))) return zona;
+      }
+      return 'Otra';
+    }
+    function topDe(eventos, extractor, n) {
+      const mapa = new Map();
+      for (const e of eventos) {
+        const v = extractor(e);
+        if (!v) continue;
+        mapa.set(v, (mapa.get(v) || 0) + 1);
+      }
+      return [...mapa.entries()].map(([name, count]) => ({ name, count }))
+        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'es')).slice(0, n || 3);
+    }
+    function fechaRef(y) {
+      const hoy = new Date();
+      if (y < hoy.getFullYear()) return new Date(y, 11, 31);
+      if (y === hoy.getFullYear()) return hoy;
+      return new Date(y, 0, 1);
+    }
+
+    function renderAnio() {
+      document.querySelectorAll('.stats-anio-btn').forEach((b) => {
+        b.classList.toggle('activo', +b.dataset.anio === anio);
+      });
+      const ev = eventosAnio(anio);
+      const evPrev = eventosAnio(anio - 1);
+      const mesesConDatos = [...new Set(ev.map((e) => mesDe(e)))];
+      $('aviso-cobertura').innerHTML =
+        anio === 2026
+          ? '<strong>2026, solo diciembre de momento:</strong> la lista semanal empezó en diciembre de 2026, así que el ranking y la comparativa irán creciendo con cada semana de datos. 2024 y 2025 vienen completos de la base de datos antigua.'
+          : `<strong>${anio}:</strong> datos completos de la base de datos antigua (${ev.length} eventos).`;
+      $('titulo-top15').textContent = `📊 Los 15 Primeros De ${anio} 📈`;
+      $('titulo-ranking').textContent = `Ranking Completo ${anio}`;
+      $('titulo-comparativa').textContent = `📈 Comparativa ${anio} vs ${anio - 1} 📅`;
+      renderTop15(ev);
+      renderMeses(ev);
+      renderRanking(ev);
+      renderComparativa(ev, evPrev);
+    }
+
+    function showAnalysis() {
+      const hoy = new Date();
+      return anio < hoy.getFullYear() || (anio === hoy.getFullYear() && hoy.getMonth() >= 3);
+    }
+
+    function renderTop15(ev) {
+      $('top15-ayuda').textContent = showAnalysis()
+        ? '👆 Haz clic en cualquier barra para ver el análisis detallado'
+        : '📊 El análisis detallado estará disponible a partir de abril';
+      const lista = rankingDe(contarOrquestas(ev));
+      const top15 = lista.slice(0, 15);
+      const max = top15[0] ? top15[0].count : 1;
+      if (!top15.length) {
+        $('top15-barras').innerHTML = '<p class="note" style="text-align:center;padding:2rem 0">No hay datos disponibles para ' + anio + '</p>';
+        $('top15-botones').innerHTML = '';
+        $('analisis-orquesta').innerHTML = '';
+        return;
+      }
+      $('top15-barras').innerHTML = top15.map((o, i) => `
+        <button type="button" class="top15-fila${orquestaSel === o.name ? ' sel' : ''}" data-orq="${esc(o.name)}">
+          <span class="top15-pos">#${i + 1}</span>
+          <span class="top15-nombre">${esc(o.name)}</span>
+          <span class="top15-barra"><span style="width:${(o.count / max) * 100}%;background:${COLORES_BARRA[i % COLORES_BARRA.length]}"></span></span>
+          <span class="top15-num">${o.count}</span>
+        </button>`).join('');
+      $('top15-botones').innerHTML = top15.map((o, i) => `
+        <button type="button" class="top15-mini${orquestaSel === o.name ? ' sel' : ''}" data-orq="${esc(o.name)}">
+          <span class="top15-mini-pos">#${i + 1}</span> ${esc(o.name.length > 15 ? o.name.slice(0, 15) + '…' : o.name)}
+        </button>`).join('');
+      if (showAnalysis()) {
+        document.querySelectorAll('#top15-barras .top15-fila, #top15-botones .top15-mini').forEach((b) => {
+          b.addEventListener('click', () => {
+            orquestaSel = orquestaSel === b.dataset.orq ? null : b.dataset.orq;
+            renderTop15(ev);
+            renderAnalisis(ev);
+          });
+        });
+      }
+      renderAnalisis(ev);
+    }
+
+    function renderAnalisis(ev) {
+      const cont = $('analisis-orquesta');
+      if (!showAnalysis() || !orquestaSel) { cont.innerHTML = ''; return; }
+      const lista = rankingDe(contarOrquestas(ev));
+      const pos = lista.findIndex((o) => o.name === orquestaSel);
+      if (pos < 0) { cont.innerHTML = ''; return; }
+      const actual = lista[pos];
+      const evOrq = ev.filter((e) => orquestasDe(e).includes(orquestaSel));
+      const ref = fechaRef(anio);
+      const hace3 = new Date(ref); hace3.setMonth(ref.getMonth() - 3);
+      const hace6 = new Date(ref); hace6.setMonth(ref.getMonth() - 6);
+      const ult3 = evOrq.filter((e) => { const d = new Date(e.d + 'T12:00:00'); return d >= hace3 && d <= ref; }).length;
+      const ant3 = evOrq.filter((e) => { const d = new Date(e.d + 'T12:00:00'); return d >= hace6 && d < hace3; }).length;
+      const tendencia = ult3 - ant3;
+      const pct = ant3 > 0 ? ((ult3 - ant3) / ant3 * 100).toFixed(1) : ult3 > 0 ? '+100' : '0';
+      const municipios = topDe(evOrq, (e) => e.m, 3);
+      const zonas = topDe(evOrq, (e) => zonaDe(e.m), 99);
+      const diaTop = topDe(evOrq, (e) => DIAS[new Date(e.d + 'T12:00:00').getDay()], 1)[0];
+      const tipos = topDe(evOrq, (e) => e.t, 3);
+      const meses = topDe(evOrq, (e) => MESES_CAP[+e.d.slice(5, 7) - 1], 3);
+      const nMun = new Set(evOrq.map((e) => e.m)).size;
+      const versatilidad = nMun >= 15 ? 'Muy Alta' : nMun >= 10 ? 'Alta' : nMun >= 5 ? 'Media' : 'Baja';
+      const antecesor = pos > 0 ? lista[pos - 1] : null;
+      const predecesor = pos < lista.length - 1 ? lista[pos + 1] : null;
+      const fuertes = [];
+      const debiles = [];
+      if (tendencia > 0) fuertes.push('Tendencia al alza en los últimos meses');
+      if (nMun >= 10) fuertes.push(`Gran versatilidad geográfica (${nMun} municipios)`);
+      if (zonas.length > 2) fuertes.push('Presencia en múltiples zonas de la isla');
+      if (diaTop && (diaTop.name === 'viernes' || diaTop.name === 'sábado')) fuertes.push('Preferidos para fines de semana');
+      if (tipos.length > 2) fuertes.push('Versatilidad en tipos de eventos');
+      if (ult3 >= 5) fuertes.push('Alta actividad reciente');
+      if (tendencia < 0) debiles.push('Tendencia a la baja en los últimos meses');
+      if (nMun < 5) debiles.push('Poca diversificación geográfica');
+      if (zonas.length === 1) debiles.push('Concentrados en una sola zona de la isla');
+      if (ult3 < 2) debiles.push('Baja actividad reciente');
+      if (ant3 > 0 && ult3 === 0) debiles.push('Sin actuaciones en los últimos 3 meses');
+      const flecha = tendencia > 0 ? '📈 Al Alza' : tendencia < 0 ? '📉 A la Baja' : '➡️ Estable';
+      const colorT = tendencia > 0 ? '#4ade80' : tendencia < 0 ? '#f87171' : '#facc15';
+      cont.innerHTML = `
+      <div class="analisis">
+        <button type="button" class="analisis-cerrar" id="btn-cerrar-analisis" aria-label="Cerrar análisis">✕</button>
+        <h3 class="analisis-titulo">📊 Análisis de ${esc(orquestaSel)}</h3>
+        <p style="text-align:center;color:#9ca3af;margin:.25rem 0 1rem">Posición #${pos + 1} en el ranking de ${anio}</p>
+        <div class="analisis-grid">
+          <div class="analisis-card">
+            <h4>📈 Tendencia</h4>
+            <p style="font-size:1.15rem;font-weight:800;color:${colorT}">${flecha}</p>
+            <p class="note">Últimos 3 meses: ${ult3} | Anteriores: ${ant3}</p>
+            <p class="note">Cambio: ${pct}%</p>
+          </div>
+          <div class="analisis-card">
+            <h4>🧭 Zona Preferente</h4>
+            ${zonas.map((z, i) => `<p class="analisis-linea"><span>${i === 0 ? '🏆 ' : ''}${esc(z.name)}</span><span class="analisis-num">${z.count} eventos</span></p>`).join('') || '<p class="note">Sin datos</p>'}
+          </div>
+          <div class="analisis-card">
+            <h4>📅 Día Preferente</h4>
+            ${diaTop ? `<p style="text-align:center;font-size:1.4rem;font-weight:800;text-transform:capitalize">${(diaTop.name === 'sábado' || diaTop.name === 'viernes' ? '🎉 ' : '📅 ') + esc(diaTop.name)}</p><p class="note" style="text-align:center">${diaTop.count} actuaciones</p>` : '<p class="note">Sin datos</p>'}
+          </div>
+          <div class="analisis-card">
+            <h4>📍 Municipios Estrella</h4>
+            ${municipios.map((m, i) => `<p class="analisis-linea"><span>${i === 0 ? '⭐ ' : ''}${esc(m.name)}</span><span class="analisis-num">${m.count}</span></p>`).join('') }
+          </div>
+          <div class="analisis-card">
+            <h4>☀️ Estacionalidad</h4>
+            ${meses.map((m, i) => `<p class="analisis-linea"><span>${i === 0 ? '☀️ ' : ''}${esc(m.name)}</span><span class="analisis-num">${m.count}</span></p>`).join('')}
+          </div>
+          <div class="analisis-card">
+            <h4>⭐ Tipos de Eventos</h4>
+            ${tipos.length ? tipos.map((t) => `<p class="analisis-linea"><span>${esc(t.name)}</span><span class="analisis-num">${t.count}</span></p>`).join('') : '<p class="note">Sin clasificar</p>'}
+          </div>
+        </div>
+        <div class="analisis-versatilidad">
+          <h4>👥 Versatilidad Geográfica</h4>
+          <div style="display:flex;align-items:center;gap:1rem">
+            <div style="flex:1;height:.75rem;background:#374151;border-radius:9999px;overflow:hidden"><span style="display:block;height:100%;width:${Math.min(100, (nMun / 20) * 100)}%;background:linear-gradient(to right,#8b5cf6,#ec4899);border-radius:9999px"></span></div>
+            <span class="pildora pildora-morado">${versatilidad} (${nMun} municipios)</span>
+          </div>
+        </div>
+        <div class="analisis-grid" style="margin-top:1rem">
+          <div class="analisis-card analisis-fuertes">
+            <h4>⚡ Puntos Fuertes</h4>
+            ${fuertes.length ? '<ul>' + fuertes.map((f) => `<li>✓ ${esc(f)}</li>`).join('') + '</ul>' : '<p class="note">Analizando fortalezas…</p>'}
+          </div>
+          <div class="analisis-card analisis-debiles">
+            <h4>🎯 Áreas de Mejora</h4>
+            ${debiles.length ? '<ul>' + debiles.map((f) => `<li>! ${esc(f)}</li>`).join('') + '</ul>' : '<p style="color:#86efac">¡Sin áreas de mejora detectadas!</p>'}
+          </div>
+        </div>
+        <div class="analisis-vecinos">
+          <h4>🏆 Comparativa en el Ranking</h4>
+          <div class="analisis-grid">
+            ${antecesor ? `<div class="analisis-card"><p class="note">⬆️ #${pos} - Por encima</p><p><strong>${esc(antecesor.name)}</strong></p><p class="note">${antecesor.count} actuaciones</p><p style="color:#f87171">Te supera en ${antecesor.count - actual.count} actuaciones</p></div>` : '<div></div>'}
+            <div class="analisis-card analisis-actual"><p class="note">⭐ #${pos + 1} - Posición actual</p><p><strong>${esc(actual.name)}</strong></p><p style="color:#fcd34d">${actual.count} actuaciones</p></div>
+            ${predecesor ? `<div class="analisis-card"><p class="note">⬇️ #${pos + 2} - Por debajo</p><p><strong>${esc(predecesor.name)}</strong></p><p class="note">${predecesor.count} actuaciones</p><p style="color:#86efac">Le superas en ${actual.count - predecesor.count} actuaciones</p></div>` : '<div></div>'}
+          </div>
+        </div>
+        <p style="text-align:center;color:#9ca3af">📊 Total de actuaciones registradas: <strong style="color:#fff">${actual.count}</strong></p>
+      </div>`;
+      $('btn-cerrar-analisis').addEventListener('click', () => { orquestaSel = null; renderTop15(ev); renderRanking(ev); });
+    }
+
+    function renderMeses(ev) {
+      const porMes = new Map();
+      for (const e of ev) {
+        const m = mesDe(e);
+        if (!porMes.has(m)) porMes.set(m, { eventos: 0, orq: new Map() });
+        const slot = porMes.get(m);
+        slot.eventos += 1;
+        for (const o of orquestasDe(e)) slot.orq.set(o, (slot.orq.get(o) || 0) + 1);
+      }
+      const meses = MESES.filter((m) => porMes.has(m));
+      $('pildoras-mes').innerHTML = meses.map((m) => `
+        <button type="button" class="pildora-dia${mesExpandido === m ? ' activa' : ''}" data-mes="${m}">
+          <span style="text-transform:capitalize">${m}</span>
+          <span class="pildora" style="margin-left:.4rem">📅 ${porMes.get(m).eventos}</span>
+        </button>`).join('');
+      document.querySelectorAll('#pildoras-mes .pildora-dia').forEach((b) => {
+        b.addEventListener('click', () => {
+          mesExpandido = mesExpandido === b.dataset.mes ? null : b.dataset.mes;
+          renderMeses(ev);
+        });
+      });
+      const det = $('detalle-mes');
+      if (!mesExpandido || !porMes.has(mesExpandido)) { det.innerHTML = ''; return; }
+      const slot = porMes.get(mesExpandido);
+      const lista = rankingDe(slot.orq);
+      det.innerHTML = `
+      <div class="panel"><div class="panel-cuerpo">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0;font-size:1.5rem"><span style="font-size:2.25rem">${mesExpandido.substring(0, 1).toUpperCase()}</span><span style="color:#9ca3af">${mesExpandido.substring(1)}</span></h3>
+          <button type="button" class="btn-cerrar" id="btn-cerrar-mes" aria-label="Cerrar detalles del mes">▴</button>
+        </div>
+        <div class="mes-grid">
+          ${lista.map((o, i) => `
+            <div class="mes-item">
+              <span class="mes-pos${i < 3 ? ' top3' : ''}">${i + 1}</span>
+              <span class="mes-nombre">${esc(o.name)}</span>
+              <span class="pildora pildora-azul">${o.count}</span>
+            </div>`).join('')}
+        </div>
+      </div></div>`;
+      $('btn-cerrar-mes').addEventListener('click', () => { mesExpandido = null; renderMeses(ev); });
+    }
+
+    function renderRanking(ev) {
+      const lista = rankingDe(contarOrquestas(ev));
+      $('ranking-n-formaciones').textContent = lista.length + ' formaciones';
+      $('ranking-n-eventos').textContent = ev.length + ' eventos';
+      $('ranking-flecha').textContent = rankingAbierto ? '▴' : '▾';
+      $('ranking-cuerpo').style.display = rankingAbierto ? '' : 'none';
+      $('btn-mas').style.display = visibles < lista.length ? '' : 'none';
+      if (!rankingAbierto) return;
+      $('ranking-lista').innerHTML = lista.slice(0, visibles).map((o, i) => `
+        <button type="button" class="ranking-item" data-orq="${esc(o.name)}">
+          <span class="ranking-pos${i < 3 ? ' top3' : ''}">#${i + 1}</span>
+          <span class="ranking-nombre">${esc(o.name)}</span>
+          <span class="pildora pildora-azul">${o.count}</span>
+        </button>`).join('');
+      document.querySelectorAll('#ranking-lista .ranking-item').forEach((b) => {
+        b.addEventListener('click', () => {
+          orquestaSel = orquestaSel === b.dataset.orq ? null : b.dataset.orq;
+          renderTop15(ev);
+          renderRanking(ev);
+          document.getElementById('panel-top15').scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    }
+
+    function renderComparativa(ev, evPrev) {
+      const hoy = new Date();
+      const meses = MESES.filter((m, idx) => {
+        const tiene = ev.some((e) => mesDe(e) === m) || evPrev.some((e) => mesDe(e) === m);
+        const pasado = anio < hoy.getFullYear() || idx <= hoy.getMonth();
+        return tiene && pasado;
+      });
+      $('pildoras-comp').innerHTML = meses.map((m) => {
+        const n = new Set([...ev.filter((e) => mesDe(e) === m).flatMap(orquestasDe), ...evPrev.filter((e) => mesDe(e) === m).flatMap(orquestasDe)]).size;
+        return `<button type="button" class="pildora-dia pildora-rosa${mesComp === m ? ' activa' : ''}" data-mes="${m}">
+          <span style="text-transform:capitalize">${m}</span>
+          <span class="pildora" style="margin-left:.4rem">📈 ${n}</span>
+        </button>`;
+      }).join('');
+      document.querySelectorAll('#pildoras-comp .pildora-dia').forEach((b) => {
+        b.addEventListener('click', () => {
+          mesComp = mesComp === b.dataset.mes ? null : b.dataset.mes;
+          compSel = null;
+          renderComparativa(ev, evPrev);
+        });
+      });
+      const det = $('detalle-comp');
+      if (!mesComp) { det.innerHTML = ''; $('analisis-comp').innerHTML = ''; return; }
+      const idxMes = MESES.indexOf(mesComp);
+      const cur = contarOrquestas(ev.filter((e) => mesDe(e) === mesComp));
+      const prev = contarOrquestas(evPrev.filter((e) => mesDe(e) === mesComp));
+      const nombres = new Set([...cur.keys(), ...prev.keys()]);
+      const filas = [...nombres].map((name) => {
+        const c = cur.get(name) || 0;
+        const p = prev.get(name) || 0;
+        let variacion = 0;
+        let nuevo = false;
+        if (p === 0 && c > 0) { nuevo = true; variacion = 100; }
+        else if (p > 0) variacion = ((c - p) / p) * 100;
+        return { name, current: c, prev: p, variation: variacion, isNew: nuevo };
+      }).sort((a, b) => b.variation - a.variation);
+      const visiblesFilas = filas.filter((f) => f.prev > 0 || f.current > 0);
+      const desaparecidas = filas.filter((f) => f.prev > 0 && f.current === 0);
+      const caidas = filas.filter((f) => f.prev > 0 && f.current > 0 && f.variation <= -50);
+      det.innerHTML = `
+      <div class="panel"><div class="panel-cuerpo">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0;text-transform:capitalize;font-size:1.4rem">📅 ${mesComp} · ${anio} vs ${anio - 1}</h3>
+          <button type="button" class="btn-cerrar" id="btn-cerrar-comp" aria-label="Cerrar comparativa del mes">▴</button>
+        </div>
+        ${visiblesFilas.length ? `
+        <table>
+          <thead><tr><th>Orquesta</th><th style="text-align:right">Variación</th><th style="text-align:center">Acción</th></tr></thead>
+          <tbody>
+            ${visiblesFilas.map((f) => `
+              <tr class="comp-fila" data-orq="${esc(f.name)}" data-mes="${mesComp}">
+                <td><strong>${esc(f.name)}</strong></td>
+                <td style="text-align:right"><span class="variacion ${f.variation > 0 ? 'pos' : f.variation < 0 ? 'neg' : 'cero'}">${f.variation > 0 ? '+' : ''}${f.variation.toFixed(0)}%</span></td>
+                <td style="text-align:center"><span style="color:#f472b6;font-size:.8rem;font-weight:700">👆 Detalles</span></td>
+              </tr>`).join('')}
+          </tbody>
+        </table>` : '<p class="note" style="text-align:center;padding:2rem 0">No hay orquestas comparables para este mes.</p>'}
+        ${(desaparecidas.length || caidas.length) ? `
+        <div class="incidencias">
+          <h4>📉 REPORTE DE INCIDENCIAS</h4>
+          ${desaparecidas.map((f) => `<p><span class="punto-rojo"></span><strong>${esc(f.name)}</strong> tuvo <strong style="color:#f472b6">${f.prev}</strong> actuaciones el año pasado pero este mes <strong style="color:#ef4444;text-decoration:underline">ha desaparecido del mapa</strong>.</p>`).join('')}
+          ${caidas.map((f) => `<p><span class="punto-naranja"></span><strong>${esc(f.name)}</strong> ha sufrido una caída crítica (de <strong style="color:#f472b6">${f.prev}</strong> a <strong style="color:#f87171">${f.current}</strong>).</p>`).join('')}
+        </div>` : ''}
+      </div></div>`;
+      $('btn-cerrar-comp').addEventListener('click', () => { mesComp = null; compSel = null; renderComparativa(ev, evPrev); });
+      document.querySelectorAll('.comp-fila').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          compSel = { name: tr.dataset.orq, month: tr.dataset.mes };
+          renderAnalisisComp(ev, evPrev, idxMes);
+        });
+      });
+      if (compSel) renderAnalisisComp(ev, evPrev, idxMes);
+    }
+
+    function renderAnalisisComp(ev, evPrev, idxMes) {
+      const cont = $('analisis-comp');
+      if (!compSel) { cont.innerHTML = ''; return; }
+      const { name, month } = compSel;
+      const enMes = (lista, y) => lista.filter((e) => +e.d.slice(0, 4) === y && +e.d.slice(5, 7) - 1 === idxMes && orquestasDe(e).includes(name));
+      const curEv = enMes(ev, anio);
+      const prevEv = enMes(evPrev, anio - 1);
+      const c = curEv.length, p = prevEv.length;
+      let variacion = 0;
+      if (p === 0 && c > 0) variacion = 100;
+      else if (p > 0) variacion = ((c - p) / p) * 100;
+      const stats = (lista) => ({
+        zonas: topDe(lista, (e) => zonaDe(e.m), 99),
+        dias: topDe(lista, (e) => DIAS[new Date(e.d + 'T12:00:00').getDay()], 99),
+        tipos: topDe(lista, (e) => e.t, 99),
+      });
+      const sCur = stats(curEv), sPrev = stats(prevEv);
+      const bloque = (titulo, icono, a, b) => {
+        const claves = [...new Set([...a.map((x) => x.name), ...b.map((x) => x.name)])];
+        if (!claves.length) return '';
+        const max = Math.max(1, ...a.map((x) => x.count), ...b.map((x) => x.count));
+        const fila = (lista, y) => claves.map((k) => {
+          const item = lista.find((x) => x.name === k);
+          const n = item ? item.count : 0;
+          return `<div class="dist-fila"><span class="dist-nombre">${esc(k)}</span><span class="dist-barra"><span style="width:${(n / max) * 100}%"></span></span><span class="dist-num">${n}</span></div>`;
+        }).join('');
+        return `<div class="dist-bloque"><h4>${icono} ${titulo}</h4>
+          <div class="dist-dos">
+            <div><h5>${anio - 1}</h5>${fila(b, anio - 1)}</div>
+            <div><h5>${anio}</h5>${fila(a, anio)}</div>
+          </div></div>`;
+      };
+      cont.innerHTML = `
+      <div class="panel"><div class="panel-cuerpo">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div>
+            <h3 style="margin:0;font-size:1.5rem;background:linear-gradient(to right,#60a5fa,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent">${esc(name)}</h3>
+            <p class="note" style="text-transform:capitalize">📅 ${month} · ${anio - 1} vs ${anio}</p>
+          </div>
+          <button type="button" class="btn-cerrar" id="btn-cerrar-acomp" aria-label="Cerrar comparativa">✕</button>
+        </div>
+        <div class="comp-kpis">
+          <div class="comp-kpi"><p class="note">${anio - 1}</p><p class="comp-kpi-num">${p}</p></div>
+          <div class="comp-kpi ${variacion > 0 ? 'kpi-pos' : variacion < 0 ? 'kpi-neg' : ''}"><p class="note">Variación</p><p class="comp-kpi-num">${variacion > 0 ? '+' : ''}${variacion.toFixed(0)}%</p></div>
+          <div class="comp-kpi"><p class="note">${anio}</p><p class="comp-kpi-num" style="color:#60a5fa">${c}</p></div>
+        </div>
+        ${bloque('Por Zonas', '📍', sCur.zonas, sPrev.zonas)}
+        ${bloque('Por Días', '📅', sCur.dias, sPrev.dias)}
+        ${bloque('Por Tipo', '⭐', sCur.tipos, sPrev.tipos)}
+      </div></div>`;
+      $('btn-cerrar-acomp').addEventListener('click', () => { compSel = null; cont.innerHTML = ''; });
+    }
+
+    document.querySelectorAll('.stats-anio-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        anio = +b.dataset.anio;
+        orquestaSel = null; mesExpandido = null; mesComp = null; compSel = null; visibles = 20;
+        renderAnio();
+      });
+    });
+    $('btn-ranking').addEventListener('click', () => {
+      rankingAbierto = !rankingAbierto;
+      visibles = 20;
+      renderRanking(eventosAnio(anio));
+    });
+    $('btn-mas').addEventListener('click', () => {
+      visibles += 20;
+      renderRanking(eventosAnio(anio));
+    });
+    renderAnio();
+  </script>
 </Layout>
