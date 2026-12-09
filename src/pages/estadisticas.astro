@@ -3,15 +3,20 @@ import Layout from '../layouts/Layout.astro';
 import historico from '../../data/historico.json';
 import verbenasData from '../../data/verbenas.json';
 
-// Réplica fiel de Statistics.tsx del antiguo DeBelingoConAngel, adaptada a
-// Astro estático con JavaScript vainilla (sin Chart.js ni React).
-// Datos: eventos 2024-2025 de la base de datos antigua (data/historico.json,
-// recortado de historicalStats.json) + verbenas de 2026 de los barridos.
+// Réplica de la sección Estadísticas del proyecto DeBelingoConAngel
+// (Statistics.tsx + OrquestaAnalysis.tsx + ComparativaDetailedAnalysis.tsx,
+// con zonasIsla de utils/zones y getRandomColor de utils/helpers), calculada
+// tal cual: mismos recuentos, mismos filtros, mismos desempates y mismos
+// textos. Adaptaciones a este proyecto: los datos van en build (histórico
+// 2024-2025 de data/historico.json, recortado de historicalStats.json, más
+// las verbenas 2026 de los barridos), las gráficas se dibujan en CSS en vez
+// de Chart.js, y se excluye el marcador «no indicado (dudoso)», que solo
+// existe en los datos de 2026 de este proyecto.
 
-type Evento = { d: string; m: string; o: string; t: string };
+type Evento = { d: string; m: string; o: string; t: string; cancelado?: boolean };
 
 const histEventos: Evento[] = (historico.events as any[]).map(([d, mi, o, t]) => ({
-  d, m: (historico.municipios as string[])[mi], o, t,
+  d, m: (historico.municipios as string[])[mi], o, t, cancelado: false,
 }));
 
 // 2026 ya trae el cartel con nombres canónicos separados por comas, igual
@@ -22,10 +27,13 @@ const eventos2026: Evento[] = (Array.isArray(verbenasData) ? verbenasData : []).
   o: String(v.artista || ''),
   // 2026 no trae tipo: como en la antigua, el 31 de diciembre es FIN DE AÑO.
   t: String(v.fecha || '').endsWith('-12-31') ? 'FIN DE AÑO' : 'Baile Normal',
+  cancelado: !!(v.cancelado || v.estado === 'cancelada' || v.estado === 'cancelado'),
 })).filter((e) => e.d);
 
 const TODOS: Evento[] = [...histEventos, ...eventos2026];
-const ANIOS = [2026, 2025, 2024];
+// availableYears en la antigua: años de los eventos en vivo + años del
+// histórico, de mayor a menor.
+const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].sort((a, b) => b - a);
 ---
 
 <Layout
@@ -33,14 +41,12 @@ const ANIOS = [2026, 2025, 2024];
   description="Estadísticas de las verbenas de Tenerife: las 15 orquestas con más actuaciones, ranking por mes, ranking completo y comparativa interanual, como en la antigua página."
 >
   <div class="wrap anim-fade">
-  <h1 class="titulo-degradado">📊 Estadísticas</h1>
+  <h1 class="titulo-degradado" style="font-size:1.75rem">Estadísticas de Verbenas en Tenerife</h1>
   <div class="stats-anio" id="pildoras-anio">
     {ANIOS.map((a) => (
       <button type="button" class="stats-anio-btn" data-anio={a}>{a}</button>
     ))}
   </div>
-
-  <div class="aviso" id="aviso-cobertura"></div>
 
   <section class="panel" id="panel-top15">
     <div class="panel-cab">
@@ -84,9 +90,9 @@ const ANIOS = [2026, 2025, 2024];
     <div class="panel-cuerpo">
       <div id="pildoras-comp" class="pildoras-dia" style="flex-wrap:wrap"></div>
       <div id="detalle-comp"></div>
-      <div id="analisis-comp"></div>
     </div>
   </section>
+  <div id="modal-comp"></div>
   </div>
 
   <script define:vars={{ TODOS, ANIOS }}>
@@ -105,9 +111,18 @@ const ANIOS = [2026, 2025, 2024];
       'Güímar': 'Sur-Este', 'Candelaria': 'Sur-Este', 'Arafo': 'Sur-Este',
       'Santiago del Teide': 'Oeste', 'Guía de Isora': 'Oeste',
     };
-    const COLORES_BARRA = ['#3b82f6','#8b5cf6','#ec4899','#f97316','#22c55e','#06b6d4','#eab308','#f43f5e','#6366f1','#a855f7','#14b8a6','#f59e0b','#ef4444','#0ea5e9','#84cc16'];
+    // getRandomColor (utils/helpers del antiguo): color aleatorio por barra.
+    function colorAleatorio() {
+      const letras = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) color += letras[Math.floor(Math.random() * 16)];
+      return color;
+    }
+    // Paleta "Neon Pastel" de ComparativaDetailedAnalysis.
+    const COLORES_DONUT = ['rgb(99, 102, 241)', 'rgb(168, 85, 247)', 'rgb(236, 72, 153)', 'rgb(244, 63, 94)', 'rgb(249, 115, 22)', 'rgb(234, 179, 8)', 'rgb(34, 197, 94)', 'rgb(6, 182, 212)'];
 
-    let anio = 2026;
+    // selectedYear inicial en la antigua: el año en curso.
+    let anio = new Date().getFullYear();
     let orquestaSel = null;
     let mesExpandido = null;
     let rankingAbierto = false;
@@ -118,24 +133,19 @@ const ANIOS = [2026, 2025, 2024];
     const $ = (id) => document.getElementById(id);
     function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
     function eventosAnio(y) { return TODOS.filter((e) => e.d && +e.d.slice(0, 4) === y); }
-    function orquestasDe(e) { return (e.o || '').split(',').map((s) => s.trim()).filter((s) => s && s !== 'DJ' && !/^DJ\s/i.test(s) && !/no indicado/i.test(s)); }
-    function contarOrquestas(eventos) {
-      const mapa = new Map();
-      for (const e of eventos) for (const o of orquestasDe(e)) mapa.set(o, (mapa.get(o) || 0) + 1);
-      return mapa;
-    }
+    // Tal cual: split por comas, trim, y fuera solo el token exacto 'DJ'
+    // (más el marcador «no indicado (dudoso)» de este proyecto, ver arriba).
+    function orquestasDe(e) { return (e.o || '').split(',').map((s) => s.trim()).filter((s) => s && s !== 'DJ' && !/no indicado/i.test(s)); }
+    function tokensDe(e) { return (e.o || '').split(',').map((s) => s.trim()); }
+    // Tal cual calculateStatistics: al ordenar solo por count manda el orden
+    // de primera aparición (sort estable), sin desempate alfabético.
     function rankingDe(mapa) {
       return [...mapa.entries()].map(([name, count]) => ({ name, count }))
-        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'es'));
+        .sort((a, b) => b.count - a.count);
     }
     function mesDe(e) { return MESES[+e.d.slice(5, 7) - 1]; }
-    function zonaDe(municipio) {
-      if (ZONAS[municipio]) return ZONAS[municipio];
-      for (const [clave, zona] of Object.entries(ZONAS)) {
-        if (municipio && (municipio.includes(clave) || clave.includes(municipio))) return zona;
-      }
-      return 'Otra';
-    }
+    // Tal cual: zonasIsla[municipio] exacto, o 'Otra'.
+    function zonaDe(municipio) { return ZONAS[municipio] || 'Otra'; }
     function topDe(eventos, extractor, n) {
       const mapa = new Map();
       for (const e of eventos) {
@@ -144,7 +154,42 @@ const ANIOS = [2026, 2025, 2024];
         mapa.set(v, (mapa.get(v) || 0) + 1);
       }
       return [...mapa.entries()].map(([name, count]) => ({ name, count }))
-        .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name, 'es')).slice(0, n || 3);
+        .sort((a, b) => b.count - a.count).slice(0, n || 3);
+    }
+    // Tal cual calculateStatistics para un año: orquestaCount,
+    // monthlyOrquestaCount y monthlyEventCount. En la antigua, los años del
+    // histórico usan los recuentos guardados (idénticos a recalcular desde
+    // sus eventos, comprobado) y el año en vivo se calcula de los eventos;
+    // aquí el histórico y 2026 no se solapan, así que se calcula igual.
+    const cacheAnios = new Map();
+    function datosAnio(y) {
+      if (cacheAnios.has(y)) return cacheAnios.get(y);
+      const orquestaCount = new Map();
+      const monthlyOrq = new Map();
+      const monthlyEv = new Map();
+      for (const e of eventosAnio(y)) {
+        if (e.cancelado) continue;
+        const month = mesDe(e);
+        monthlyEv.set(month, (monthlyEv.get(month) || 0) + 1);
+        for (const o of orquestasDe(e)) {
+          orquestaCount.set(o, (orquestaCount.get(o) || 0) + 1);
+          if (!monthlyOrq.has(month)) monthlyOrq.set(month, new Map());
+          const mm = monthlyOrq.get(month);
+          mm.set(o, (mm.get(o) || 0) + 1);
+        }
+      }
+      const datos = {
+        orquestaCount, monthlyOrq, monthlyEv,
+        totalEventos: [...monthlyEv.values()].reduce((a, b) => a + b, 0),
+      };
+      cacheAnios.set(y, datos);
+      return datos;
+    }
+    // Filtro de OrquestaAnalysis/ComparativaDetailedAnalysis: tokens tal cual.
+    function eventosDeOrquesta(nombre, y, mesIdx) {
+      return TODOS.filter((e) => !e.cancelado && +e.d.slice(0, 4) === y
+        && (mesIdx === undefined || +e.d.slice(5, 7) - 1 === mesIdx)
+        && tokensDe(e).includes(nombre));
     }
     function fechaRef(y) {
       const hoy = new Date();
@@ -157,20 +202,15 @@ const ANIOS = [2026, 2025, 2024];
       document.querySelectorAll('.stats-anio-btn').forEach((b) => {
         b.classList.toggle('activo', +b.dataset.anio === anio);
       });
-      const ev = eventosAnio(anio);
-      const evPrev = eventosAnio(anio - 1);
-      const mesesConDatos = [...new Set(ev.map((e) => mesDe(e)))];
-      $('aviso-cobertura').innerHTML =
-        anio === 2026
-          ? '<strong>2026, solo diciembre de momento:</strong> la lista semanal empezó en diciembre de 2026, así que el ranking y la comparativa irán creciendo con cada semana de datos. 2024 y 2025 vienen completos de la base de datos antigua.'
-          : `<strong>${anio}:</strong> datos completos de la base de datos antigua (${ev.length} eventos).`;
+      const datos = datosAnio(anio);
+      const datosPrev = datosAnio(anio - 1);
       $('titulo-top15').textContent = `📊 Los 15 Primeros De ${anio} 📈`;
       $('titulo-ranking').textContent = `Ranking Completo ${anio}`;
       $('titulo-comparativa').textContent = `📈 Comparativa ${anio} vs ${anio - 1} 📅`;
-      renderTop15(ev);
-      renderMeses(ev);
-      renderRanking(ev);
-      renderComparativa(ev, evPrev);
+      renderTop15(datos);
+      renderMeses(datos);
+      renderRanking(datos);
+      renderComparativa(datos, datosPrev);
     }
 
     function showAnalysis() {
@@ -178,11 +218,11 @@ const ANIOS = [2026, 2025, 2024];
       return anio < hoy.getFullYear() || (anio === hoy.getFullYear() && hoy.getMonth() >= 3);
     }
 
-    function renderTop15(ev) {
+    function renderTop15(datos) {
       $('top15-ayuda').textContent = showAnalysis()
         ? '👆 Haz clic en cualquier barra para ver el análisis detallado'
         : '📊 El análisis detallado estará disponible a partir de abril';
-      const lista = rankingDe(contarOrquestas(ev));
+      const lista = rankingDe(datos.orquestaCount);
       const top15 = lista.slice(0, 15);
       const max = top15[0] ? top15[0].count : 1;
       if (!top15.length) {
@@ -191,38 +231,51 @@ const ANIOS = [2026, 2025, 2024];
         $('analisis-orquesta').innerHTML = '';
         return;
       }
-      $('top15-barras').innerHTML = top15.map((o, i) => `
-        <button type="button" class="top15-fila${orquestaSel === o.name ? ' sel' : ''}" data-orq="${esc(o.name)}">
-          <span class="top15-pos">#${i + 1}</span>
-          <span class="top15-nombre">${esc(o.name)}</span>
-          <span class="top15-barra"><span style="width:${(o.count / max) * 100}%;background:${COLORES_BARRA[i % COLORES_BARRA.length]}"></span></span>
-          <span class="top15-num">${o.count}</span>
-        </button>`).join('');
-      $('top15-botones').innerHTML = top15.map((o, i) => `
+      // Como el Bar de Chart.js del original: columnas con color aleatorio,
+      // el número encima de cada barra (datalabels) y etiqueta rotada abajo.
+      $('top15-barras').innerHTML = `
+        <div class="top15-leyenda"><span class="top15-leyenda-punto"></span>Número de actuaciones</div>
+        <div class="top15-chart">
+          ${top15.map((o) => {
+            const pct = (o.count / max) * 100;
+            return `
+          <div class="top15-colw">
+            <button type="button" class="top15-col${orquestaSel === o.name ? ' sel' : ''}" data-orq="${esc(o.name)}" title="${esc(o.name)}: ${o.count} actuaciones${showAnalysis() ? ' — 👆 Haz clic para ver análisis detallado' : ''}">
+              <span class="top15-col-num" style="bottom:calc(${pct}% + 6px)">${o.count}</span>
+              <span class="top15-col-barra" style="height:${pct}%;background:${colorAleatorio()}"></span>
+            </button>
+            <div class="top15-col-etiqueta"><span>${esc(o.name)}</span></div>
+          </div>`;
+          }).join('')}
+        </div>`;
+      // Los botones de acceso rápido solo se muestran con análisis (tal cual).
+      $('top15-botones').innerHTML = showAnalysis() ? top15.map((o, i) => `
         <button type="button" class="top15-mini${orquestaSel === o.name ? ' sel' : ''}" data-orq="${esc(o.name)}">
-          <span class="top15-mini-pos">#${i + 1}</span> ${esc(o.name.length > 15 ? o.name.slice(0, 15) + '…' : o.name)}
-        </button>`).join('');
-      if (showAnalysis()) {
-        document.querySelectorAll('#top15-barras .top15-fila, #top15-botones .top15-mini').forEach((b) => {
-          b.addEventListener('click', () => {
-            orquestaSel = orquestaSel === b.dataset.orq ? null : b.dataset.orq;
-            renderTop15(ev);
-            renderAnalisis(ev);
-          });
+          <span class="top15-mini-pos">#${i + 1}</span> ${esc(o.name.length > 15 ? o.name.slice(0, 15) + '...' : o.name)}
+        </button>`).join('') : '';
+      document.querySelectorAll('#top15-barras .top15-col, #top15-botones .top15-mini').forEach((b) => {
+        b.addEventListener('click', () => {
+          if (!showAnalysis()) return;
+          orquestaSel = orquestaSel === b.dataset.orq ? null : b.dataset.orq;
+          renderTop15(datos);
         });
-      }
-      renderAnalisis(ev);
+      });
+      renderAnalisis(datos, lista);
     }
 
-    function renderAnalisis(ev) {
+    function renderAnalisis(datos, lista) {
       const cont = $('analisis-orquesta');
       if (!showAnalysis() || !orquestaSel) { cont.innerHTML = ''; return; }
-      const lista = rankingDe(contarOrquestas(ev));
       const pos = lista.findIndex((o) => o.name === orquestaSel);
       if (pos < 0) { cont.innerHTML = ''; return; }
       const actual = lista[pos];
-      const evOrq = ev.filter((e) => orquestasDe(e).includes(orquestaSel));
-      const ref = fechaRef(anio);
+      // Tal cual: el componente recibe el año en curso si se está viendo el
+      // año en curso, y si no el año anterior al actual (prevYearForAnalysis),
+      // aunque la posición y los vecinos salen del ranking del año visto.
+      const hoyAnio = new Date().getFullYear();
+      const anioAnalisis = (showAnalysis() && anio === hoyAnio) ? hoyAnio : hoyAnio - 1;
+      const evOrq = eventosDeOrquesta(orquestaSel, anioAnalisis);
+      const ref = fechaRef(anioAnalisis);
       const hace3 = new Date(ref); hace3.setMonth(ref.getMonth() - 3);
       const hace6 = new Date(ref); hace6.setMonth(ref.getMonth() - 6);
       const ult3 = evOrq.filter((e) => { const d = new Date(e.d + 'T12:00:00'); return d >= hace3 && d <= ref; }).length;
@@ -257,7 +310,7 @@ const ANIOS = [2026, 2025, 2024];
       <div class="analisis">
         <button type="button" class="analisis-cerrar" id="btn-cerrar-analisis" aria-label="Cerrar análisis">✕</button>
         <h3 class="analisis-titulo">📊 Análisis de ${esc(orquestaSel)}</h3>
-        <p style="text-align:center;color:#9ca3af;margin:.25rem 0 1rem">Posición #${pos + 1} en el ranking de ${anio}</p>
+        <p style="text-align:center;color:#9ca3af;margin:.25rem 0 1rem">Posición #${pos + 1} en el ranking</p>
         <div class="analisis-grid">
           <div class="analisis-card">
             <h4>📈 Tendencia</h4>
@@ -306,41 +359,37 @@ const ANIOS = [2026, 2025, 2024];
         <div class="analisis-vecinos">
           <h4>🏆 Comparativa en el Ranking</h4>
           <div class="analisis-grid">
-            ${antecesor ? `<div class="analisis-card"><p class="note">⬆️ #${pos} - Por encima</p><p><strong>${esc(antecesor.name)}</strong></p><p class="note">${antecesor.count} actuaciones</p><p style="color:#f87171">Te supera en ${antecesor.count - actual.count} actuaciones</p></div>` : '<div></div>'}
+            ${antecesor ? `<div class="analisis-card"><p class="note">⬆️ #${pos} - Por encima</p><p><strong>${esc(antecesor.name)}</strong></p><p class="note">${antecesor.count} actuaciones</p><p style="color:#f87171">Te supera en ${antecesor.count - actual.count} actuaciones</p></div>` : ''}
             <div class="analisis-card analisis-actual"><p class="note">⭐ #${pos + 1} - Posición actual</p><p><strong>${esc(actual.name)}</strong></p><p style="color:#fcd34d">${actual.count} actuaciones</p></div>
-            ${predecesor ? `<div class="analisis-card"><p class="note">⬇️ #${pos + 2} - Por debajo</p><p><strong>${esc(predecesor.name)}</strong></p><p class="note">${predecesor.count} actuaciones</p><p style="color:#86efac">Le superas en ${actual.count - predecesor.count} actuaciones</p></div>` : '<div></div>'}
+            ${predecesor ? `<div class="analisis-card"><p class="note">⬇️ #${pos + 2} - Por debajo</p><p><strong>${esc(predecesor.name)}</strong></p><p class="note">${predecesor.count} actuaciones</p><p style="color:#86efac">Le superas en ${actual.count - predecesor.count} actuaciones</p></div>` : ''}
           </div>
         </div>
-        <p style="text-align:center;color:#9ca3af">📊 Total de actuaciones registradas: <strong style="color:#fff">${actual.count}</strong></p>
+        <p style="text-align:center;color:#9ca3af">📊 Total de actuaciones registradas: <strong style="color:#fff">${evOrq.length}</strong></p>
       </div>`;
-      $('btn-cerrar-analisis').addEventListener('click', () => { orquestaSel = null; renderTop15(ev); renderRanking(ev); });
+      $('btn-cerrar-analisis').addEventListener('click', () => { orquestaSel = null; renderTop15(datos); });
     }
 
-    function renderMeses(ev) {
-      const porMes = new Map();
-      for (const e of ev) {
-        const m = mesDe(e);
-        if (!porMes.has(m)) porMes.set(m, { eventos: 0, orq: new Map() });
-        const slot = porMes.get(m);
-        slot.eventos += 1;
-        for (const o of orquestasDe(e)) slot.orq.set(o, (slot.orq.get(o) || 0) + 1);
-      }
+    function renderMeses(datos) {
+      // Tal cual: las píldoras salen de monthlyOrquestaCount (meses con
+      // alguna orquesta contada), ordenadas de enero a diciembre, con el
+      // contador de monthlyEventCount.
+      const porMes = datos.monthlyOrq;
       const meses = MESES.filter((m) => porMes.has(m));
       $('pildoras-mes').innerHTML = meses.map((m) => `
         <button type="button" class="pildora-dia${mesExpandido === m ? ' activa' : ''}" data-mes="${m}">
           <span style="text-transform:capitalize">${m}</span>
-          <span class="pildora" style="margin-left:.4rem">📅 ${porMes.get(m).eventos}</span>
+          <span class="pildora" style="margin-left:.4rem">📅 ${datos.monthlyEv.get(m) || 0}</span>
         </button>`).join('');
       document.querySelectorAll('#pildoras-mes .pildora-dia').forEach((b) => {
         b.addEventListener('click', () => {
+          // Selección exclusiva: clic en el abierto lo cierra, en otro lo abre.
           mesExpandido = mesExpandido === b.dataset.mes ? null : b.dataset.mes;
-          renderMeses(ev);
+          renderMeses(datos);
         });
       });
       const det = $('detalle-mes');
       if (!mesExpandido || !porMes.has(mesExpandido)) { det.innerHTML = ''; return; }
-      const slot = porMes.get(mesExpandido);
-      const lista = rankingDe(slot.orq);
+      const lista = rankingDe(porMes.get(mesExpandido));
       det.innerHTML = `
       <div class="panel"><div class="panel-cuerpo">
         <div style="display:flex;justify-content:space-between;align-items:center">
@@ -356,42 +405,48 @@ const ANIOS = [2026, 2025, 2024];
             </div>`).join('')}
         </div>
       </div></div>`;
-      $('btn-cerrar-mes').addEventListener('click', () => { mesExpandido = null; renderMeses(ev); });
+      $('btn-cerrar-mes').addEventListener('click', () => { mesExpandido = null; renderMeses(datos); });
     }
 
-    function renderRanking(ev) {
-      const lista = rankingDe(contarOrquestas(ev));
+    function renderRanking(datos) {
+      const lista = rankingDe(datos.orquestaCount);
       $('ranking-n-formaciones').textContent = lista.length + ' formaciones';
-      $('ranking-n-eventos').textContent = ev.length + ' eventos';
+      // Tal cual: la suma de monthlyEventCount del año.
+      $('ranking-n-eventos').textContent = datos.totalEventos + ' eventos';
       $('ranking-flecha').textContent = rankingAbierto ? '▴' : '▾';
       $('ranking-cuerpo').style.display = rankingAbierto ? '' : 'none';
       $('btn-mas').style.display = visibles < lista.length ? '' : 'none';
       if (!rankingAbierto) return;
       $('ranking-lista').innerHTML = lista.slice(0, visibles).map((o, i) => `
         <button type="button" class="ranking-item" data-orq="${esc(o.name)}">
-          <span class="ranking-pos${i < 3 ? ' top3' : ''}">#${i + 1}</span>
+          <span class="ranking-pos${i < 3 ? ' top3' : i < 10 ? ' top10' : ''}">#${i + 1}</span>
           <span class="ranking-nombre">${esc(o.name)}</span>
           <span class="pildora pildora-azul">${o.count}</span>
         </button>`).join('');
       document.querySelectorAll('#ranking-lista .ranking-item').forEach((b) => {
         b.addEventListener('click', () => {
           orquestaSel = orquestaSel === b.dataset.orq ? null : b.dataset.orq;
-          renderTop15(ev);
-          renderRanking(ev);
-          document.getElementById('panel-top15').scrollIntoView({ behavior: 'smooth' });
+          renderTop15(datos);
+          renderRanking(datos);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         });
       });
     }
 
-    function renderComparativa(ev, evPrev) {
+    function renderComparativa(datos, datosPrev) {
       const hoy = new Date();
+      // Tal cual: meses con datos en el año o en el anterior (monthlyData /
+      // prevYearMonthlyData con claves), y solo hasta el mes en curso si el
+      // año seleccionado es el actual.
       const meses = MESES.filter((m, idx) => {
-        const tiene = ev.some((e) => mesDe(e) === m) || evPrev.some((e) => mesDe(e) === m);
+        const tiene = (datos.monthlyOrq.get(m)?.size > 0) || (datosPrev.monthlyOrq.get(m)?.size > 0);
         const pasado = anio < hoy.getFullYear() || idx <= hoy.getMonth();
         return tiene && pasado;
       });
+      // Sin meses comparables, la sección no se muestra (tal cual).
+      $('panel-comparativa').style.display = meses.length ? '' : 'none';
       $('pildoras-comp').innerHTML = meses.map((m) => {
-        const n = new Set([...ev.filter((e) => mesDe(e) === m).flatMap(orquestasDe), ...evPrev.filter((e) => mesDe(e) === m).flatMap(orquestasDe)]).size;
+        const n = new Set([...(datos.monthlyOrq.get(m)?.keys() || []), ...(datosPrev.monthlyOrq.get(m)?.keys() || [])]).size;
         return `<button type="button" class="pildora-dia pildora-rosa${mesComp === m ? ' activa' : ''}" data-mes="${m}">
           <span style="text-transform:capitalize">${m}</span>
           <span class="pildora" style="margin-left:.4rem">📈 ${n}</span>
@@ -401,14 +456,13 @@ const ANIOS = [2026, 2025, 2024];
         b.addEventListener('click', () => {
           mesComp = mesComp === b.dataset.mes ? null : b.dataset.mes;
           compSel = null;
-          renderComparativa(ev, evPrev);
+          renderComparativa(datos, datosPrev);
         });
       });
       const det = $('detalle-comp');
-      if (!mesComp) { det.innerHTML = ''; $('analisis-comp').innerHTML = ''; return; }
-      const idxMes = MESES.indexOf(mesComp);
-      const cur = contarOrquestas(ev.filter((e) => mesDe(e) === mesComp));
-      const prev = contarOrquestas(evPrev.filter((e) => mesDe(e) === mesComp));
+      if (!mesComp || !meses.includes(mesComp)) { det.innerHTML = ''; return; }
+      const cur = datos.monthlyOrq.get(mesComp) || new Map();
+      const prev = datosPrev.monthlyOrq.get(mesComp) || new Map();
       const nombres = new Set([...cur.keys(), ...prev.keys()]);
       const filas = [...nombres].map((name) => {
         const c = cur.get(name) || 0;
@@ -447,84 +501,103 @@ const ANIOS = [2026, 2025, 2024];
           ${caidas.map((f) => `<p><span class="punto-naranja"></span><strong>${esc(f.name)}</strong> ha sufrido una caída crítica (de <strong style="color:#f472b6">${f.prev}</strong> a <strong style="color:#f87171">${f.current}</strong>).</p>`).join('')}
         </div>` : ''}
       </div></div>`;
-      $('btn-cerrar-comp').addEventListener('click', () => { mesComp = null; compSel = null; renderComparativa(ev, evPrev); });
+      $('btn-cerrar-comp').addEventListener('click', () => { mesComp = null; compSel = null; renderComparativa(datos, datosPrev); });
       document.querySelectorAll('.comp-fila').forEach((tr) => {
         tr.addEventListener('click', () => {
           compSel = { name: tr.dataset.orq, month: tr.dataset.mes };
-          renderAnalisisComp(ev, evPrev, idxMes);
+          renderAnalisisComp();
         });
       });
-      if (compSel) renderAnalisisComp(ev, evPrev, idxMes);
     }
 
-    function renderAnalisisComp(ev, evPrev, idxMes) {
-      const cont = $('analisis-comp');
+    // Tal cual ComparativaDetailedAnalysis: modal con KPIs y doughnuts por
+    // zonas, días y tipos, calculados de los eventos de la orquesta en ese
+    // mes en ambos años.
+    function renderAnalisisComp() {
+      const cont = $('modal-comp');
       if (!compSel) { cont.innerHTML = ''; return; }
       const { name, month } = compSel;
-      const enMes = (lista, y) => lista.filter((e) => +e.d.slice(0, 4) === y && +e.d.slice(5, 7) - 1 === idxMes && orquestasDe(e).includes(name));
-      const curEv = enMes(ev, anio);
-      const prevEv = enMes(evPrev, anio - 1);
+      const idxMes = MESES.indexOf(month.toLowerCase());
+      const curEv = eventosDeOrquesta(name, anio, idxMes);
+      const prevEv = eventosDeOrquesta(name, anio - 1, idxMes);
       const c = curEv.length, p = prevEv.length;
       let variacion = 0;
       if (p === 0 && c > 0) variacion = 100;
       else if (p > 0) variacion = ((c - p) / p) * 100;
+      const conteos = (lista, extractor) => {
+        const mp = new Map();
+        for (const e of lista) {
+          const v = extractor(e);
+          if (v) mp.set(v, (mp.get(v) || 0) + 1);
+        }
+        return mp;
+      };
       const stats = (lista) => ({
-        zonas: topDe(lista, (e) => zonaDe(e.m), 99),
-        dias: topDe(lista, (e) => DIAS[new Date(e.d + 'T12:00:00').getDay()], 99),
-        tipos: topDe(lista, (e) => e.t, 99),
+        zonas: conteos(lista, (e) => zonaDe(e.m)),
+        dias: conteos(lista, (e) => DIAS[new Date(e.d + 'T12:00:00').getDay()]),
+        tipos: conteos(lista, (e) => e.t),
       });
       const sCur = stats(curEv), sPrev = stats(prevEv);
-      const bloque = (titulo, icono, a, b) => {
-        const claves = [...new Set([...a.map((x) => x.name), ...b.map((x) => x.name)])];
-        if (!claves.length) return '';
-        const max = Math.max(1, ...a.map((x) => x.count), ...b.map((x) => x.count));
-        const fila = (lista, y) => claves.map((k) => {
-          const item = lista.find((x) => x.name === k);
-          const n = item ? item.count : 0;
-          return `<div class="dist-fila"><span class="dist-nombre">${esc(k)}</span><span class="dist-barra"><span style="width:${(n / max) * 100}%"></span></span><span class="dist-num">${n}</span></div>`;
-        }).join('');
-        return `<div class="dist-bloque"><h4>${icono} ${titulo}</h4>
-          <div class="dist-dos">
-            <div><h5>${anio - 1}</h5>${fila(b, anio - 1)}</div>
-            <div><h5>${anio}</h5>${fila(a, anio)}</div>
-          </div></div>`;
+      const donutHtml = (mp) => {
+        const entries = [...mp.entries()];
+        const total = entries.reduce((a, [, n]) => a + n, 0);
+        if (!total) return '';
+        let acc = 0;
+        const stops = entries.map(([, n], i) => {
+          const ini = acc / total * 360;
+          acc += n;
+          return `${COLORES_DONUT[i % COLORES_DONUT.length]} ${ini}deg ${acc / total * 360}deg`;
+        }).join(',');
+        const leyenda = entries.map(([k, n], i) => `<li><i style="background:${COLORES_DONUT[i % COLORES_DONUT.length]}"></i>${esc(k)} — ${n} (${(n / total * 100).toFixed(0)}%)</li>`).join('');
+        return `<div class="comp-donut" style="background:conic-gradient(${stops})"><span class="comp-donut-total">${total}</span></div><ul class="comp-donut-leyenda">${leyenda}</ul>`;
+      };
+      const bloqueDonut = (titulo, icono, a, b) => {
+        if (!a.size && !b.size) return '';
+        const col = (mp, y) => (mp.size ? `<div class="comp-donut-col"><h4>${y}</h4>${donutHtml(mp)}</div>` : '');
+        return `<div class="comp-donut-bloque"><h3>${icono} ${titulo}</h3><div class="comp-donut-dos">${col(b, anio - 1)}${col(a, anio)}</div></div>`;
       };
       cont.innerHTML = `
-      <div class="panel"><div class="panel-cuerpo">
-        <div style="display:flex;justify-content:space-between;align-items:flex-start">
-          <div>
-            <h3 style="margin:0;font-size:1.5rem;background:linear-gradient(to right,#60a5fa,#c084fc);-webkit-background-clip:text;background-clip:text;color:transparent">${esc(name)}</h3>
-            <p class="note" style="text-transform:capitalize">📅 ${month} · ${anio - 1} vs ${anio}</p>
+      <div class="comp-modal-fondo">
+        <div class="comp-modal-caja">
+          <div class="comp-modal-cab">
+            <div>
+              <h3 class="comp-modal-titulo">${esc(name)}</h3>
+              <p class="note comp-modal-sub">📅 ${esc(month)} • ${anio - 1} vs ${anio}</p>
+            </div>
+            <button type="button" class="comp-modal-cerrar" id="btn-cerrar-acomp" aria-label="Cerrar comparativa de ${esc(name)}">✕</button>
           </div>
-          <button type="button" class="btn-cerrar" id="btn-cerrar-acomp" aria-label="Cerrar comparativa">✕</button>
+          <div class="comp-modal-cuerpo">
+            <div class="comp-kpis">
+              <div class="comp-kpi"><p class="note">${anio - 1}</p><p class="comp-kpi-num" style="color:#e5e7eb">${p}</p></div>
+              <div class="comp-kpi ${variacion > 0 ? 'kpi-pos' : variacion < 0 ? 'kpi-neg' : ''}"><p class="note">Variación</p><p class="comp-kpi-num">${variacion > 0 ? '+' : ''}${variacion.toFixed(0)}%</p></div>
+              <div class="comp-kpi"><p class="note">${anio}</p><p class="comp-kpi-num" style="color:#60a5fa">${c}</p></div>
+            </div>
+            ${bloqueDonut('Por Zonas', '📍', sCur.zonas, sPrev.zonas)}
+            ${bloqueDonut('Por Días', '📅', sCur.dias, sPrev.dias)}
+            ${bloqueDonut('Por Tipo', '⭐', sCur.tipos, sPrev.tipos)}
+          </div>
         </div>
-        <div class="comp-kpis">
-          <div class="comp-kpi"><p class="note">${anio - 1}</p><p class="comp-kpi-num">${p}</p></div>
-          <div class="comp-kpi ${variacion > 0 ? 'kpi-pos' : variacion < 0 ? 'kpi-neg' : ''}"><p class="note">Variación</p><p class="comp-kpi-num">${variacion > 0 ? '+' : ''}${variacion.toFixed(0)}%</p></div>
-          <div class="comp-kpi"><p class="note">${anio}</p><p class="comp-kpi-num" style="color:#60a5fa">${c}</p></div>
-        </div>
-        ${bloque('Por Zonas', '📍', sCur.zonas, sPrev.zonas)}
-        ${bloque('Por Días', '📅', sCur.dias, sPrev.dias)}
-        ${bloque('Por Tipo', '⭐', sCur.tipos, sPrev.tipos)}
-      </div></div>`;
+      </div>`;
       $('btn-cerrar-acomp').addEventListener('click', () => { compSel = null; cont.innerHTML = ''; });
     }
 
     document.querySelectorAll('.stats-anio-btn').forEach((b) => {
       b.addEventListener('click', () => {
+        // Tal cual: al cambiar de año solo se reinician la orquesta
+        // seleccionada y el contador del ranking.
         anio = +b.dataset.anio;
-        orquestaSel = null; mesExpandido = null; mesComp = null; compSel = null; visibles = 20;
+        orquestaSel = null; visibles = 20;
         renderAnio();
       });
     });
     $('btn-ranking').addEventListener('click', () => {
       rankingAbierto = !rankingAbierto;
       visibles = 20;
-      renderRanking(eventosAnio(anio));
+      renderRanking(datosAnio(anio));
     });
     $('btn-mas').addEventListener('click', () => {
       visibles += 20;
-      renderRanking(eventosAnio(anio));
+      renderRanking(datosAnio(anio));
     });
     renderAnio();
   </script>
