@@ -118,6 +118,15 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
       for (let i = 0; i < 6; i++) color += letras[Math.floor(Math.random() * 16)];
       return color;
     }
+    // Aclarar (porcentaje > 0) u oscurecer (< 0) un color hex para el gradiente.
+    function sombrearColor(hex, porcentaje) {
+      const n = parseInt(hex.slice(1), 16);
+      const t = porcentaje < 0 ? 0 : 255;
+      const p = Math.abs(porcentaje) / 100;
+      const mezclar = (c) => Math.round((t - c) * p + c);
+      const r = mezclar((n >> 16) & 255), g = mezclar((n >> 8) & 255), b = mezclar(n & 255);
+      return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+    }
     // Paleta "Neon Pastel" de ComparativaDetailedAnalysis.
     const COLORES_DONUT = ['rgb(99, 102, 241)', 'rgb(168, 85, 247)', 'rgb(236, 72, 153)', 'rgb(244, 63, 94)', 'rgb(249, 115, 22)', 'rgb(234, 179, 8)', 'rgb(34, 197, 94)', 'rgb(6, 182, 212)'];
 
@@ -238,16 +247,21 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
         <div class="top15-chart">
           ${top15.map((o) => {
             const pct = (o.count / max) * 100;
+            const base = colorAleatorio();
             return `
           <div class="top15-colw">
             <button type="button" class="top15-col${orquestaSel === o.name ? ' sel' : ''}" data-orq="${esc(o.name)}" title="${esc(o.name)}: ${o.count} actuaciones${showAnalysis() ? ' — 👆 Haz clic para ver análisis detallado' : ''}">
-              <span class="top15-col-num" style="bottom:calc(${pct}% + 6px)">${o.count}</span>
-              <span class="top15-col-barra" style="display:block;width:72%;max-width:52px;border:1px solid #000;border-bottom:0;height:${pct}%;background:${colorAleatorio()}"></span>
+              <span class="top15-col-num" style="bottom:calc(${pct}% + 10px)">${o.count}</span>
+              <span class="top15-col-barra" data-pct="${pct}" style="display:block;width:72%;max-width:52px;height:0;background:linear-gradient(180deg,${sombrearColor(base, 38)} 0%,${base} 55%,${sombrearColor(base, -28)} 100%);box-shadow:0 8px 20px ${base}66"></span>
             </button>
             <div class="top15-col-etiqueta"><span>${esc(o.name)}</span></div>
           </div>`;
           }).join('')}
         </div>`;
+      // Animación de crecimiento de las barras desde 0 hasta su altura.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        document.querySelectorAll('#top15-barras .top15-col-barra').forEach((b) => { b.style.height = b.dataset.pct + '%'; });
+      }));
       // Los botones de acceso rápido solo se muestran con análisis (tal cual).
       $('top15-botones').innerHTML = showAnalysis() ? top15.map((o, i) => `
         <button type="button" class="top15-mini${orquestaSel === o.name ? ' sel' : ''}" data-orq="${esc(o.name)}">
