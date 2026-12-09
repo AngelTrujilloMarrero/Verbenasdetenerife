@@ -1,40 +1,44 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import verbenas from '../../data/verbenas.json';
-import cuentas from '../../data/cuentas.json';
+import formacionesData from '../../data/formaciones.json';
 
-// Como en FormacionesPage del antiguo: cada formación con sus actuaciones
-// de la lista actual. El antiguo sumaba además históricos de varios años;
-// aquí solo hay diciembre de 2026, así que el recuento del año anterior es 0.
-const formacionesCuentas = (cuentas as any[]).filter((c) => ['Orquesta', 'Grupo musical', 'Banda'].includes(c.tipo));
+// Nombres canónicos como en la base de datos antigua (historicalStats.json
+// del proyecto DeBelingoConAngel, 2024-2025): "Tropin", "Sabrosa", "Calle"...
+// La lista actual se construía con los nombres de las páginas de Facebook
+// ("Orquesta Tropin", "Orquestawamampy", "Grupo La Calle"...), que no
+// coinciden con la base de datos. data/formaciones.json une ambas cosas:
+// nombre canónico, cuentas de Facebook que lo alimentan y recuentos reales
+// de 2024 y 2025 sacados del histórico.
+const formacionesBase = formacionesData as any[];
 
 // Contactos publicados en el propio repo antiguo (src/data/orchestras.ts).
 const contactos: Record<string, { facebook?: string; instagram?: string; website?: string; email?: string }> = {
-  'Orquesta Sabrosa': { email: 'sabrosa.canarias@gmail.com', website: 'http://orquestasabrosa.com', facebook: 'https://www.facebook.com/orquestasabrosa', instagram: 'https://www.instagram.com/orquestasabrosatenerife' },
+  'Sabrosa': { email: 'sabrosa.canarias@gmail.com', website: 'http://orquestasabrosa.com', facebook: 'https://www.facebook.com/orquestasabrosa', instagram: 'https://www.instagram.com/orquestasabrosatenerife' },
   'Maquinaria Band': { email: 'johnnymaquinaria@hotmail.com', website: 'http://orquestamaquinariaband.com' },
-  'Orquesta Acapulco': { website: 'http://canariasmusic.com' },
+  'Acapulco': { website: 'http://canariasmusic.com' },
 };
 
-type Stats = { nombre: string; tipo: string; actual: number; ultima: string };
+type Stats = { nombre: string; tipo: string; c2024: number; c2025: number; actual: number; ultima: string; alias: string[] };
 const stats = new Map<string, Stats>();
-for (const c of formacionesCuentas) {
-  stats.set(c.nombre, { nombre: c.nombre, tipo: c.tipo, actual: 0, ultima: '' });
+for (const f of formacionesBase) {
+  stats.set(f.nombre, { nombre: f.nombre, tipo: f.tipo, c2024: f.c2024 || 0, c2025: f.c2025 || 0, actual: 0, ultima: '', alias: f.cuentas || [] });
 }
-// Solo las 54 formaciones monitorizadas (29 orquestas + 24 grupos + 1 banda):
-// una verbena cuenta para una formación cuando su cartel la nombra.
-// Los artistas sueltos del cartel que no son formaciones monitorizadas
-// (solistas, DJs) no crean tarjetas nuevas, como en el antiguo.
+// Una verbena cuenta para una formación cuando su cartel nombra el nombre
+// canónico o cualquiera de sus alias de Facebook. Los artistas sueltos del
+// cartel que no son formaciones monitorizadas (solistas, DJs) no crean
+// tarjetas nuevas, como en el antiguo.
 for (const v of verbenas as any[]) {
   const cartel = String(v.artista || '');
   for (const s of stats.values()) {
-    const corto = s.nombre.replace(/^(Orquesta|Grupo|Banda)\s+/i, '');
-    if (cartel === s.nombre || cartel.includes(s.nombre) || cartel.includes(corto)) {
+    const nombres = [s.nombre, ...s.alias];
+    if (nombres.some((n) => n && cartel.includes(n))) {
       s.actual += 1;
       if (!s.ultima || v.fecha > s.ultima) s.ultima = v.fecha;
     }
   }
 }
-const formaciones = [...stats.values()].sort((a, b) => b.actual - a.actual || a.nombre.localeCompare(b.nombre, 'es'));
+const formaciones = [...stats.values()].sort((a, b) => b.actual - a.actual || b.c2025 - a.c2025 || a.nombre.localeCompare(b.nombre, 'es'));
 const gradientes = [
   'linear-gradient(to bottom right, #2563eb, #9333ea)',
   'linear-gradient(to bottom right, #9333ea, #ec4899)',
@@ -43,7 +47,7 @@ const gradientes = [
   'linear-gradient(to bottom right, #0891b2, #059669)',
   'linear-gradient(to bottom right, #db2777, #7c3aed)',
 ];
-const iniciales = (n: string) => n.replace(/^(Orquesta|Grupo|Banda)\s+/i, '').split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
+const iniciales = (n: string) => n.split(/\s+/).slice(0, 2).map((w) => w[0]).join('').toUpperCase();
 function fechaBonita(iso: string) {
   if (!iso) return '';
   return new Date(iso + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' });
@@ -64,7 +68,7 @@ function fechaBonita(iso: string) {
       {formaciones.map((f, i) => {
         const c = contactos[f.nombre];
         return (
-          <article class="formacion" data-nombre={f.nombre.toLowerCase()}>
+          <article class="formacion" data-nombre={(f.nombre + ' ' + f.alias.join(' ')).toLowerCase()}>
             <div class="formacion-cab" style={`background:${gradientes[i % gradientes.length]}`}>
               <div class="iniciales">{iniciales(f.nombre)}</div>
             </div>
@@ -72,7 +76,8 @@ function fechaBonita(iso: string) {
               <h3>{f.nombre}</h3>
               <div>
                 <span class="pildora pildora-azul">🎵 2026: <strong>{f.actual}</strong></span>
-                <span class="pildora pildora-morado">🎵 2025: <strong>0</strong></span>
+                <span class="pildora pildora-morado">🎵 2025: <strong>{f.c2025}</strong></span>
+                <span class="pildora">🎵 2024: <strong>{f.c2024}</strong></span>
               </div>
               <p class="note">{f.tipo}{f.ultima ? ` · última verbena: ${fechaBonita(f.ultima)}` : ' · sin verbenas en la lista actual'}</p>
               {c && (
@@ -90,7 +95,7 @@ function fechaBonita(iso: string) {
       })}
     </div>
     <p class="note" id="sin-resultados" style="display:none;text-align:center;padding:3rem 0">No se encontraron formaciones con ese nombre.</p>
-    <p class="note" style="text-align:center;margin-top:2rem">Recuento de 2025 en 0 porque el antiguo lo calculaba con sus históricos de varios años, que aquí aún no existen. Las fotos de las formaciones tampoco están: el antiguo las sacaba de sus redes sociales y aquí no hay imágenes guardadas.</p>
+    <p class="note" style="text-align:center;margin-top:2rem">Recuentos de 2024 y 2025 sacados del histórico de la base de datos antigua. Las fotos de las formaciones tampoco están: el antiguo las sacaba de sus redes sociales y aquí no hay imágenes guardadas.</p>
   </div>
   <script>
     const input = document.getElementById('f-busca');
