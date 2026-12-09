@@ -14,6 +14,8 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     <div><span class="actualizado">🕘 ACTUALIZADO: <b>{actualizada ? new Date(actualizada + 'T12:00:00').toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' }) : '—'}</b></span></div>
   </div>
 
+  <div id="avisos-aemet" class="avisos-aemet" style="display:none"></div>
+
   <div class="filters">
     <label>
       Municipio
@@ -224,8 +226,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
 
     const btnLupa = document.getElementById('btn-lupa');
     const buscadorLupa = document.getElementById('buscador-lupa');
-    const btnLimpiar = document.getElementById('btn-limpiar');
-    btnLupa.addEventListener('click', () => {
+    const btnLimpiar = document.getElementById('btn-limpiar');    btnLupa.addEventListener('click', () => {
       const abierto = buscadorLupa.classList.toggle('abierto');
       btnLupa.classList.toggle('activo', abierto);
       if (abierto) fTexto.focus();
@@ -250,5 +251,29 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
         }
       })
       .catch(() => { /* Sin conexión a la base de datos: se muestra la copia local. */ });
+
+    // Avisos AEMET: como en la antigua web, Vercel consulta el RSS de AEMET
+    // y devuelve los avisos a la web (multibuscador.vercel.app).
+    (function cargarAvisos() {
+      const el = document.getElementById('avisos-aemet');
+      if (!el) return;
+      fetch('https://multibuscador.vercel.app/api/aemet-avisos')
+        .then((r) => (r.ok ? r.json() : null))
+        .then((d) => {
+          const avisos = (d && d.alerts) || [];
+          if (!avisos.length) return;
+          const orden = { red: 0, orange: 1, yellow: 2 };
+          avisos.sort((a, b) => (orden[a.level] ?? 3) - (orden[b.level] ?? 3));
+          const nombreNivel = { red: 'Rojo', orange: 'Naranja', yellow: 'Amarillo' };
+          el.innerHTML = `<h2>⚠️ Avisos AEMET en Tenerife</h2>` + avisos.map((a) => `
+            <p class="aviso aviso-${esc(a.level || 'yellow')}">
+              <strong>${esc(nombreNivel[a.level] || 'Aviso')}</strong> · ${esc(a.phenomenon || '')}
+              ${a.description ? `<br><span>${esc(a.description)}</span>` : ''}
+              ${a.link ? ` <a href="${esc(a.link)}" target="_blank" rel="noopener">Ver aviso ↗</a>` : ''}
+            </p>`).join('');
+          el.style.display = '';
+        })
+        .catch(() => {});
+    })();
   </script>
 </Layout>
