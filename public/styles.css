@@ -230,3 +230,16 @@ th { color: #fff; background: rgba(255,255,255,.03); }
 .site-footer a:hover { color: #d1d5db; }
 @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
 .anim-fade { animation: fadeInUp .6s ease-out; }
+
+/* Lupa minimalista (como la antigua): botón redondo junto a los filtros */
+.lupa { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center; padding: .5rem; border: 0; border-radius: 9999px; background: transparent; color: rgba(255,255,255,.8); cursor: pointer; transition: background .3s, color .3s; }
+.lupa:hover { background: rgba(255,255,255,.2); color: #fff; }
+.lupa.activo { color: #60a5fa; background: rgba(59,130,246,.2); box-shadow: 0 0 0 1px rgba(96,165,250,.3); }
+.buscador-lupa { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .3s ease-in-out, opacity .3s ease-in-out; display: flex; justify-content: center; }
+.buscador-lupa.abierto { max-height: 5rem; opacity: 1; margin-top: .5rem; }
+.buscador-lupa-caja { position: relative; width: 100%; max-width: 42rem; padding: 0 1rem .5rem; }
+.buscador-lupa-caja input { width: 100%; background: rgba(0,0,0,.4); border: 1px solid rgba(255,255,255,.2); border-radius: 9999px; padding: .65rem 3rem .65rem 1.5rem; color: #fff; font: inherit; font-size: .9rem; box-shadow: inset 0 2px 4px rgba(0,0,0,.3); }
+.buscador-lupa-caja input::placeholder { color: rgba(255,255,255,.7); }
+.buscador-lupa-caja input:focus { outline: none; box-shadow: 0 0 0 2px rgba(59,130,246,.5); }
+.lupa-limpiar { position: absolute; right: 1.75rem; top: .35rem; padding: .4rem; border: 0; border-radius: 9999px; background: transparent; color: rgba(255,255,255,.7); cursor: pointer; }
+.lupa-limpiar:hover { background: rgba(255,255,255,.1); }
