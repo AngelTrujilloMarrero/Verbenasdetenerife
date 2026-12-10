@@ -22,7 +22,7 @@ const nombreTipoIg: Record<string, string> = {
 <Layout title="Método y fuentes — Verbenas de Tenerife">
   <div class="wrap">
   <h1>Cómo se hace la lista</h1>
-  <p class="lead">No hay una única fuente: las verbenas se anuncian en texto, en carteles, en programas en PDF y en enlaces externos. Cada semana se recopilan, se unifican en una misma ficha y se contrastan antes de publicarlas.</p>
+  <p class="lead">No hay una única fuente: las verbenas se anuncian en texto, en carteles, en programas en PDF y en enlaces externos. Cada semana se recopilan, se unifican en una misma ficha y se contrastan antes de publicarlas. La lista cubre las 7 islas canarias: Tenerife con el seguimiento completo, y Gran Canaria, Fuerteventura, Lanzarote, La Palma, La Gomera y El Hierro con un seguimiento más ligero, a partir de los programas de sus ayuntamientos y de las formaciones que tocan en sus verbenas.</p>
 
   <h2>Calendario semanal</h2>
   <p>Las revisiones semanales («intocables») caen entre el miércoles y el viernes antes de Sili (19:30). El domingo, el lunes y el martes se usan como refuerzo: si un refuerzo falla, el núcleo de miércoles a viernes sigue intacto.</p>
@@ -54,10 +54,31 @@ const nombreTipoIg: Record<string, string> = {
     </tbody>
   </table>
 
+  <h2>Las demás islas</h2>
+  <p>Cada una de las otras seis islas tiene dos barridos por semana, en horas que no coinciden con los de Tenerife. El seguimiento es menos estricto que en Tenerife: no hay contraste con Sili, ni foto de TikTok, ni comprobación de última hora del fin de semana. La caché de 7 días hace que el segundo barrido solo lea lo nuevo desde el primero.</p>
+  <table>
+    <thead><tr><th>Día</th><th>Hora</th><th>Qué se revisa</th></tr></thead>
+    <tbody>
+      <tr><td>Domingo</td><td>13:00</td><td>La Gomera: sus 6 ayuntamientos, GomeraVerde y gomeranoticias.com</td></tr>
+      <tr><td>Lunes</td><td>13:00</td><td>Gran Canaria: sus 21 ayuntamientos</td></tr>
+      <tr><td>Martes</td><td>13:00</td><td>Fuerteventura: sus 6 ayuntamientos</td></tr>
+      <tr><td>Martes</td><td>15:00</td><td>Lanzarote: sus 7 ayuntamientos y el agregador VERBENAS LANZAROTE x TU EVENTO</td></tr>
+      <tr><td>Miércoles</td><td>13:00</td><td>El Hierro: sus 3 ayuntamientos</td></tr>
+      <tr><td>Jueves</td><td>12:00</td><td>Gran Canaria (2º barrido)</td></tr>
+      <tr><td>Jueves</td><td>13:00</td><td>La Palma: sus 14 ayuntamientos y la agenda de Verbenas de La Palma</td></tr>
+      <tr><td>Jueves</td><td>14:00</td><td>La Palma (2º barrido)</td></tr>
+      <tr><td>Jueves</td><td>16:00</td><td>Fuerteventura (2º barrido)</td></tr>
+      <tr><td>Viernes</td><td>12:00</td><td>Lanzarote (2º barrido)</td></tr>
+      <tr><td>Viernes</td><td>14:00</td><td>La Gomera (2º barrido)</td></tr>
+      <tr><td>Viernes</td><td>16:00</td><td>El Hierro (2º barrido)</td></tr>
+    </tbody>
+  </table>
+
   <h2>Qué se recoge de cada verbena</h2>
   <ul>
     <li>Fecha y hora</li>
     <li>Lugar y municipio</li>
+    <li>Isla</li>
     <li>Artista u orquesta</li>
     <li>Enlace a la publicación original</li>
     <li>Formato de origen: texto, foto/cartel, PDF o enlace externo</li>
@@ -81,6 +102,8 @@ const nombreTipoIg: Record<string, string> = {
     <li>Las cuentas de Facebook se leen de una en una, con 60 segundos de pausa entre cuenta y cuenta, nunca en paralelo. Instagram se lee en lotes de 10, con 60 segundos entre lotes.</li>
     <li>Cada publicación revisada se anota durante 7 días: si ya se revisó en los últimos 7 días, se salta.</li>
     <li>Los artistas usan siempre su nombre canónico (por ejemplo «Tropin», no «Orquesta Tropin»).</li>
+    <li>Cada verbena lleva su isla; en la web, la isla seleccionada por defecto es Tenerife, y en la vista de «Todas las islas» cada tarjeta muestra su isla.</li>
+    <li>En las demás islas el seguimiento es menos estricto: sin contraste con Sili, sin foto de TikTok y sin comprobación de última hora; se guarda lo que publican los ayuntamientos y las formaciones.</li>
     <li>Los lunes por la tarde se revisan los «me gusta» de Facebook e Instagram (registros de actividad), por si hay alguna verbena pillada a mano.</li>
     <li>Cada barrido actualiza a la vez la base local, Firebase y el JSON de la web.</li>
   </ul>
@@ -89,7 +112,7 @@ const nombreTipoIg: Record<string, string> = {
   <p>Cada viernes a las 20:30, después de cerrar la lista con Sili, se publica en TikTok (@ngel.trujillo750) la foto vertical con las verbenas del fin de semana. Con más de 10 verbenas salen varias fotos en carrusel.</p>
 
   <h1>Fuentes</h1>
-  <p class="lead">La lista se construye a partir de {cuentas.length} cuentas seguidas en Facebook y {(cuentasIg as any[]).length} cuentas relevantes en Instagram, clasificadas por tipo. Solo se muestra el nombre, el tipo y el municipio: sin datos personales.</p>
+  <p class="lead">La lista se construye a partir de {cuentas.length} cuentas seguidas en Facebook y {(cuentasIg as any[]).length} cuentas relevantes en Instagram, clasificadas por tipo. Solo se muestra el nombre, el tipo y el municipio: sin datos personales. Estos recuentos son de Tenerife; las demás islas se siguen desde sus 57 ayuntamientos y sus agregadores, sin una lista fija de cuentas como la de Tenerife.</p>
 
   <h2>Facebook, por tipo</h2>
   <ul>
@@ -124,7 +147,7 @@ const nombreTipoIg: Record<string, string> = {
   </table>
 
   <h1>Agregadores y webs oficiales</h1>
-  <p class="lead">Además de Facebook e Instagram, la lista se completa con tres agregadores públicos y con las webs oficiales de los ayuntamientos.</p>
+  <p class="lead">Además de Facebook e Instagram, la lista se completa con los agregadores públicos de cada isla y con las webs oficiales de los ayuntamientos: 31 en Tenerife y 57 en las demás islas.</p>
 
   <h2>Agregadores</h2>
   <ul>
@@ -132,6 +155,16 @@ const nombreTipoIg: Record<string, string> = {
     <li><strong>CanariasFiestas</strong> — <a href="https://www.canariasfiestas.es/category/tenerife/" target="_blank" rel="noopener">canariasfiestas.es/category/tenerife</a>: programas completos de fiestas con antelación. Se revisa los miércoles.</li>
     <li><strong>Tenerife Se Vive</strong> — <a href="https://tenerifesevive.wordpress.com/2026/09/08/verbenas-tenerife/" target="_blank" rel="noopener">tenerifesevive.wordpress.com/verbenas-tenerife</a>: tabla viva de verbenas que cubre barrios sin fuente oficial. Se contrasta los viernes con la lista de Sili García.</li>
   </ul>
+
+  <h2>Agregadores de las demás islas</h2>
+  <ul>
+    <li><strong>Verbenas de La Palma</strong> — Facebook (~27.000 seguidores) e Instagram <a href="https://www.instagram.com/verbenas_lapalma/" target="_blank" rel="noopener">@verbenas_lapalma</a>: agenda musical semanal de La Palma. Se revisa los jueves.</li>
+    <li><strong>VERBENAS LANZAROTE x TU EVENTO</strong> — Instagram <a href="https://www.instagram.com/verbenaslanzarote.tuevento/" target="_blank" rel="noopener">@verbenaslanzarote.tuevento</a>: carteles de verbenas de toda Lanzarote. Se revisa los martes y los viernes.</li>
+    <li><strong>GomeraVerde</strong> — <a href="https://gomeraverde.es" target="_blank" rel="noopener">gomeraverde.es</a> y <strong>gomeranoticias.com</strong>: prensa digital de La Gomera, con información de fiestas. Se revisan los domingos y los viernes.</li>
+    <li><strong>cita.news</strong> — agenda de fines de semana de La Palma, La Gomera y El Hierro.</li>
+    <li><strong>agendalapalma.com</strong> y <strong>visitlapalma.es</strong> — agendas de La Palma.</li>
+  </ul>
+  <p>Los programas de los 57 ayuntamientos de las demás islas se mapearon en diciembre de 2026: unas 668 formaciones distintas, que son la guía de qué vigilar en cada isla. Gran Canaria y Fuerteventura no tienen agregador conocido y se trabajan desde ayuntamientos y comisiones.</p>
 
   <h2>Webs oficiales</h2>
   <p>
