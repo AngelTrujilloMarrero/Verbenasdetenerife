@@ -41,8 +41,9 @@ Al guardar una verbena, el artista usa el nombre canónico de `data/formaciones.
 
 ## Reglas de lectura
 
-- Facebook: **una cuenta cada vez, 60 segundos de pausa entre cuentas, nunca en paralelo**, para evitar el bloqueo.
-- Instagram: lotes de 10 usuarios, 60 segundos entre lotes. Si sale un 429, se para el barrido.
+- Facebook: **una cuenta cada vez, 60 segundos de pausa entre cuentas, nunca en paralelo**, para evitar el bloqueo. La lectura por el navegador (plan D) sí puede hacerse en paralelo en 2-3 ventanas a la vez, con pausas; si Facebook bloquea, se vuelve a una por una.
+- Instagram: lotes de 10 usuarios, 60 segundos entre lotes. Si sale un 429, se paran las llamadas del conector y las cuentas que queden se leen con el navegador (plan D); si el navegador tampoco puede, se dejan para el siguiente hueco de refuerzo.
+- **Plan D (navegador), siempre disponible en toda lectura**: si una lectura falla por el conector (Facebook 403, Instagram 429, web o PDF que no carga), se lee con el navegador usando la sesión de Ángel; si el navegador tampoco puede, se anota como pendiente y se sigue con el resto.
 - Cada publicación revisada se anota en `publicaciones_revisadas` durante 7 días: si su URL ya se revisó en los últimos 7 días, se salta.
 - Muchos ayuntamientos cuelgan el programa en PDF o en enlaces externos, y otros publican vídeos o fotos: todo se unifica en fecha, hora, lugar/municipio, artista y enlace a la fuente.
 
