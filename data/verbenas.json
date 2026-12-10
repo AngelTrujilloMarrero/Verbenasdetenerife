@@ -373,7 +373,7 @@
   },
   {
     "fecha": "2026-12-12",
-    "hora": null,
+    "hora": "tras las 20:00",
     "lugar": "La Romera y Placeres",
     "municipio": "Los Realejos",
     "artista": "Acontratiempo",
@@ -385,7 +385,7 @@
   },
   {
     "fecha": "2026-12-13",
-    "hora": null,
+    "hora": "tras las 14:00",
     "lugar": "La Romera y Placeres",
     "municipio": "Los Realejos",
     "artista": "Kimbara",
