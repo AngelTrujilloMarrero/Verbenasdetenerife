@@ -1390,5 +1390,19 @@
     "cuentas": [],
     "c2024": 0,
     "c2025": 0
+  },
+  {
+    "nombre": "Concejales",
+    "tipo": "Orquesta",
+    "c2024": 1,
+    "c2025": 14,
+    "cuentas": []
+  },
+  {
+    "nombre": "DJ Chris G",
+    "tipo": "DJ",
+    "c2024": 0,
+    "c2025": 0,
+    "cuentas": []
   }
 ]
