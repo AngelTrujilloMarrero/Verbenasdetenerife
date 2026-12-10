@@ -100,13 +100,13 @@ Reglas: sin duplicados (misma fecha, lugar y artista), y si un dato no se lee bi
 2. Añade o edita entradas bajo el nodo `/verbenas` con el formato anterior.
 3. La web las muestra en la siguiente visita (lectura por REST, sin necesidad de redesplegar).
 
-La lista de cuentas está en `data/cuentas.json` (225 cuentas clasificadas: nombre, tipo y municipio). Es información pública y sirve como contenido inicial y como página de fuentes. Las formaciones y sus recuentos de actuaciones están en `data/formaciones.json` (178 formaciones), y el histórico de 2024-2025 (1.307 eventos) en `data/historico.json`, que alimenta la página de Estadísticas.
+La lista de cuentas está en `data/cuentas.json` (225 cuentas clasificadas: nombre, tipo y municipio). Es información pública y sirve como contenido inicial y como página de fuentes. Las formaciones y sus recuentos de actuaciones están en `data/formaciones.json` (183 formaciones), y el histórico de 2024-2025 (1.307 eventos) en `data/historico.json`, que alimenta la página de Estadísticas.
 
 ## La web
 
 - **Portada**: próximas verbenas por día, con buscador (lupa en el banner), el tiempo de cada municipio (Open-Meteo, con enlace a Windy) y los avisos de AEMET sobre la propia tarjeta del evento cuando afectan a su zona y a su fecha.
 - **Estadísticas**: top 15 de actuaciones por orquesta, por mes, ranking completo y comparativa interanual, con años 2024, 2025 y 2026.
-- **Formaciones**: las 178 formaciones con sus actuaciones en 2024 y 2025.
+- **Formaciones**: las 183 formaciones con sus actuaciones en 2024 y 2025.
 - **Carnaval**: solo activa de enero al 15 de marzo.
 - **Método y fuentes**: cómo se hace la lista, fuentes y calendario semanal de barridos.
 
