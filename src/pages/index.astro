@@ -263,8 +263,9 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
         .filter((v) => !mun || v.municipio === mun)
         .filter((v) => !fecha || v.fecha === fecha)
         // Se busca por el cartel tal cual y también por el nombre canónico y
-        // los alias de la base de 2025 («Tropin» encuentra «Orquesta Tropin»).
-        .filter((v) => !texto || textoPlano(`${v.artista} ${v.lugar} ${v.municipio} ${identificarFormaciones(v.artista).map((f) => `${f.nombre} ${(f.cuentas || []).join(' ')}`).join(' ')}`).includes(texto))
+        // los alias de la base de 2025 («Tropin» encuentra «Orquesta Tropin»),
+        // y por la isla («Lanzarote» encuentra sus verbenas).
+        .filter((v) => !texto || textoPlano(`${v.artista} ${v.lugar} ${v.municipio} ${v.isla || ''} ${identificarFormaciones(v.artista).map((f) => `${f.nombre} ${(f.cuentas || []).join(' ')}`).join(' ')}`).includes(texto))
         .sort((a, b) => (a.fecha || '').localeCompare(b.fecha || '') || (a.hora || '').localeCompare(b.hora || ''));
 
       const porDia = {};
@@ -282,12 +283,17 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
               const ids = identificarFormaciones(v.artista);
               const nombresBD = ids.map((f) => f.nombre).join(' · ');
               const ids2025 = ids.filter((f) => f.c2025 > 0);
+              // En la vista «Todas las islas» cada tarjeta muestra su isla
+              // (icono + nombre); con una isla elegida es redundante.
+              const islaInfo = ISLAS.find((x) => x.slug === (v.isla || 'Tenerife')) || ISLAS[0];
+              const islaHtml = !islaSel ? `<span class="pildora pildora-azul card-isla"><img src="${base}islas/${islaInfo.icono}" alt="" width="16" height="16" loading="lazy" />${esc(islaInfo.nombre)}</span>` : '';
               return `
             <li class="card ${cls}" data-id="${id}">
               <div class="card-top">
                 <span class="card-hora">${esc(v.hora || '—')} <small>H</small></span>
                 ${tipo !== 'Baile Normal' ? `<span class="card-tipo">${esc(tipo)}</span>` : ''}
                 <span class="card-lugar">📍 ${esc(v.lugar ? v.lugar + ', ' : '')}${esc(v.municipio)}</span>
+                ${islaHtml}
                 <span class="tiempo" style="color:#9ca3af" data-fecha="${esc(v.fecha)}" data-hora="${esc(v.hora || '')}" data-municipio="${esc(v.municipio)}">🌤️ Tiempo: cargando…</span>
                 ${alertasHtml(v)}
               </div>
