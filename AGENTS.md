@@ -29,7 +29,7 @@ Firebase Realtime Database `verbenasdetenerife-b9f68` (europe-west1), ruta `/ver
 
 ## Sincronización (obligatorio)
 
-Cada barrido actualiza **los tres sitios a la vez**: la base local (`verbenas.db`), Firebase (`/verbenas`) y `data/verbenas.json`, y luego se sube el JSON a GitHub. Si uno se queda atrás, la web muestra datos viejos.
+Cada barrido actualiza **los tres sitios a la vez, en este orden**: primero Firebase (`/verbenas`), después la base local (`verbenas.db`) y `data/verbenas.json`, y por último se sube el JSON a GitHub, que es el único paso que puede pedir permiso a Ángel. Si uno se queda atrás, la web muestra datos viejos.
 
 - Sin duplicados: en la base local `UNIQUE(fecha, lugar, artista, fuente_url)`; en Firebase, clave determinista de fecha, lugar y artista normalizados (un duplicado sobrescribe la misma entrada).
 - Se guarda cada verbena encontrada, también las de fechas futuras.
