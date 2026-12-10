@@ -3,6 +3,19 @@ import Layout from '../layouts/Layout.astro';
 import historico from '../../data/historico.json';
 import verbenasData from '../../data/verbenas.json';
 
+const base = import.meta.env.BASE_URL;
+
+// Selector de isla (misma lista que en Eventos, public/islas/).
+const ISLAS = [
+  { slug: 'Tenerife', nombre: 'Tenerife', icono: 'tenerife.svg' },
+  { slug: 'Gran Canaria', nombre: 'Gran Canaria', icono: 'gran-canaria.svg' },
+  { slug: 'Lanzarote', nombre: 'Lanzarote', icono: 'lanzarote.svg' },
+  { slug: 'Fuerteventura', nombre: 'Fuerteventura', icono: 'fuerteventura.svg' },
+  { slug: 'La Palma', nombre: 'La Palma', icono: 'la-palma.svg' },
+  { slug: 'La Gomera', nombre: 'La Gomera', icono: 'la-gomera.svg' },
+  { slug: 'El Hierro', nombre: 'El Hierro', icono: 'el-hierro.svg' },
+];
+
 // Réplica de la sección Estadísticas del proyecto DeBelingoConAngel
 // (Statistics.tsx + OrquestaAnalysis.tsx + ComparativaDetailedAnalysis.tsx,
 // con zonasIsla de utils/zones y getRandomColor de utils/helpers), calculada
@@ -13,10 +26,13 @@ import verbenasData from '../../data/verbenas.json';
 // de Chart.js, y se excluye el marcador «no indicado (dudoso)», que solo
 // existe en los datos de 2026 de este proyecto.
 
-type Evento = { d: string; m: string; o: string; t: string; cancelado?: boolean };
+type Evento = { d: string; m: string; o: string; t: string; cancelado?: boolean; isla?: string };
 
 const histEventos: Evento[] = (historico.events as any[]).map(([d, mi, o, t]) => ({
   d, m: (historico.municipios as string[])[mi], o, t, cancelado: false,
+  // El histórico 2024-2025 es solo de Tenerife (el proyecto antiguo no
+  // cubría las demás islas).
+  isla: 'Tenerife',
 }));
 
 // 2026 ya trae el cartel con nombres canónicos separados por comas, igual
@@ -25,6 +41,7 @@ const eventos2026: Evento[] = (Array.isArray(verbenasData) ? verbenasData : []).
   d: v.fecha || '',
   m: v.municipio || '',
   o: String(v.artista || ''),
+  isla: v.isla || 'Tenerife',
   // 2026 no trae tipo: como en la antigua, el 31 de diciembre es FIN DE AÑO.
   t: String(v.fecha || '').endsWith('-12-31') ? 'FIN DE AÑO' : 'Baile Normal',
   cancelado: !!(v.cancelado || v.estado === 'cancelada' || v.estado === 'cancelado'),
@@ -47,6 +64,16 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
       <button type="button" class="stats-anio-btn" data-anio={a}>{a}</button>
     ))}
   </div>
+  <div class="islas" id="pildoras-isla" role="group" aria-label="Filtrar por isla">
+    <button type="button" class="isla-btn activo" data-isla="">🏝️ Todas las islas</button>
+    {ISLAS.map((i) => (
+      <button type="button" class="isla-btn" data-isla={i.slug}>
+        <img src={`${base}islas/${i.icono}`} alt="" width="22" height="22" loading="lazy" />
+        {i.nombre}
+      </button>
+    ))}
+  </div>
+  <div id="nota-isla"></div>
 
   <section class="panel" id="panel-top15">
     <div class="panel-cab">
@@ -95,7 +122,7 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
   <div id="modal-comp"></div>
   </div>
 
-  <script define:vars={{ TODOS, ANIOS }}>
+  <script define:vars={{ TODOS, ANIOS, ISLAS }}>
     const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
     const MESES_CAP = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
     const DIAS = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
@@ -132,6 +159,8 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
 
     // selectedYear inicial en la antigua: el año en curso.
     let anio = new Date().getFullYear();
+    // Isla seleccionada ('': todas las islas).
+    let isla = '';
     let orquestaSel = null;
     let mesExpandido = null;
     let rankingAbierto = false;
@@ -141,7 +170,7 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
 
     const $ = (id) => document.getElementById(id);
     function esc(s) { return String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-    function eventosAnio(y) { return TODOS.filter((e) => e.d && +e.d.slice(0, 4) === y); }
+    function eventosAnio(y) { return TODOS.filter((e) => e.d && +e.d.slice(0, 4) === y && (!isla || (e.isla || 'Tenerife') === isla)); }
     // Tal cual: split por comas, trim, y fuera solo el token exacto 'DJ'
     // (más el marcador «no indicado (dudoso)» de este proyecto, ver arriba).
     function orquestasDe(e) { return (e.o || '').split(',').map((s) => s.trim()).filter((s) => s && s !== 'DJ' && !/no indicado/i.test(s)); }
@@ -172,7 +201,8 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
     // aquí el histórico y 2026 no se solapan, así que se calcula igual.
     const cacheAnios = new Map();
     function datosAnio(y) {
-      if (cacheAnios.has(y)) return cacheAnios.get(y);
+      const clave = `${y}|${isla}`;
+      if (cacheAnios.has(clave)) return cacheAnios.get(clave);
       const orquestaCount = new Map();
       const monthlyOrq = new Map();
       const monthlyEv = new Map();
@@ -191,12 +221,13 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
         orquestaCount, monthlyOrq, monthlyEv,
         totalEventos: [...monthlyEv.values()].reduce((a, b) => a + b, 0),
       };
-      cacheAnios.set(y, datos);
+      cacheAnios.set(clave, datos);
       return datos;
     }
     // Filtro de OrquestaAnalysis/ComparativaDetailedAnalysis: tokens tal cual.
     function eventosDeOrquesta(nombre, y, mesIdx) {
       return TODOS.filter((e) => !e.cancelado && +e.d.slice(0, 4) === y
+        && (!isla || (e.isla || 'Tenerife') === isla)
         && (mesIdx === undefined || +e.d.slice(5, 7) - 1 === mesIdx)
         && tokensDe(e).includes(nombre));
     }
@@ -211,6 +242,30 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
       document.querySelectorAll('.stats-anio-btn').forEach((b) => {
         b.classList.toggle('activo', +b.dataset.anio === anio);
       });
+      document.querySelectorAll('#pildoras-isla .isla-btn').forEach((b) => {
+        b.classList.toggle('activo', (b.dataset.isla || '') === isla);
+      });
+      // Los datos históricos de 2024 y 2025 son solo de Tenerife: si se
+      // elige otra isla en esos años, no se muestra el ranking de Tenerife
+      // como si fuera de esa isla; se muestra la nota y las secciones vacías.
+      const notaIsla = $('nota-isla');
+      if ((anio === 2024 || anio === 2025) && isla && isla !== 'Tenerife') {
+        const nombreIsla = (ISLAS.find((i) => i.slug === isla) || {}).nombre || isla;
+        notaIsla.innerHTML = `<p class="note" style="text-align:center;max-width:42rem;margin:1rem auto;padding:1rem;border:1px solid #374151;border-radius:.75rem">📍 Los datos históricos de 2024 y 2025 son solo de Tenerife. Todavía no hay estadísticas de ${esc(nombreIsla)} de esos años.</p>`;
+        $('titulo-top15').textContent = `📊 Los 15 Primeros De ${anio} 📈`;
+        $('titulo-ranking').textContent = `Ranking Completo ${anio}`;
+        $('titulo-comparativa').textContent = `📈 Comparativa ${anio} vs ${anio - 1} 📅`;
+        $('panel-top15').style.display = 'none';
+        $('panel-ranking').style.display = 'none';
+        $('panel-comparativa').style.display = 'none';
+        $('pildoras-mes').innerHTML = '';
+        $('detalle-mes').innerHTML = '';
+        return;
+      }
+      notaIsla.innerHTML = '';
+      $('panel-top15').style.display = '';
+      $('panel-ranking').style.display = '';
+      $('panel-comparativa').style.display = '';
       const datos = datosAnio(anio);
       const datosPrev = datosAnio(anio - 1);
       $('titulo-top15').textContent = `📊 Los 15 Primeros De ${anio} 📈`;
@@ -600,6 +655,13 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
         // Tal cual: al cambiar de año solo se reinician la orquesta
         // seleccionada y el contador del ranking.
         anio = +b.dataset.anio;
+        orquestaSel = null; visibles = 20;
+        renderAnio();
+      });
+    });
+    document.querySelectorAll('#pildoras-isla .isla-btn').forEach((b) => {
+      b.addEventListener('click', () => {
+        isla = b.dataset.isla || '';
         orquestaSel = null; visibles = 20;
         renderAnio();
       });
