@@ -370,5 +370,29 @@
     "formato": "post Facebook",
     "fecha_detectada": "2026-12-10",
     "estado": "activa"
+  },
+  {
+    "fecha": "2026-12-12",
+    "hora": null,
+    "lugar": "La Romera y Placeres",
+    "municipio": "Los Realejos",
+    "artista": "Acontratiempo",
+    "fuente": "Grupo Acontratiempo",
+    "fuente_url": "https://www.facebook.com/profile.php?id=100034737505084",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa"
+  },
+  {
+    "fecha": "2026-12-13",
+    "hora": null,
+    "lugar": "La Romera y Placeres",
+    "municipio": "Los Realejos",
+    "artista": "Kimbara",
+    "fuente": "Grupo Acontratiempo",
+    "fuente_url": "https://www.facebook.com/profile.php?id=100034737505084",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa"
   }
 ]
