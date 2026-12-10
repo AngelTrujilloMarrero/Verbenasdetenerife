@@ -65,9 +65,9 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
     ))}
   </div>
   <div class="islas" id="pildoras-isla" role="group" aria-label="Filtrar por isla">
-    <button type="button" class="isla-btn activo" data-isla="">🏝️ Todas las islas</button>
+    <button type="button" class="isla-btn" data-isla="">🏝️ Todas las islas</button>
     {ISLAS.map((i) => (
-      <button type="button" class="isla-btn" data-isla={i.slug}>
+      <button type="button" class={i.slug === 'Tenerife' ? 'isla-btn activo' : 'isla-btn'} data-isla={i.slug}>
         <img src={`${base}islas/${i.icono}`} alt="" width="22" height="22" loading="lazy" />
         {i.nombre}
       </button>
@@ -159,8 +159,8 @@ const ANIOS = [...new Set(TODOS.map((e) => +e.d.slice(0, 4)).filter(Boolean))].s
 
     // selectedYear inicial en la antigua: el año en curso.
     let anio = new Date().getFullYear();
-    // Isla seleccionada ('': todas las islas).
-    let isla = '';
+    // Isla seleccionada ('': todas las islas). Por defecto Tenerife.
+    let isla = 'Tenerife';
     let orquestaSel = null;
     let mesExpandido = null;
     let rankingAbierto = false;
