@@ -49,9 +49,9 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
   </div>
 
   <div class="islas" id="islas" role="group" aria-label="Filtrar por isla">
-    <button type="button" class="isla-btn activo" data-isla="">🏝️ Todas las islas</button>
+    <button type="button" class="isla-btn" data-isla="">🏝️ Todas las islas</button>
     {ISLAS.map((i) => (
-      <button type="button" class="isla-btn" data-isla={i.slug}>
+      <button type="button" class={i.slug === 'Tenerife' ? 'isla-btn activo' : 'isla-btn'} data-isla={i.slug}>
         <img src={`${base}islas/${i.icono}`} alt="" width="22" height="22" loading="lazy" />
         {i.nombre}
       </button>
@@ -175,9 +175,9 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
     let verbenas = normalizar(local);
     const abierto = new Set();
 
-    // Isla seleccionada ('': todas). El desplegable de municipios solo
-    // ofrece los municipios de la isla elegida.
-    let islaSel = '';
+    // Isla seleccionada ('': todas). Por defecto Tenerife. El desplegable
+    // de municipios solo ofrece los municipios de la isla elegida.
+    let islaSel = 'Tenerife';
     function municipiosDe() {
       const lista = verbenas.filter((v) => !islaSel || (v.isla || 'Tenerife') === islaSel).map((v) => v.municipio).filter(Boolean);
       return [...new Set(lista)].sort();
