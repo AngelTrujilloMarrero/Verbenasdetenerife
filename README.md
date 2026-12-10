@@ -80,6 +80,7 @@ Cada verbena en `/verbenas` es un objeto con estos campos:
   "hora": "23:00",
   "lugar": "Plaza de la Iglesia",
   "municipio": "La Laguna",
+  "isla": "Tenerife",
   "artista": "Tropin",
   "fuente": "Sili García",
   "fuente_url": "https://www.facebook.com/sili.garcia/posts/...",
@@ -89,6 +90,7 @@ Cada verbena en `/verbenas` es un objeto con estos campos:
 
 - `fecha`: ISO `YYYY-MM-DD` (obligatorio para ordenar y filtrar).
 - `hora`: texto libre, por ejemplo `23:00`.
+- `isla`: nombre de la isla (`Tenerife`, `Gran Canaria`, `Lanzarote`, `Fuerteventura`, `La Palma`, `La Gomera` o `El Hierro`). Toda verbena lleva su isla; las nuevas verbenas de otras islas se guardan con su isla, y la web las muestra con el selector de isla.
 - `fuente_url`: enlace a la publicación original, cuando existe.
 - `formato`: `texto`, `foto`, `pdf`, `enlace` o `video`.
 
@@ -105,6 +107,7 @@ La lista de cuentas está en `data/cuentas.json` (225 cuentas clasificadas: nomb
 ## La web
 
 - **Portada**: próximas verbenas por día, con buscador (lupa en el banner), el tiempo de cada municipio (Open-Meteo, con enlace a Windy) y los avisos de AEMET sobre la propia tarjeta del evento cuando afectan a su zona y a su fecha.
+- **Selector de isla**: en la portada y en Estadísticas, una fila de píldoras con la silueta de cada isla canaria (iconos en `public/islas/`). Filtrar por isla limita también el desplegable de municipios a esa isla; la búsqueda de texto sigue funcionando dentro de la selección. Las islas sin verbenas todavía muestran «Todavía no hay verbenas de … Estamos ampliando la lista isla a isla.» En Estadísticas, los datos históricos de 2024 y 2025 son solo de Tenerife: al elegir otra isla en esos años se muestra una nota y las secciones quedan vacías.
 - **Estadísticas**: top 15 de actuaciones por orquesta, por mes, ranking completo y comparativa interanual, con años 2024, 2025 y 2026.
 - **Formaciones**: las 185 formaciones con sus actuaciones en 2024 y 2025.
 - **Carnaval**: solo activa de enero al 15 de marzo.
