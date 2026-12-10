@@ -20,7 +20,7 @@ Web estática en **Astro 7.4.14** que publica la lista semanal de verbenas de Te
 
 - `data/verbenas.json`: las verbenas actuales.
 - `data/cuentas.json`: 225 cuentas de Facebook clasificadas.
-- `data/formaciones.json`: 178 formaciones con recuentos de actuaciones en 2024 y 2025.
+- `data/formaciones.json`: 183 formaciones con recuentos de actuaciones en 2024 y 2025.
 - `data/historico.json`: 1.307 eventos de 2024-2025, alimenta la página de Estadísticas.
 - `data/instagram-cuentas.json`: 99 cuentas relevantes de Instagram.
 - `data/carnaval-2026.json`: datos de Carnaval.
