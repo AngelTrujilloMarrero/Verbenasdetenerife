@@ -65,6 +65,7 @@ Cada viernes a las 20:30 se genera la foto vertical (1080x1920) con las verbenas
 
 ## La web
 
+- **Selector de isla**: por defecto, la isla seleccionada es Tenerife; «Todas las islas» muestra las 7.
 - **Carnaval**: solo activa del 1 de enero al 15 de marzo; fuera de ese periodo el enlace del menú se oculta y la página muestra un aviso.
 - **Tiempo y avisos**: cada tarjeta muestra el tiempo del municipio (Open-Meteo, con enlace a Windy) y, si hay aviso de AEMET que afecte a su zona y a su fecha, el aviso va sobre la propia tarjeta, con el color del nivel y el código del fenómeno.
 - **Estadísticas**: copia de la antigua (top 15 por orquesta, por mes, ranking completo paginado y comparativa interanual), con años 2024, 2025 y 2026.
