@@ -392,6 +392,19 @@
   {
     "fecha": "2026-12-13",
     "hora": "",
+    "lugar": "Fonsalía",
+    "municipio": "Guía de Isora",
+    "artista": "DJ Renzo El Selector",
+    "fuente": "Fiesta Santa Lucía Fonsalia",
+    "fuente_url": "https://facebook.com/100088703622547/posts/pfbid02zRhcDeWsSaVESpmExCmyiDv13aRWona34MH5isMMLcbnw8a7HoZPrdqpd57MZKoZl/",
+    "formato": "fiesta",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-13",
+    "hora": "",
     "lugar": "Tazo",
     "municipio": "Vallehermoso",
     "artista": "Tentación Gomera, Amanecer",
