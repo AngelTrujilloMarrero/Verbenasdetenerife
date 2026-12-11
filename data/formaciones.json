@@ -1434,7 +1434,10 @@
   {
     "nombre": "Sintonía Show",
     "tipo": "Grupo musical",
-    "cuentas": [],
+    "cuentas": [
+      "@sintonia_show_lanzarote",
+      "SINTONIA SHOW LANZAROTE"
+    ],
     "c2024": 0,
     "c2025": 0
   },
@@ -1456,7 +1459,8 @@
     "nombre": "Dani Valiente",
     "tipo": "Cantante",
     "cuentas": [
-      "Dani Valiente y su Orquesta"
+      "Dani Valiente y su Orquesta",
+      "@danivalienteofficial"
     ],
     "c2024": 0,
     "c2025": 0
@@ -1492,14 +1496,18 @@
   {
     "nombre": "La Resistencia",
     "tipo": "Grupo musical",
-    "cuentas": [],
+    "cuentas": [
+      "@grupo_laresistencia"
+    ],
     "c2024": 0,
     "c2025": 0
   },
   {
     "nombre": "Tremendo Son",
     "tipo": "Grupo musical",
-    "cuentas": [],
+    "cuentas": [
+      "@grupotremendoson"
+    ],
     "c2024": 0,
     "c2025": 0
   },
@@ -1534,7 +1542,9 @@
   {
     "nombre": "Swing del Norte",
     "tipo": "Grupo musical",
-    "cuentas": [],
+    "cuentas": [
+      "@swing_del_norte_"
+    ],
     "c2024": 0,
     "c2025": 0
   },
@@ -2661,6 +2671,24 @@
     "nombre": "Macaco",
     "tipo": "Cantante",
     "cuentas": [],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Lanzarote Swing",
+    "tipo": "Grupo musical",
+    "cuentas": [
+      "@grupolanzaroteswingoficial"
+    ],
+    "c2024": 0,
+    "c2025": 0
+  },
+  {
+    "nombre": "Mambo Latino",
+    "tipo": "Orquesta",
+    "cuentas": [
+      "@mambo_latino_lanzarote"
+    ],
     "c2024": 0,
     "c2025": 0
   }
