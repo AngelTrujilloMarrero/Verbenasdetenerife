@@ -118,6 +118,19 @@
   },
   {
     "fecha": "2026-12-11",
+    "hora": "20:00",
+    "lugar": "Santa Lucía",
+    "municipio": "Granadilla de Abona",
+    "artista": "DJ ZEBEN C, Son Canarias, El Ferna",
+    "fuente": "Comisión de fiestas Santa Lucía",
+    "fuente_url": "https://facebook.com/61586578777224/posts/pfbid0vdKJd7zwGDcbVkXpzxttGif21G4nSsbpEirMnvdjG3dXg6ys2ioZCdhvUPhV2gySl/",
+    "formato": "fiesta",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-11",
     "hora": "21:00",
     "lugar": "Plaza de la Iglesia, La Oliva",
     "municipio": "La Oliva",
@@ -440,6 +453,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "La Palma"
+  },
+  {
+    "fecha": "2026-12-13",
+    "hora": "17:30",
+    "lugar": "Santa Lucía",
+    "municipio": "Granadilla de Abona",
+    "artista": "The Kings",
+    "fuente": "Comisión de fiestas Santa Lucía",
+    "fuente_url": "https://facebook.com/61586578777224/posts/pfbid0vdKJd7zwGDcbVkXpzxttGif21G4nSsbpEirMnvdjG3dXg6ys2ioZCdhvUPhV2gySl/",
+    "formato": "fiesta",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-18",
