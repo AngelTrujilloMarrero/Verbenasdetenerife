@@ -1922,5 +1922,18 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera"
+  },
+  {
+    "fecha": "2026-12-12",
+    "hora": "23:00",
+    "lugar": "Fonsalía",
+    "municipio": "Guía de Isora",
+    "artista": "Sabrosa, Kimbara",
+    "fuente": "Orquesta La Sabrosa — agenda fin de semana (actuación 01:30)",
+    "fuente_url": "https://www.facebook.com/orquestalasabrosa/posts/pfbid02k2a7M5hQ38or1PU7z3LEgmmF4vvzL6qGqKFEWJqecAsnxcGSXkUuv5PBkoLTDZoSl",
+    "formato": "fiesta",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
   }
 ]
