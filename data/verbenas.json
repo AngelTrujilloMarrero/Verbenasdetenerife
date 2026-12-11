@@ -144,6 +144,19 @@
   },
   {
     "fecha": "2026-12-11",
+    "hora": "21:00 (probable)",
+    "lugar": "Club de la 3ª Edad La Jaca, Arguineguín",
+    "municipio": "Mogán",
+    "artista": "Línea Latina",
+    "fuente": "Línea Latina — Gran Actuación en La Jaca",
+    "fuente_url": "https://www.facebook.com/groups/1634184617069047/permalink/2580941792393320/",
+    "formato": "baile",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-11",
     "hora": "22:00",
     "lugar": "San Matías, La Laguna",
     "municipio": "La Laguna",
@@ -177,19 +190,6 @@
     "fuente": "Ayuntamiento de Las Palmas de Gran Canaria — Fiestas de Los Tarahales 2026",
     "fuente_url": "https://www.laspalmasgc.es/es/ayuntamiento/prensa-y-comunicacion/notas-de-prensa/nota-de-prensa/El-barrio-de-Los-Tarahales-celebra-sus-fiestas-populares-del-10-al-13-de-diciembre-con-actividades-para-todos-los-publicos/",
     "formato": "programa fiestas",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-11",
-    "hora": "",
-    "lugar": "Club de la 3ª Edad La Jaca, Arguineguín",
-    "municipio": "Mogán",
-    "artista": "Línea Latina",
-    "fuente": "Línea Latina — Gran Actuación en La Jaca",
-    "fuente_url": "https://www.facebook.com/groups/1634184617069047/permalink/2580941792393320/",
-    "formato": "baile",
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria"
@@ -313,6 +313,19 @@
   },
   {
     "fecha": "2026-12-12",
+    "hora": "21:00 (probable)",
+    "lugar": "Plaza del Tranvía",
+    "municipio": "La Laguna",
+    "artista": "no indicado (dudoso)",
+    "fuente": "FrankyTenerife / Ruta Salsera Tenerife",
+    "fuente_url": "https://www.facebook.com/FrankyTenerife/posts/pfbid02uFUhyPzWoAtVXE3tMBpAACfZ1Kypsy7ZBsRvJepknssXNid2Uvh7nvzvUHuPyBa4l",
+    "formato": "cartel Facebook",
+    "fecha_detectada": "2026-12-09",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-12",
     "hora": "21:30",
     "lugar": "Carpa de la Plaza de Montserrat",
     "municipio": "San Andrés y Sauces",
@@ -332,6 +345,19 @@
     "artista": "Cristo Torres, Arodi LLanos, Calle",
     "fuente": "Comisión de fiestas Santa Lucía",
     "fuente_url": "https://facebook.com/61586578777224/posts/pfbid0vdKJd7zwGDcbVkXpzxttGif21G4nSsbpEirMnvdjG3dXg6ys2ioZCdhvUPhV2gySl/",
+    "formato": "fiesta",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-12",
+    "hora": "23:00",
+    "lugar": "Fonsalía",
+    "municipio": "Guía de Isora",
+    "artista": "Sabrosa, Kimbara",
+    "fuente": "Orquesta La Sabrosa — agenda fin de semana (actuación 01:30)",
+    "fuente_url": "https://www.facebook.com/orquestalasabrosa/posts/pfbid02k2a7M5hQ38or1PU7z3LEgmmF4vvzL6qGqKFEWJqecAsnxcGSXkUuv5PBkoLTDZoSl",
     "formato": "fiesta",
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
@@ -365,19 +391,6 @@
   },
   {
     "fecha": "2026-12-12",
-    "hora": "23:00",
-    "lugar": "Fonsalía",
-    "municipio": "Guía de Isora",
-    "artista": "Sabrosa, Kimbara",
-    "fuente": "Orquesta La Sabrosa — agenda fin de semana (actuación 01:30)",
-    "fuente_url": "https://www.facebook.com/orquestalasabrosa/posts/pfbid02k2a7M5hQ38or1PU7z3LEgmmF4vvzL6qGqKFEWJqecAsnxcGSXkUuv5PBkoLTDZoSl",
-    "formato": "fiesta",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-12",
     "hora": "24:00",
     "lugar": "San Matías, La Laguna",
     "municipio": "La Laguna",
@@ -386,19 +399,6 @@
     "fuente_url": "https://www.facebook.com/reel/988050710635877/",
     "formato": "Facebook",
     "fecha_detectada": "2026-12-08",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-12",
-    "hora": null,
-    "lugar": "Plaza del Tranvía",
-    "municipio": "La Laguna",
-    "artista": "no indicado (dudoso)",
-    "fuente": "FrankyTenerife / Ruta Salsera Tenerife",
-    "fuente_url": "https://www.facebook.com/FrankyTenerife/posts/pfbid02uFUhyPzWoAtVXE3tMBpAACfZ1Kypsy7ZBsRvJepknssXNid2Uvh7nvzvUHuPyBa4l",
-    "formato": "cartel Facebook",
-    "fecha_detectada": "2026-12-09",
     "estado": "activa",
     "isla": "Tenerife"
   },
@@ -482,6 +482,19 @@
   },
   {
     "fecha": "2026-12-13",
+    "hora": "17:00 (probable)",
+    "lugar": "Tazo",
+    "municipio": "Vallehermoso",
+    "artista": "Tentación Gomera, Amanecer",
+    "fuente": "La Voz Canaria",
+    "fuente_url": "https://lavozcanaria.com/norte-la-gomera/vallehermoso/vallehermoso-celebra-la-festividad-de-santa-lucia-en-tazo-con-servicio-de-guaguas-gratuito",
+    "formato": "web",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "La Gomera"
+  },
+  {
+    "fecha": "2026-12-13",
     "hora": "17:30",
     "lugar": "Santa Lucía",
     "municipio": "Granadilla de Abona",
@@ -495,7 +508,7 @@
   },
   {
     "fecha": "2026-12-13",
-    "hora": "",
+    "hora": "23:00 (probable)",
     "lugar": "Fonsalía",
     "municipio": "Guía de Isora",
     "artista": "DJ Renzo El Selector",
@@ -507,21 +520,8 @@
     "isla": "Tenerife"
   },
   {
-    "fecha": "2026-12-13",
-    "hora": "",
-    "lugar": "Tazo",
-    "municipio": "Vallehermoso",
-    "artista": "Tentación Gomera, Amanecer",
-    "fuente": "La Voz Canaria",
-    "fuente_url": "https://lavozcanaria.com/norte-la-gomera/vallehermoso/vallehermoso-celebra-la-festividad-de-santa-lucia-en-tazo-con-servicio-de-guaguas-gratuito",
-    "formato": "web",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "La Gomera"
-  },
-  {
     "fecha": "2026-12-17",
-    "hora": "",
+    "hora": "20:00 (probable)",
     "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
     "municipio": "Teguise",
     "artista": "Good Franco, Los Lola",
@@ -547,6 +547,19 @@
   },
   {
     "fecha": "2026-12-18",
+    "hora": "20:00 (probable)",
+    "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
+    "municipio": "Teguise",
+    "artista": "Essential Groove, Que Chimba",
+    "fuente": "Isla de Lanzarote — Mercado de Navidad de Costa Teguise 2026",
+    "fuente_url": "https://isladelanzarote.com/el-cantante-macaco-actuara-en-el-mercado-de-navidad-de-costa-teguise/",
+    "formato": "mercado Navidad",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-18",
     "hora": "21:00",
     "lugar": "Centro Cultural de Santa Lucía (Teleclub)",
     "municipio": "Santa Lucía de Tirajana",
@@ -560,7 +573,7 @@
   },
   {
     "fecha": "2026-12-18",
-    "hora": null,
+    "hora": "22:00 (probable)",
     "lugar": "Valle de Guerra",
     "municipio": "La Laguna",
     "artista": "no indicado (dudoso)",
@@ -570,19 +583,6 @@
     "fecha_detectada": "2026-12-09",
     "estado": "activa",
     "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-18",
-    "hora": "",
-    "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
-    "municipio": "Teguise",
-    "artista": "Essential Groove, Que Chimba",
-    "fuente": "Isla de Lanzarote — Mercado de Navidad de Costa Teguise 2026",
-    "fuente_url": "https://isladelanzarote.com/el-cantante-macaco-actuara-en-el-mercado-de-navidad-de-costa-teguise/",
-    "formato": "mercado Navidad",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa",
-    "isla": "Lanzarote"
   },
   {
     "fecha": "2026-12-19",
@@ -639,19 +639,6 @@
   {
     "fecha": "2026-12-19",
     "hora": "20:30",
-    "lugar": "Local de la Asociación de Vecinos Virgen Blanca de Marzagán",
-    "municipio": "Las Palmas de Gran Canaria",
-    "artista": "Línea Latina",
-    "fuente": "Línea Latina — Fiesta Pre Fin de Año en Marzagán",
-    "fuente_url": "https://www.facebook.com/groups/1634184617069047/permalink/2580941792393320/",
-    "formato": "fiesta",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-19",
-    "hora": "20:30",
     "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
     "municipio": "Teguise",
     "artista": "Macaco",
@@ -661,6 +648,19 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-19",
+    "hora": "20:30",
+    "lugar": "Local de la Asociación de Vecinos Virgen Blanca de Marzagán",
+    "municipio": "Las Palmas de Gran Canaria",
+    "artista": "Línea Latina",
+    "fuente": "Línea Latina — Fiesta Pre Fin de Año en Marzagán",
+    "fuente_url": "https://www.facebook.com/groups/1634184617069047/permalink/2580941792393320/",
+    "formato": "fiesta",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria"
   },
   {
     "fecha": "2026-12-19",
@@ -690,7 +690,7 @@
   },
   {
     "fecha": "2026-12-19",
-    "hora": "",
+    "hora": "22:00 (probable)",
     "lugar": "Playa de Santiago",
     "municipio": "Alajeró",
     "artista": "Dimarco, Macacos, Gomera",
@@ -742,7 +742,7 @@
   },
   {
     "fecha": "2026-12-20",
-    "hora": "",
+    "hora": "20:00 (probable)",
     "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
     "municipio": "Teguise",
     "artista": "Malpeis",
@@ -1028,6 +1028,19 @@
   },
   {
     "fecha": "2026-12-26",
+    "hora": "22:00 (probable)",
+    "lugar": "Arrecife",
+    "municipio": "Arrecife",
+    "artista": "Saoco",
+    "fuente": "SAOCO (Facebook)",
+    "fuente_url": "https://www.facebook.com/Saocoorquesta/posts/pfbid0248C2x9MW2gUbCYPhtuVBpiwpavGsYQPDDpDEvWhdpsHzYyihfo921P5jvCM2nJS3l",
+    "formato": "Facebook",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-26",
     "hora": "23:30",
     "lugar": "Plaza de Santiago",
     "municipio": "Gáldar",
@@ -1038,19 +1051,6 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-26",
-    "hora": "",
-    "lugar": "Arrecife",
-    "municipio": "Arrecife",
-    "artista": "Saoco",
-    "isla": "Lanzarote",
-    "fuente": "SAOCO (Facebook)",
-    "fuente_url": "https://www.facebook.com/Saocoorquesta/posts/pfbid0248C2x9MW2gUbCYPhtuVBpiwpavGsYQPDDpDEvWhdpsHzYyihfo921P5jvCM2nJS3l",
-    "formato": "Facebook",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa"
   },
   {
     "fecha": "2026-12-29",
@@ -1168,19 +1168,6 @@
     "fecha_detectada": "2026-12-08",
     "estado": "activa",
     "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "00:00",
-    "lugar": "Santa Cruz de Tenerife",
-    "municipio": "Santa Cruz de Tenerife",
-    "artista": "Saoco",
-    "isla": "Tenerife",
-    "fuente": "SAOCO (Facebook)",
-    "fuente_url": "https://www.facebook.com/Saocoorquesta/posts/pfbid0248C2x9MW2gUbCYPhtuVBpiwpavGsYQPDDpDEvWhdpsHzYyihfo921P5jvCM2nJS3l",
-    "formato": "Facebook",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa"
   },
   {
     "fecha": "2026-12-31",
@@ -1305,12 +1292,12 @@
     "lugar": "Los Cristianos",
     "municipio": "Arona",
     "artista": "Saoco",
-    "isla": "Tenerife",
     "fuente": "SAOCO (Facebook)",
     "fuente_url": "https://www.facebook.com/Saocoorquesta/posts/pfbid0248C2x9MW2gUbCYPhtuVBpiwpavGsYQPDDpDEvWhdpsHzYyihfo921P5jvCM2nJS3l",
     "formato": "Facebook",
     "fecha_detectada": "2026-12-11",
-    "estado": "activa"
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-31",
@@ -1406,19 +1393,6 @@
   {
     "fecha": "2026-12-31",
     "hora": "12:00",
-    "lugar": "Plaza del Charco",
-    "municipio": "Puerto de la Cruz",
-    "artista": "no indicado (dudoso)",
-    "fuente": "Ayuntamiento de Puerto de la Cruz",
-    "fuente_url": "https://www.puertodelacruz.es/navidad-2026/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-08",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "12:00",
     "lugar": "Plaza de la Constitución",
     "municipio": "Vallehermoso",
     "artista": "Tentación Gomera, José Manuel Jiménez",
@@ -1428,6 +1402,19 @@
     "fecha_detectada": "2026-12-11",
     "estado": "activa",
     "isla": "La Gomera"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "12:00",
+    "lugar": "Plaza del Charco",
+    "municipio": "Puerto de la Cruz",
+    "artista": "no indicado (dudoso)",
+    "fuente": "Ayuntamiento de Puerto de la Cruz",
+    "fuente_url": "https://www.puertodelacruz.es/navidad-2026/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-08",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-31",
@@ -1600,10 +1587,10 @@
   },
   {
     "fecha": "2026-12-31",
-    "hora": "22:00",
+    "hora": "22:00 (probable)",
     "lugar": "Plaza de La Candelaria",
     "municipio": "Santa Cruz de Tenerife",
-    "artista": "Pepe Benavente",
+    "artista": "Pepe Benavente, Saoco",
     "fuente": "Ayuntamiento de Santa Cruz de Tenerife",
     "fuente_url": "https://fiestasdesantacruz.com/programa-navidad-y-reyes-2026-2027/",
     "formato": "programa Navidad",
@@ -1769,6 +1756,45 @@
   },
   {
     "fecha": "2026-12-31",
+    "hora": "23:00 (probable)",
+    "lugar": "Plaza del Cristo",
+    "municipio": "La Laguna",
+    "artista": "Morocho, Pepe Benavente, Virginia Guantanamera, Edwin Rivera",
+    "fuente": "Ayuntamiento de La Laguna (Instagram)",
+    "fuente_url": "https://www.instagram.com/p/Dg0GVs6DeAK/",
+    "formato": "Instagram",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00 (probable)",
+    "lugar": "Plaza del Rosario",
+    "municipio": "Agüimes",
+    "artista": "Aseres, DJ Antonio Boada",
+    "fuente": "Ayuntamiento de Agüimes — Navidad 2026",
+    "fuente_url": "https://aguimes.es/aguimes-celebra-la-navidad-con-mas-de-40-actividades-en-todos-los-barrios/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-31",
+    "hora": "23:00 (probable)",
+    "lugar": "Recinto Ferial, Cruce de Arinaga",
+    "municipio": "Agüimes",
+    "artista": "Nichel B DJ, La Década Prodigiosa, Óscar Martínez DJ, Armonía Show, Airam Vega DJ, DJ Alejo Sánchez",
+    "fuente": "Ayuntamiento de Agüimes — Navidad 2026",
+    "fuente_url": "https://aguimes.es/aguimes-celebra-la-navidad-con-mas-de-40-actividades-en-todos-los-barrios/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-10",
+    "estado": "activa",
+    "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-31",
     "hora": "23:30",
     "lugar": "Glorieta de San Francisco",
     "municipio": "Garachico",
@@ -1872,45 +1898,6 @@
     "isla": "La Gomera"
   },
   {
-    "fecha": "2026-12-31",
-    "hora": "",
-    "lugar": "Plaza del Rosario",
-    "municipio": "Agüimes",
-    "artista": "Aseres, DJ Antonio Boada",
-    "fuente": "Ayuntamiento de Agüimes — Navidad 2026",
-    "fuente_url": "https://aguimes.es/aguimes-celebra-la-navidad-con-mas-de-40-actividades-en-todos-los-barrios/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "",
-    "lugar": "Recinto Ferial, Cruce de Arinaga",
-    "municipio": "Agüimes",
-    "artista": "Nichel B DJ, La Década Prodigiosa, Óscar Martínez DJ, Armonía Show, Airam Vega DJ, DJ Alejo Sánchez",
-    "fuente": "Ayuntamiento de Agüimes — Navidad 2026",
-    "fuente_url": "https://aguimes.es/aguimes-celebra-la-navidad-con-mas-de-40-actividades-en-todos-los-barrios/",
-    "formato": "programa Navidad",
-    "fecha_detectada": "2026-12-10",
-    "estado": "activa",
-    "isla": "Gran Canaria"
-  },
-  {
-    "fecha": "2026-12-31",
-    "hora": "",
-    "lugar": "Plaza del Cristo",
-    "municipio": "La Laguna",
-    "artista": "Morocho, Pepe Benavente, Virginia Guantanamera, Edwin Rivera",
-    "fuente": "Ayuntamiento de La Laguna (Instagram)",
-    "fuente_url": "https://www.instagram.com/p/Dg0GVs6DeAK/",
-    "formato": "Instagram",
-    "fecha_detectada": "2026-12-11",
-    "estado": "activa",
-    "isla": "Tenerife"
-  },
-  {
     "fecha": "2027-01-01",
     "hora": "00:00",
     "lugar": "Carpa de la Plaza de Montserrat",
@@ -1977,7 +1964,7 @@
   },
   {
     "fecha": "2027-01-06",
-    "hora": "",
+    "hora": "12:00 (probable)",
     "lugar": "Ermita de Los Reyes",
     "municipio": "Valle Gran Rey",
     "artista": "no indicado (dudoso)",
