@@ -170,6 +170,19 @@
   },
   {
     "fecha": "2026-12-11",
+    "hora": "22:30",
+    "lugar": "Fonsalía",
+    "municipio": "Guía de Isora",
+    "artista": "Sabrosa, Kimbara",
+    "fuente": "Fiesta Santa Lucía Fonsalia",
+    "fuente_url": "https://facebook.com/100088703622547/posts/pfbid02zRhcDeWsSaVESpmExCmyiDv13aRWona34MH5isMMLcbnw8a7HoZPrdqpd57MZKoZl/",
+    "formato": "fiesta",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-11",
     "hora": "23:00",
     "lugar": "Plaza junto a la Asociación de Vecinos, Los Tarahales",
     "municipio": "Las Palmas de Gran Canaria",
