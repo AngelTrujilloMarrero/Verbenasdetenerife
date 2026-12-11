@@ -443,6 +443,19 @@
   },
   {
     "fecha": "2026-12-13",
+    "hora": "14:00",
+    "lugar": "Plaza Andrés de Lorenzo Cáceres",
+    "municipio": "Icod de los Vinos",
+    "artista": "Sabor y Gaitas, Arodi LLanos, Mary Ángel, Showman Pacho, May Rosendo, Delbes, Carla y su Tropic Show, Bel Beat",
+    "fuente": "Instagram @icod_vinos — 8º Gaitazo Latino",
+    "fuente_url": "https://www.instagram.com/p/DgqIisJOJGh/",
+    "formato": "publicación Instagram",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-13",
     "hora": "15:30",
     "lugar": "Club de Mayores",
     "municipio": "Vega de San Mateo",
@@ -494,6 +507,19 @@
     "isla": "Tenerife"
   },
   {
+    "fecha": "2026-12-17",
+    "hora": "",
+    "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
+    "municipio": "Teguise",
+    "artista": "Good Franco, Los Lola",
+    "fuente": "Isla de Lanzarote — Mercado de Navidad de Costa Teguise 2026",
+    "fuente_url": "https://isladelanzarote.com/el-cantante-macaco-actuara-en-el-mercado-de-navidad-de-costa-teguise/",
+    "formato": "mercado Navidad",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Lanzarote"
+  },
+  {
     "fecha": "2026-12-18",
     "hora": null,
     "lugar": "Valle de Guerra",
@@ -505,6 +531,19 @@
     "fecha_detectada": "2026-12-09",
     "estado": "activa",
     "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-18",
+    "hora": "",
+    "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
+    "municipio": "Teguise",
+    "artista": "Essential Groove, Que Chimba",
+    "fuente": "Isla de Lanzarote — Mercado de Navidad de Costa Teguise 2026",
+    "fuente_url": "https://isladelanzarote.com/el-cantante-macaco-actuara-en-el-mercado-de-navidad-de-costa-teguise/",
+    "formato": "mercado Navidad",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Lanzarote"
   },
   {
     "fecha": "2026-12-18",
@@ -612,6 +651,19 @@
   },
   {
     "fecha": "2026-12-19",
+    "hora": "20:30",
+    "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
+    "municipio": "Teguise",
+    "artista": "Macaco",
+    "fuente": "Isla de Lanzarote — Mercado de Navidad de Costa Teguise 2026",
+    "fuente_url": "https://isladelanzarote.com/el-cantante-macaco-actuara-en-el-mercado-de-navidad-de-costa-teguise/",
+    "formato": "mercado Navidad",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-19",
     "hora": "22:00",
     "lugar": "Plaza de la Paz",
     "municipio": "Puerto del Rosario",
@@ -635,6 +687,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Gran Canaria"
+  },
+  {
+    "fecha": "2026-12-20",
+    "hora": "",
+    "lugar": "Entorno de la playa de Las Cucharas, Costa Teguise",
+    "municipio": "Teguise",
+    "artista": "Malpeis",
+    "fuente": "Isla de Lanzarote — Mercado de Navidad de Costa Teguise 2026",
+    "fuente_url": "https://isladelanzarote.com/el-cantante-macaco-actuara-en-el-mercado-de-navidad-de-costa-teguise/",
+    "formato": "mercado Navidad",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Lanzarote"
   },
   {
     "fecha": "2026-12-20",
@@ -834,6 +899,19 @@
   {
     "fecha": "2026-12-26",
     "hora": "19:00",
+    "lugar": "Plaza Roja de El Médano",
+    "municipio": "Granadilla de Abona",
+    "artista": "DJ Linkar",
+    "fuente": "Ayuntamiento de Granadilla de Abona — Roller Disco, Programa de Navidad 2026",
+    "fuente_url": "https://www.granadilladeabona.org/wp-content/uploads/2026/12/PROGRAMA-NAVIDAD-GRANADILLA-2026_compressed.pdf",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-26",
+    "hora": "19:00",
     "lugar": "Recinto Ferial, Cruce de Arinaga",
     "municipio": "Agüimes",
     "artista": "DJ Ulises Acosta, El Combo Dominicano, Los Salvapantallas, Los 600, Señor Natilla, Paco Sánchez DJ, Pedro Quintana",
@@ -951,6 +1029,19 @@
   {
     "fecha": "2026-12-29",
     "hora": "18:00",
+    "lugar": "Plaza Buganvilla, Los Gigantes",
+    "municipio": "Santiago del Teide",
+    "artista": "no indicado (dudoso)",
+    "fuente": "Programa de Navidad 2026-2027 Santiago del Teide — Fiesta de Fin de Año del Mayor",
+    "fuente_url": "https://eldigitalsur.com/tenerifesur/santiagodelteide/programa-navidad-2026-2027-santiago-del-teide/",
+    "formato": "programa Navidad",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
+  },
+  {
+    "fecha": "2026-12-29",
+    "hora": "18:00",
     "lugar": "Recinto Ferial",
     "municipio": "Puerto del Rosario",
     "artista": "Teresa Negrín, Guarapo de la Gomera, Jacomar",
@@ -999,6 +1090,19 @@
     "fecha_detectada": "2026-12-10",
     "estado": "activa",
     "isla": "Lanzarote"
+  },
+  {
+    "fecha": "2026-12-30",
+    "hora": "20:00",
+    "lugar": "Plaza del Centro Comercial Punta Larga",
+    "municipio": "Candelaria",
+    "artista": "Gaita Venezolana Capillao en Gaitas, Luis Deseda",
+    "fuente": "Ayuntamiento de Candelaria — Fiesta despedida 2026 Homenaje a Venezuela",
+    "fuente_url": "https://www.candelaria.es/events/",
+    "formato": "agenda municipal",
+    "fecha_detectada": "2026-12-11",
+    "estado": "activa",
+    "isla": "Tenerife"
   },
   {
     "fecha": "2026-12-31",
@@ -1577,9 +1681,9 @@
     "hora": "23:00",
     "lugar": "Plaza del Cristo",
     "municipio": "Tacoronte",
-    "artista": "no indicado (dudoso)",
-    "fuente": "Ayuntamiento de Tacoronte",
-    "fuente_url": "https://www.facebook.com/ayuntamiento.tacoronte/posts/pfbid0yCAgDBWFS1EyVjRoTVwGdK4JCfCHmCpEe8rqV8hp8VxpAjpM6QCgiiRwVjUUsvF3l",
+    "artista": "Acapulco, Victoria Escudero, Caracas Latín Brothers, DJ Renzo El Selector",
+    "fuente": "Ayuntamiento de Tacoronte — Programa de Navidad y Reyes 2026-2027",
+    "fuente_url": "https://www.tacoronte.es/eventos/programa-de-navidad-reyes-2026-2027-tacoronte/",
     "formato": "programa Navidad",
     "fecha_detectada": "2026-12-08",
     "estado": "activa",
