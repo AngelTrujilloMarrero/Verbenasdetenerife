@@ -31,7 +31,7 @@ const local = Array.isArray(verbenasLocal) ? verbenasLocal : [];
 const municipios = [...new Set(local.map((v: any) => v.municipio).filter(Boolean))].sort();
 const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sort().pop() || '';
 ---
-<Layout title="DE BELINGO CON ÁNGEL - Verbenas en Tenerife">
+<Layout title="Verbenas y Orquestas Canarias Bailoteo - Agenda de verbenas de Canarias">
   <div class="banner">
     <h1>🎵 Próximas Verbenas 🎵
       <button id="btn-lupa" class="lupa lupa-banner" aria-label="Buscar eventos" title="Buscar">
@@ -297,7 +297,7 @@ const actualizada = local.map((v: any) => v.fecha_detectada).filter(Boolean).sor
                 <span class="tiempo" style="color:#9ca3af" data-fecha="${esc(v.fecha)}" data-hora="${esc(v.hora || '')}" data-municipio="${esc(v.municipio)}">🌤️ Tiempo: cargando…</span>
                 ${alertasHtml(v)}
               </div>
-              <div class="card-sep"><span>De Belingo con Ángel</span></div>
+              <div class="card-sep"><span>Verbenas y Orquestas Canarias Bailoteo</span></div>
               <div class="card-artista">🎵 <span>${esc(nombresBD || v.artista || 'Verbena')}</span></div>
               ${ids2025.length ? `
               <div class="card-formaciones-bd">
