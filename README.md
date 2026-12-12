@@ -111,7 +111,7 @@ La lista de cuentas está en `data/cuentas.json` (225 cuentas clasificadas: nomb
 - **Estadísticas**: top 15 de actuaciones por orquesta, por mes, ranking completo y comparativa interanual, con años 2024, 2025 y 2026.
 - **Formaciones**: las 185 formaciones con sus actuaciones en 2024 y 2025.
 - **Carnaval**: solo activa de enero al 15 de marzo.
-- **Método y fuentes**: cómo se hace la lista, fuentes y calendario semanal de barridos.
+- **Método y fuentes**: cómo se hace la lista, fuentes y calendario semanal de barridos. Desde el 2026-12-12 está oculta del menú (la página sigue existiendo en `/metodo/`, sin enlace).
 
 ## Desarrollo local
 
