@@ -17,7 +17,7 @@ const nav = [
   // { href: `${base}metodo/`, label: 'Método y fuentes' },
 ];
 const path = Astro.url.pathname;
-const titulo = 'DE BELINGO CON ÁNGEL';
+const titulo = 'VERBENAS Y ORQUESTAS CANARIAS BAILOTEO';
 ---
 <!doctype html>
 <html lang="es-ES">
@@ -32,7 +32,7 @@ const titulo = 'DE BELINGO CON ÁNGEL';
   <body>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href={base} aria-label="De Belingo con Ángel — inicio">{titulo.split('').map((c) => <span class="gradient-text-wave">{c === ' ' ? '\u00A0' : c}</span>)}</a>
+        <a class="brand" href={base} aria-label="Verbenas y Orquestas Canarias Bailoteo — inicio">{titulo.split('').map((c) => <span class="gradient-text-wave">{c === ' ' ? '\u00A0' : c}</span>)}</a>
         <nav>
           {nav.map((item) => {
             const active = item.match ? item.match(path) : path === item.href || path === item.href.slice(0, -1);
@@ -46,7 +46,7 @@ const titulo = 'DE BELINGO CON ÁNGEL';
     </main>
     <footer class="site-footer">
       <div class="wrap">
-        <p>© {new Date().getFullYear()} De Belingo Con Ángel - Verbenas en Tenerife</p>
+        <p>© {new Date().getFullYear()} Verbenas y Orquestas Canarias Bailoteo</p>
         <p class="fino">Desarrollado con 💙 para la comunidad de Tenerife</p>
         <p class="fino">
           <a href={`${base}privacidad/`}>Política de Privacidad</a>
